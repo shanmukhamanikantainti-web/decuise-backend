@@ -1,0 +1,118 @@
+<?php
+
+namespace AppBundle\Action;
+
+use AppBundle\Message\UpdateLocation as UpdateLocationMessage;
+use phpcent\Client as CentrifugoClient;
+use Redis;
+use Symfony\Bundle\SecurityBundle\Security;
+use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\Messenger\MessageBusInterface;
+use Psr\Log\LoggerInterface;
+
+class UpdateLocation
+{
+    public function __construct(
+        private Security $security,
+        private MessageBusInterface $messageBus,
+        private Redis $tile38,
+        private string $fleetKey,
+        private CentrifugoClient $centrifugo,
+        private string $trackingChannel,
+        private string $centrifugoNamespace,
+        private LoggerInterface $logger)
+    {
+    }
+
+    #[Route(path: '/me/location', name: 'me_location', methods: ['POST'])]
+    public function locationAction(Request $request)
+    {
+        $data = [];
+        $content = $request->getContent();
+        if (!empty($content)) {
+            $data = json_decode($content, true);
+        }
+
+        $username = $this->security->getUser()->getUsername();
+
+        if (count($data) === 0) {
+            return new JsonResponse([]);
+        }
+
+        $data = array_map(function ($location) {
+
+            // Using transistorsoft/react-native-background-geolocation
+            if (is_string($location['time'])) {
+                $location['time'] = strtotime($location['time']);
+            // Using mauron85/react-native-background-geolocation
+            } else {
+                $location['time'] = ((int) $location['time']) / 1000;
+            }
+
+            return $location;
+        }, $data);
+
+        usort($data, function ($a, $b) {
+            return $a['time'] < $b['time'] ? -1 : 1;
+        });
+
+        $locations = [];
+        foreach ($data as $location) {
+            $locations[] = [
+                'latitude'  => (float) $location['latitude'],
+                'longitude' => (float) $location['longitude'],
+                'timestamp' => (int) $location['time'],
+            ];
+        }
+
+        $this->messageBus->dispatch(
+            new UpdateLocationMessage($username, $locations)
+        );
+
+        $lastLocation = array_pop($data);
+
+        $datetime = new \DateTime();
+        $datetime->setTimestamp($lastLocation['time']);
+
+        $this->logger->info(sprintf('Last position recorded at %s', $datetime->format('Y-m-d H:i:s')));
+
+        // SET fleet truck1 POINT 3.5123 -12.2693
+
+        $this->tile38->rawCommand(
+            'SET',
+            $this->fleetKey,
+            $username,
+            'POINT',
+            $lastLocation['latitude'],
+            $lastLocation['longitude'],
+            $lastLocation['time']
+        );
+
+        // EXPIRE fleet truck 10
+
+        $this->tile38->rawCommand('EXPIRE', $this->fleetKey, $username, (60 * 30));
+
+        // Even if the current position stored in Tile38 should be the source of thruth,
+        // we send an update immediately using Centrifugo
+        // Utimately, this should be implemented using a worker that listens to a Tile38 CHAN
+
+        $this->logger->info(sprintf('Publishing message to Centrifugo channel "%s"', $this->trackingChannel));
+
+        $locationMsg = [
+            'user' => $username,
+            'coords' => [
+                'lat' => $lastLocation['latitude'],
+                'lng' => $lastLocation['longitude'],
+            ],
+            'ts' => $lastLocation['time'],
+        ];
+        $courierChannel = sprintf('%s_tracking#%s', $this->centrifugoNamespace, $username);
+
+        $this->centrifugo->publish($this->trackingChannel, $locationMsg);
+        $this->centrifugo->publish($courierChannel, $locationMsg);
+
+        return new JsonResponse([]);
+    }
+}

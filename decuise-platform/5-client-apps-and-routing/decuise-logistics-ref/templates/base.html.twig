@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="{{ app.request.locale }}">
+  <head>
+    {# SEO attributes are configured via SeoListener service #}
+    {% block prepare_title %}
+      {# Use this block to customise base page title set by SeoListener service #}
+    {% endblock %}
+    {{ sonata_seo_title() }}
+    {{ sonata_seo_link_canonical() }}
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <link rel="apple-touch-icon" sizes="152x152" href="/apple-touch-icon.png">
+    {{ sonata_seo_metadatas() }}
+
+    {# Inject API auth details into webpage #}
+    {% if _auth is defined %}
+      {% include "_partials/auth.html.twig" %}
+      {{ encore_entry_script_tags('user-data') }}
+    {% endif %}
+
+    {{ encore_entry_link_tags('common') }}
+    {{ encore_entry_link_tags('widgets') }}
+    {{ encore_entry_link_tags('app') }}
+    {% if app.user %}
+      {{ encore_entry_link_tags('notifications') }}
+    {% endif %}
+
+    {% block styles_common %}
+      {% block styles %}{% endblock %}
+    {% endblock %}
+
+    {% block structured_data %}{% endblock %}
+
+    <link type="text/css" rel="stylesheet" href="{{ asset('bundles/craueformflow/css/buttons.css') }}" />
+
+    {# ideally we should define all scripts in the Head and defer running them (instead of placing them at the end of the Body)
+    See:
+    https://symfony.com/doc/current/frontend/encore/simple-example.html#configuring-encore-webpack
+    https://github.com/symfony/webpack-encore-bundle/pull/102
+    but it requires, at least, getting rid from the scripts inside twig templates #}
+    {{ encore_entry_script_tags('app') }}
+    {% block ux_react_controllers %}
+    {% endblock %}
+  </head>
+  <body
+    data-country="{{ country_iso }}"
+    data-currency-symbol="{{ currency_context.currencyCode|sylius_currency_symbol }}"
+    data-currency-code="{{ currency_context.currencyCode }}"
+    data-timezone="{{ coopcycle_setting('timezone') }}">
+    {# Will appear *ABOVE* content #}
+    {% block menu %}
+    {% endblock %}
+    {% block banner %}
+    {% endblock %}
+    {% include '_partials/flash_messages.html.twig' %}
+    <div class="content">
+    {% block body %}{% endblock %}
+    </div>
+    {% block footer %}
+      {% if not embed_context.enabled %}
+      {% include "footer.html.twig" %}
+      {% endif %}
+    {% endblock %}
+
+    {% include '_partials/monitoring.html.twig' %}
+
+    <div id="cpccl_settings"
+      data-latlng="{{ coopcycle_setting('latlng')|json_encode|e('html_attr') }}"></div>
+
+    <script src="{{ asset('bundles/fosjsrouting/js/router.min.js') }}"></script>
+    <script src="{{ path('fos_js_routing_js', { callback: 'fos.Router.setData' }) }}"></script>
+
+    {{ encore_entry_script_tags('common') }}
+    {{ encore_entry_script_tags('widgets') }}
+
+    {% if app.user %}
+      {{ encore_entry_script_tags('notifications') }}
+      {{ encore_entry_script_tags('business-account') }}
+    {% endif %}
+
+    {% include '_partials/autocomplete_adapter.html.twig' %}
+
+    {# We load Google Maps *SYNCHRONOUSLY*, so this must be added *BEFORE* scripts, so that Google is loaded #}
+    {# https://developers.google.com/maps/documentation/javascript/examples/map-sync #}
+    {% include '_partials/google_maps.html.twig' %}
+
+    {% block scripts_common %}
+      {% block scripts %}{% endblock %}
+    {% endblock %}
+
+    {% include "_partials/analytics.html.twig" %}
+  </body>
+</html>

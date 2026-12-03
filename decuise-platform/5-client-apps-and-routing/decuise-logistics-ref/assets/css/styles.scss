@@ -1,0 +1,112 @@
+html {
+  font-size: 16px; // reset to default rem
+}
+
+body {
+  @media screen and (min-width: $grid-float-breakpoint) {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.table > tbody > tr > td {
+  vertical-align: middle;
+}
+
+.container--full-height {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.container--center {
+  align-items: center;
+  justify-content: center;
+}
+
+.navbar-brand {
+  font-family: "Raleway", Helvetica, Arial, sans-serif;
+}
+
+.navbar-brand.navbar-brand-img {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  img {
+    height: 30px;
+  }
+}
+
+.navbar-coopcycle {
+  background-color: #ffffff;
+  border: none;
+  border-radius: 0;
+  border-bottom: 2px solid #ecf0f1;
+
+  /*
+  .nav--to-dispatch {
+    text-decoration: underline;
+    font-weight: 700;
+  }
+  */
+}
+
+.page-header {
+  margin: 0 0 10px;
+
+  @media screen and (max-width: $screen-md-min) {
+    padding-bottom: 0;
+    margin: 0 0 10px;
+
+    h1 {
+      margin: 0 0 10px;
+    }
+  }
+
+  & ~ .table > tbody > tr:first-child > td {
+    border-top: none;
+  }
+}
+
+.label {
+  font-weight: 400;
+}
+
+.flash-messages {
+  margin-top: -20px;
+  margin-bottom: 20px;
+  .alert {
+    margin-bottom: 0;
+  }
+}
+
+.text-monospace {
+  font-family: "Roboto Mono", "Courier New", Courier, "Lucida Sans Typewriter", "Lucida Typewriter", monospace;
+}
+
+.btn-transparent {
+  background: transparent;
+}
+
+.map-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+  &__map {
+    flex: 1;
+  }
+}
+
+.table-order-items {
+  tbody tr,
+  tfoot tr {
+    td:last-child {
+      font-family: "Roboto Mono", monospace;
+    }
+  }
+}
+
+// https://github.com/coopcycle/coopcycle-web/issues/3296
+.leaflet-container {
+  font-size: 12px;
+}

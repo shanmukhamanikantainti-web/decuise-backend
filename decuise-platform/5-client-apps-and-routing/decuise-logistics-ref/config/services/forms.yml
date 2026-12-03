@@ -1,0 +1,311 @@
+services:
+
+  _defaults:
+    autowire: true
+    autoconfigure: true
+
+  AppBundle\Spreadsheet\TaskSpreadsheetParser:
+    arguments:
+      $countryCode: '%country_iso%'
+
+  AppBundle\Spreadsheet\DeliverySpreadsheetParser:
+    arguments:
+      $countryCode: '%country_iso%'
+
+  AppBundle\Spreadsheet\ProductSpreadsheetParser: ~
+
+  AppBundle\Spreadsheet\Column\ColumnDetector:
+    arguments:
+      $countryCode: '%country_iso%'
+
+  AppBundle\Form\DeliveryImportMappingType:
+    tags:
+      - { name: form.type }
+
+  AppBundle\Form\RegistrationType:
+    arguments:
+      $splitTermsAndConditionsAndPrivacyPolicy: '%env(bool:SPLIT_TERMS_AND_CONDITIONS_AND_PRIVACY_POLICY)%'
+      $country: '%country_iso%'
+    tags:
+      - { name: form.type_extension }
+
+  AppBundle\Form\UpdateProfileType:
+    arguments:
+      $countryIso: '%country_iso%'
+    tags:
+      - { name: form.type, alias: app_update_profile }
+
+  AppBundle\Form\AddressType:
+    arguments:
+      $country: '%country_iso%'
+    tags:
+      - { name: form.type }
+
+  AppBundle\Form\DeliveryAddressType:
+    arguments: [ '@translator', '%country_iso%' ]
+    tags:
+      - { name: form.type }
+
+  AppBundle\Form\DeliveryType:
+    arguments:
+      $routing: '@routing_service'
+      $translator: '@translator'
+      $country: '%country_iso%'
+      $locale: '%env(COOPCYCLE_LOCALE)%'
+    tags: [ form.type ]
+
+  AppBundle\Form\DeliveryEmbedType:
+    parent: AppBundle\Form\DeliveryType
+    autowire: false
+    autoconfigure: false
+    tags: [ form.type ]
+
+  AppBundle\Form\OrderType:
+    arguments: [ '@sm.factory', '@security.authorization_checker' ]
+    tags: [ form.type ]
+
+  AppBundle\Form\TaskUploadType:
+    tags: [ form.type ]
+
+  AppBundle\Form\AddUserType:
+    arguments: [ '@doctrine' ]
+    tags: [ form.type ]
+
+  AppBundle\Form\TaskExportType:
+    tags: [ form.type ]
+
+  AppBundle\Form\NotificationsType:
+    tags: [ form.type ]
+
+  AppBundle\Form\SettingsType:
+    arguments:
+      $country: '%country_iso%'
+      $isDemo: '%is_demo%'
+      $googleEnabled: '%env(bool:GOOGLE_ENABLED)%'
+      $cashEnabled: '%env(bool:CASH_ON_DELIVERY_ENABLED)%'
+    tags: [ form.type ]
+
+  AppBundle\Form\Marketing\CampaignType:
+    arguments:
+      $promotionCouponRepository: '@sylius.repository.promotion_coupon'
+    tags: [ form.type ]
+
+  AppBundle\Form\TaskType:
+    tags: [ form.type ]
+
+  AppBundle\Form\RestaurantType:
+    arguments:
+      $country: '%country_iso%'
+      $debug: '%kernel.debug%'
+      $cashOnDeliveryOptinEnabled: '%env(bool:CASH_ON_DELIVERY_OPTIN_ENABLED)%'
+      $billingEnabled: '%billing_enabled%'
+      $zeltyEnabled: '%zelty_enabled%'
+      $rdcEnabled: '%env(bool:RDC_ENABLED)%'
+    tags: [ form.type ]
+
+  AppBundle\Form\StoreType:
+    arguments:
+      $country: '%country_iso%'
+      $cashOnDeliveryOptinEnabled: '%env(bool:CASH_ON_DELIVERY_OPTIN_ENABLED)%'
+      $transportersConfig: '%transporters_config%'
+      $billingEnabled: '%billing_enabled%'
+      $rdcConnections: '%rdc_connections%'
+      $rdcEnabled: '%env(bool:RDC_ENABLED)%'
+      $cykeEnabled: '%cyke_enabled%'
+    tags: [ form.type ]
+
+  AppBundle\Form\MenuEditor\TaxonProductType:
+    arguments: [ '@sylius.repository.product' ]
+    tags: [ form.type ]
+
+  AppBundle\Form\ProductType:
+    arguments:
+      $productAttributeRepository: '@sylius.repository.product_attribute'
+      $productAttributeValueFactory: '@sylius.factory.product_attribute_value'
+      $variantResolver: "@coopcycle.sylius.product_variant_resolver.lazy"
+      $taxIncl: '%env(bool:COOPCYCLE_TAX_INCL)%'
+      $businessAccountEnabled: '%env(bool:BUSINESS_ACCOUNT_ENABLED)%'
+    tags: [ form.type ]
+
+  AppBundle\Form\Checkout\CheckoutAddressType:
+    arguments:
+      $enBoitLePlatUrl: '%env(EN_BOITE_LE_PLAT_URL)%'
+    tags: [ form.type ]
+
+  AppBundle\Form\Checkout\CheckoutCustomerType:
+    arguments:
+      $customerRepository: '@sylius.repository.customer'
+    tags: [ form.type ]
+
+  AppBundle\Form\ApiAppType:
+    tags: [ form.type ]
+
+  AppBundle\Form\MaintenanceType:
+    arguments:
+      - '@snc_redis.default'
+    tags: [ form.type ]
+
+  sylius.form.extension.type.promotion_coupon:
+    class: AppBundle\Form\Extension\PromotionCouponTypeExtension
+    tags:
+      - { name: form.type_extension, extended_type: Sylius\Bundle\PromotionBundle\Form\Type\PromotionCouponType }
+
+  AppBundle\Form\Extension\RedirectToRefererType:
+    tags:
+      - { name: 'form.type_extension', extended_type: Symfony\Component\Form\Extension\Core\Type\FormType }
+
+  sylius.form.type.promotion_rule.premium_customer_configuration:
+    class: AppBundle\Form\Sylius\Promotion\Rule\IsCustomerConfigurationType
+    tags:
+        - { name: form.type }
+
+  AppBundle\Form\Order\CartType:
+    tags: [ form.type ]
+
+  AppBundle\Form\Type\TimeSlotChoiceType:
+    arguments:
+      $country: '%country_iso%'
+    tags: [ form.type ]
+
+  AppBundle\Form\Type\MoneyType:
+    tags: [ form.type ]
+
+  AppBundle\Form\DeliveryImportType:
+    tags: [ form.type ]
+
+  AppBundle\Form\TimeSlotType:
+    tags: [ form.type ]
+
+  AppBundle\Form\OrderExportType:
+    tags: [ form.type ]
+
+  AppBundle\Form\Type\LocalBusinessTypeChoiceType:
+    tags: [ form.type ]
+
+  AppBundle\Form\Sylius\Promotion\RestaurantPromotionType:
+    arguments:
+      $promotionRuleFactory: '@sylius.factory.promotion_rule'
+    tags: [ form.type ]
+
+  AppBundle\Form\Checkout\CheckoutPaymentType:
+    arguments:
+      $cashEnabled: '%env(bool:CASH_ON_DELIVERY_ENABLED)%'
+    tags: [ form.type ]
+
+  # src/Form is not auto-registered, so any type with constructor
+  # dependencies has to be declared here or the form registry will try to
+  # `new` it with no arguments.
+  AppBundle\Form\GiftCard\GiftCardPurchaseType:
+    tags: [ form.type ]
+
+  AppBundle\Form\GiftCard\GiftCardIssueType:
+    tags: [ form.type ]
+
+  AppBundle\Form\Type\PriceWithTaxType:
+    tags: [ form.type ]
+    arguments:
+      $variantResolver: "@coopcycle.sylius.product_variant_resolver.lazy"
+      $taxIncl: '%env(bool:COOPCYCLE_TAX_INCL)%'
+
+  AppBundle\Form\CustomizeType:
+    arguments:
+      $assetsFilesystem: '@assets_filesystem'
+    tags: [ form.type ]
+
+  AppBundle\Form\Type\ProductTaxCategoryChoiceType:
+    arguments:
+      $taxCategoryRepository: '@sylius.repository.tax_category'
+      $country: '%region_iso%'
+      $legacyTaxes: '%env(bool:COOPCYCLE_LEGACY_TAXES)%'
+      $locale: '%env(COOPCYCLE_LOCALE)%'
+    tags: [ form.type ]
+
+  AppBundle\Form\Restaurant\FulfillmentMethodType:
+    tags: [ form.type ]
+
+  AppBundle\Form\TagsType:
+    tags: [ form.type ]
+
+  AppBundle\Form\AttachToOrganizationType:
+    tags: [ form.type ]
+
+  AppBundle\Form\Type\PhoneNumberType:
+    arguments:
+      $country: '%country_iso%'
+    tags: [ form.type ]
+
+  AppBundle\Form\Type\LegalType:
+    tags: [ form.type ]
+
+  AppBundle\Form\Type\TermsAndConditionsAndPrivacyPolicyType:
+    tags: [ form.type ]
+
+  AppBundle\Form\HubType:
+    tags: [ form.type ]
+
+  AppBundle\Form\BusinessRestaurantGroupType:
+    tags: [ form.type ]
+
+  AppBundle\Form\Checkout\ChargeStripeSourceType:
+    tags: [ form.type ]
+
+  AppBundle\Form\Type\AutocompleteAdapterType:
+    arguments:
+      $autocompleteAdapter: '%env(COOPCYCLE_AUTOCOMPLETE_ADAPTER)%'
+      $locationIqAccessToken: '%env(LOCATIONIQ_ACCESS_TOKEN)%'
+      $geocodeEarthApiKey: '%env(GEOCODE_EARTH_API_KEY)%'
+    tags: [ form.type ]
+
+  AppBundle\Form\Type\GeocodingProviderType:
+    arguments:
+      $opencageApiKey: '%env(OPENCAGE_API_KEY)%'
+    tags: [ form.type ]
+
+  AppBundle\Form\DataExportType:
+    arguments:
+      $dv4culEnabled: '%dv4cul_enabled%'
+      $colisactivEnabled: '%colisactiv_enabled%'
+      $exporters:
+        default: '@AppBundle\Spreadsheet\DeliveryDataExporter'
+        dv4cul: '@AppBundle\Spreadsheet\DV4CULDataExporter'
+        colisactiv: '@colisactiv'
+        colisactiv_all: '@colisactiv_all'
+    tags: [ form.type ]
+
+  AppBundle\Form\InviteUserType:
+    arguments:
+      - '@security.authorization_checker'
+    tags: [ form.type ]
+
+  AppBundle\Form\PackageWithQuantityType:
+    tags: [ form.type ]
+
+  AppBundle\Form\Restaurant\LoopeatType:
+    tags: [ form.type ]
+
+  AppBundle\Form\BusinessAccountType:
+    tags: [ form.type ]
+
+  AppBundle\Form\BusinessAccountRegistrationForm:
+    tags: [ form.type ]
+
+  AppBundle\Form\LocalBusinessWithMenuType:
+    tags: [ form.type ]
+
+  AppBundle\Form\BusinessRestaurantGroupPriceType:
+    tags: [ form.type ]
+
+  AppBundle\Form\PricingRuleSetType:
+    tags: [ form.type ]
+
+  AppBundle\Form\Sylius\Promotion\CurrencyAwareFixedDiscountConfigurationType:
+    tags: [ form.type ]
+
+  AppBundle\Form\Sylius\Promotion\Rule\IsItemsTotalAboveConfigurationType:
+    tags: [ form.type ]
+
+  AppBundle\Form\ProductOptionValueType:
+    tags: [ form.type ]
+
+  AppBundle\Form\ThemeType:
+    tags: [ form.type ]

@@ -1,0 +1,72 @@
+{% form_theme form 'form/registration.html.twig' '@DaisyuiForm/form/daisyui_layout.html.twig' %}
+
+{% trans_default_domain 'NucleosProfileBundle' %}
+
+<div class="mx-auto px-4 max-w-md">
+  {{ form_start(form, {'method': 'post', 'action': path('nucleos_profile_registration_register'), 'attr': {'class': 'nucleos_profile_registration_register'}}) }}
+    {{ form_row(form.email) }}
+    <div id="existing_user_error" class="alert alert-warning mt-1 hidden">
+      <i class="fa fa-warning mr-1"></i>
+      {{ 'registration.email.taken'|trans({}, 'messages') }}
+      <a id="link_to_login" href="#">{{ 'registration.link.to.login'|trans({}, 'messages') }}</a>
+      {{ 'registration.email.taken.use.another'|trans({}, 'messages') }}
+    </div>
+    {{ form_row(form.username) }}
+    {{ form_row(form.fullName) }}
+    {{ form_row(form.plainPassword) }}
+
+    {% if form.legal is defined %}
+      {{ form_row(form.legal) }}
+    {% elseif form.termsAndConditionsAndPrivacyPolicy is defined %}
+      {{ form_row(form.termsAndConditionsAndPrivacyPolicy) }}
+    {% endif %}
+
+    {% for optin in form.optins.vars.value|split(',') %}
+      {{ form_row(form[optin]) }}
+    {% endfor %}
+
+    {% if form.referralCode is defined %}
+      {{ form_row(form.referralCode) }}
+    {% endif %}
+
+    {{ form_widget(form.save, { attr: { class: 'btn btn-block btn-lg btn-primary' } }) }}
+    <div class="text-xs text-base-content/60 mt-2">
+      {% trans from 'messages' %}authentication.unsubscribe{% endtrans %}
+    </div>
+  {{ form_end(form) }}
+
+  <div id="existing_user_login_form" class="hidden">
+    {% include '_partials/profile/existing_user_ask_login_form.html.twig' with {
+      form: form,
+      action_path: path('nucleos_user_security_check'),
+      warning_message: 'registration.email.taken.loggin.warning_message'|trans({}, 'messages')
+    } %}
+  </div>
+
+  <div class="divider"></div>
+
+  <a class="btn btn-outline w-full mb-4" href="{{ path('nucleos_user_security_login') }}">
+    <span>{% trans from 'messages' %}authentication.already_registered{% endtrans %}</span>
+    <span>{% trans from 'messages' %}authentication.sign_in{% endtrans %}</span>
+  </a>
+</div>
+
+{% if form.termsAndConditionsAndPrivacyPolicy is defined %}
+  <div id="termsAndConditionsAndPrivacyPolicy">
+  </div>
+{% endif %}
+
+{% block scripts %}
+  <script>
+    const linkToLoginEl = document.querySelector('#link_to_login')
+
+    if (linkToLoginEl) {
+      linkToLoginEl.addEventListener('click', e => {
+        e.preventDefault();
+        document.querySelector('[name="registration_form"]').remove()
+        document.querySelector('#existing_user_login_form').classList.remove('hidden')
+      })
+    }
+  </script>
+  {{ encore_entry_script_tags('register') }}
+{% endblock %}

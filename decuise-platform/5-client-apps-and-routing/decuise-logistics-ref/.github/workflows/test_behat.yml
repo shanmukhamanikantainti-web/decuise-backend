@@ -1,0 +1,48 @@
+name: API Tests
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  APP_ENV: test
+  NODE_ENV: test
+jobs:
+  BEHAT:
+    name: Run Behat tests
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php_version:
+          - '8.3'
+          - '8.5'
+      fail-fast: false
+    env:
+      STRIPE_PUBLISHABLE_KEY: ${{ secrets.STRIPE_PUBLISHABLE_KEY }}
+      STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
+      STRIPE_CONNECT_CLIENT_ID: ${{ secrets.STRIPE_CONNECT_CLIENT_ID }}
+      GEOCODE_EARTH_API_KEY: ${{ secrets.GEOCODE_EARTH_API_KEY }}
+      PHP_VERSION: ${{ matrix.php_version }}
+    steps:
+      - name: Set timezone
+        uses: szenius/set-timezone@v2.0
+        with:
+          timezoneLinux: "Europe/Paris"
+      - uses: actions/checkout@v4
+      - name: Run CoopCycle Web
+        uses: ./.github/actions/run-coopcycle-web
+        with:
+          # The Behat suite only drives the API, it never renders a page
+          # including the Encore entrypoints
+          wait-for-webpack: 'false'
+        timeout-minutes: 10
+      - name: Run Behat
+        run: make behat ARGS="-f progress"
+      - name: Show Symfony warnings on failure
+        if: failure()
+        uses: ./.github/actions/show-symfony-warnings
+      - name: Upload Symfony logs on failure
+        if: failure()
+        uses: ./.github/actions/upload-symfony-logs
+      - name: Show Webpack logs on failure
+        if: failure()
+        run: docker compose logs webpack

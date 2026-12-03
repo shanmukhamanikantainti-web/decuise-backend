@@ -1,0 +1,57 @@
+@import '~bootstrap-sass/assets/stylesheets/bootstrap/_variables.scss';
+
+// The modal itself must not scroll, otherwise the close icon scrolls away with the
+// spreadsheet: only the body below the header does, on both axes.
+// The class is doubled to win over the `overflow: auto` of the base `.ReactModal__Content`.
+.ReactModal__Content.ReactModal__Content--delivery-import-spreadsheet {
+  width: calc(100% - 40px);
+  height: calc(100% - 40px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  .delivery-import-spreadsheet__header {
+    flex: 0 0 auto;
+    margin-bottom: 1rem;
+  }
+
+  .delivery-import-spreadsheet__body {
+    flex: 1 1 auto;
+    // Without it the body refuses to shrink below the spreadsheet's own height,
+    // and the whole modal overflows instead
+    min-height: 0;
+    overflow: auto;
+  }
+
+  // While the file and its errors load, and when they fail to
+  .delivery-import-spreadsheet__placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+  }
+}
+
+// Highlight clickable delivery list rows on hover
+tr[data-testid="delivery__list_item"][data-href] {
+  transition: background-color 0.15s ease-in-out;
+
+  &:hover {
+    background-color: $table-bg-hover;
+  }
+}
+
+.delivery-list__external-ref {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  padding: 2px 6px;
+  border: 1px solid $gray-lighter;
+  border-radius: 3px;
+  background: #fafafa;
+  font-size: 11px;
+  font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
+  color: $gray-dark;
+}

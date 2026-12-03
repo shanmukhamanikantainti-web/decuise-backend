@@ -1,0 +1,31 @@
+name: Lint JS
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  APP_ENV: test
+  NODE_ENV: test
+jobs:
+  LINT_JS:
+    name: Lint JS
+    runs-on: ubuntu-latest
+    env:
+      CYPRESS_INSTALL_BINARY: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - name: Install JS dependencies
+        run: npm ci
+      - name: Run ESLint
+        run: npm run lint -- --quiet
+      - name: Run TypeScript Compiler
+        id: tsc
+        run: npm run type-check
+        continue-on-error: true
+      - name: TypeScript Warning
+        if: steps.tsc.outcome == 'failure'
+        run: echo "::warning::TypeScript compilation proceeded with errors"

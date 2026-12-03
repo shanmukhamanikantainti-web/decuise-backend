@@ -1,0 +1,2507 @@
+global.changesSaved: Changements sauvegardés.
+visitDocumentation.label: Consulter la documentation
+navbar.login: Connexion
+navbar.myAccount: Mon compte
+navbar.switch_to_business: Compte %name%
+navbar.switch_to_personal: Compte personnel
+base.footer.contactUs: Nous contacter
+base.footer.companyRegister: Devenir partenaire
+base.footer.RegisterMyRestaurant: Inscrire mon restaurant
+base.footer.help: Aide
+base.footer.legal: Mentions légales
+base.footer.terms: Conditions générales
+base.footer.suggest: Suggérer un restaurant
+base.footer.privacy: Confidentialité
+button.suggest.submitted.label: Revenir à l'accueil
+adminDashboard.title: Dispatch
+adminDashboard.configuration: Configuration
+adminDashboard.tooltip.orders: Gestion des commandes restaurateurs
+adminDashboard.tooltip.deliveries: Gestion des courses
+adminDashboard.tooltip.stores: Gestion des magasins
+adminDashboard.tooltip.restaurants: Gestion des restaurants
+adminDashboard.tooltip.organizations: Gestion des organisations
+adminDashboard.tooltip.users: Gestion des comptes utilisateurs
+adminDashboard.tooltip.shifts: Gérer le planning des créneaux
+adminDashboard.shifts.title: Planning
+adminDashboard.dashboard.title: Tableau de bord
+adminDashboard.dashboard.import: Importer
+adminDashboard.dashboard.export: Exporter
+adminDashboard.dashboard.importTasks: Importer des tâches
+adminDashboard.dashboard.exportTasks: Exporter des tâches
+adminDashboard.dashboard.deleteTaskGroup: Supprimer un groupe de tâches
+adminDashboard.dashboard.displayByGroups: Afficher par groupe
+adminDashboard.dashboard.displayAll: Afficher tout
+adminDashboard.deliveries.title: Livraisons
+adminDashboard.deliveries.type: Type
+adminDashboard.deliveries.dueDate: Échéance
+adminDashboard.deliveries.courier: Coursier
+adminDashboard.deliveries.address: Adresse
+adminDashboard.deliveries.delivery: Livraison
+adminDashboard.deliveries.originAddress: Adresse de départ
+adminDashboard.deliveries.deliveryAddress: Adresse de livraison
+adminDashboard.customize.title: Personnaliser
+admin.deliveries.to_be_confirmed.alert: Vous avez des livraisons à confirmer. Cliquez
+  sur l'icône « Livraison » dans la colonne de droite.
+adminDashboard.menuCategories.menu: Menu
+adminDashboard.menuCategories.categories: Catégories
+adminDashboard.menuCategories.addCategory: Ajouter une catégorie
+adminDashboard.stores.title: Magasins
+adminDashboard.organizations.title: Organisations
+adminDashboard.stores.createNew: Créer un magasin
+adminDashboard.stores.form.uploadImage: Uploader une image
+adminDashboard.orders.title: Commandes
+adminDashboard.orders.previousOrders: Commandes précédentes
+adminDashboard.orders.showCanceled: Afficher les commandes annulées
+adminDashboard.orders.noOrders: Pas de commande pour l'instant
+adminDashboard.restaurants.exclusive: Exclusif
+adminDashboard.shops.title: Boutiques
+adminDashboard.users.title: Utilisateurs
+adminDashboard.users.roles: Rôles
+adminDashboard.users.editUser: Modifier l'utilisateur
+adminDashboard.users.edit.addStore: Ajouter un magasin
+adminDashboard.users.edit.addRestaurant: Ajouter un restaurant
+adminDashboard.users.createNew: Ajouter un utilisateur
+adminDashboard.users.invite: Inviter un utilisateur
+adminDashboard.users.invite.pending: Invitations envoyées
+adminDashboard.users.invite.pending.empty: Aucune invitation en attente.
+adminDashboard.users.invite.grants: Accès
+adminDashboard.users.invite.invited_by: Invité par
+adminDashboard.users.invite.sent_at: Envoyée le
+adminDashboard.users.invite.not_sent: Non envoyée
+adminDashboard.users.orders_count: Nombre de commandes
+adminDashboard.users.registered_at: Inscription
+adminDashboard.users.last_order: Dernière commande
+adminDashboard.settings.title: Paramètres
+adminDashboard.pricing.title: Tarification
+adminDashboard.pricing.manage: Gérer
+adminDashboard.pricing.settings: Paramètres
+adminDashboard.pricing.noPricings: Pas de tarification pour le moment
+adminDashboard.pricing.createNew: Créer une tarification
+adminDashboard.pricing.noRuleFound: Veuillez ajouter au moins une règle de tarification.
+  Les règles définissent comment le prix de la course est calculé.
+adminDashboard.tags.title: Tags
+adminDashboard.tags.createNew: Créer un tag
+adminDashboard.tags.name: Nom
+adminDashboard.tags.color: Couleur
+adminDashboard.tags.confirm_delete: "Êtes-vous sûr de supprimer ce tag ?\nTous les\
+  \ éléments s'y rapportant ne pourront plus l'afficher ou être regroupés par ce dernier."
+adminDashboard.taxation.title: Taxes
+adminDashboard.taxation.button: Ajouter une taxe
+adminDashboard.zones.title: Zones
+adminDashboard.zones.uploadGeoJSON: Uploadez un fichier GeoJSON
+adminDashboard.zones.send: Envoyer
+adminDashboard.back.title: Revenir au site
+adminDashboard.promotions.title: Promotions
+adminDashboard.pledges.title: Suggestions
+delivery.createNew: Créer une livraison
+delivery.tracking_link: Lien de suivi
+delivery.with_id: 'Livraison #%id%'
+subscription.title: 'Règle de récurrence #%id%'
+subscription.generated_order: 'Cette commande a été générée par une règle de récurrence'
+subscription.view: 'Voir la règle de récurrence'
+subscription.deleted.warning: Cette règle de récurrence a été supprimée. Vous ne pouvez plus la modifier.
+restaurants.no_results: Nous n'avons pas trouvé de restaurant correspondant à votre
+  recherche ☹<br>Essayez avec une autre adresse ou d'autres filtres
+localBusiness.form.orderingDelayMinutes: Délai additionnel pour les prises de commandes
+localBusiness.form.orderingDelayMinutes.help: Utilisez ces champs pour ajouter un
+  délai avant la commande. N'influe pas sur le temps réservé à la préparation ni sur
+  le temps réservé à la course.
+localBusiness.form.orderingDelayDays: Jour(s)
+localBusiness.form.orderingDelayHours: Heure(s)
+localBusiness.form.name: Nom
+localBusiness.form.description: Description
+localBusiness.form.legalName: Nom légal
+localBusiness.form.website: Site web
+localBusiness.form.telephone: Numéro de téléphone
+localBusiness.form.openingHours: Heures d'ouverture
+localBusiness.form.deliveryPerimeterExpression: Zone distance max de livraison
+localBusiness.form.shippingOptionsDays: Nombre de choix pour la livraison (en jours)
+localBusiness.form.openingHoursBehavior: Comportement des horaires
+localBusiness.form.openingHoursBehavior.asap: Au plus tôt
+localBusiness.form.openingHoursBehavior.time_slot: Tranche horaire
+restaurant.available: Disponible
+restaurant.unavailable: Indisponible
+restaurant.disabledWarning: "Ce restaurant n'est pas activé et n'est donc pas visible\
+  \ des visiteurs du site. Si vous le désirez vous pouvez <a target=\"_blank\" href=\"\
+  %restaurantEditUrl%\">l'activer dans l'admin</a>.\n"
+restaurant.closedWarningWithDelay: Commandez dès maintenant pour plus tard ! Commande
+  minimum %delay% à l'avance.
+restaurant.temporaryClosedWarning: Ce restaurant est indisponible à la livraison jusqu'au
+  <strong>%date%</strong>.
+restaurant.noMenuWarning: "Ce restaurant n'a pas de menu pour l'instant\n"
+restaurant.quotes_disclaimer.authenticated: Ce restaurant accepte également des commandes
+  sur devis. Pour créer des devis, vous devez être un client référencé. <a href="%contact_us%">Contactez-nous</a>
+  pour en savoir plus.
+restaurant.quotes_disclaimer.not_authenticated: Ce restaurant accepte également des
+  commandes sur devis. Si vous êtes un client référencé, <a href="%login%">identifiez-vous</a>
+  pour créer un devis. <a href="%contact_us%">Contactez-nous</a> pour en savoir plus.
+restaurant.form.enabled.tooltip: "Un restaurant désactivé n'est ni visible ni référencé\
+  \ sur le site. Il n'apparaît pas dans les résultats de recherche. Sa page dédiée\
+  \ n'est pas accessible par les visiteurs.\n"
+restaurant.form.noPricingRule: Aucune règle de tarification n'a été instaurée, <a
+  href="%editPricingRule%">cliquez-ici pour en créer une</a>.
+restaurant.form.allow_stripe_connect.label: Autoriser le restaurant à gérer lui-même
+  son compte Stripe
+restaurant.form.deposit_refund_enabled.label: Activer le système de consignes
+restaurant.form.temporaryClosingRule: Cliquez ici pour fermer temporairement votre
+  restaurant.
+restaurant.form.accessPlanning: Accéder au planning
+restaurant.form.createRestaurant: Créer un restaurant
+restaurant.form.exclusive.label: Ce restaurant est une exclusivité
+restaurant.form.quotes_allowed.label: 'Ce restaurant accepte également des commandes
+  sur devis (ex : traiteur)'
+restaurant.form.loopeat_enabled.label: Activer le système de consignes %name%
+restaurant.form.loopeat_mandatory.label: Rendre %name% obligatoire pour toutes les commandes
+restaurant.form.loopeat_disconnect.label: Déconnecter mon compte %name%
+restaurant.form.featured.label: Ce restaurant apparaît sur la page d'accueil
+restaurant.form.fulfillment_methods.label: Modes d'exécution
+restaurant.form.section.general: Général
+restaurant.form.section.options: Options
+restaurant.form.section.fulfillment: Exécution
+restaurant.form.section.payment: Paiement
+restaurant.form.section.settlement: Conditions
+restaurant.form.cuisines.label: Styles de cuisine
+restaurant.deliveryPerimeterExpression.title: Périmètre de livraison
+restaurant.deliveryPerimeterExpression.help: Définit le périmètre de livraison accepté.
+  Vous pouvez choisir un rayon (en km) ou une zone
+restaurant.ordersRateLimiter.title: Gestion des limites de commande
+restaurant.ordersRateLimiter.help: La fonction de limite de commande vous permet de contrôler le nombre de commandes que vous pouvez accepter sur une période de temps donnée. En définissant une limite, vous évitez de recevoir plus de commandes que ce que vous pouvez gérer. Il vous suffit de spécifier le nombre maximal de commandes et la durée de la période de temps. Les commandes supplémentaires sont automatiquement reportées sur le créneau suivant. Cette fonctionnalité vous aide à mieux gérer votre capacité de production et à éviter les retards et les erreurs.
+restaurant.contract.title: Contrat
+restaurant.contract.minimumCartAmount.label: Montant minimum du panier
+restaurant.contract.flatDeliveryPrice.label: Montant facturé par la plateforme pour
+  la livraison
+restaurant.contract.flatDeliveryPrice.help: Ce montant sera versé à la société de
+  livraison pour ses services, peu importe le prix payé par le client. Il sera prélevé
+  sur le paiement du client mais ne sera pas affiché dans le panier
+restaurant.contract.customerAmount.label: Montant payé par le client pour la livraison
+restaurant.contract.customerAmount.help: Ce montant sera payé par le client pour la
+  livraison. Il sera ajouté au prix des produits et affiché dans le panier
+restaurant.contract.feeRate.label: Pourcentage de commission facturé par la plateforme
+  pour la livraison
+restaurant.contract.feeRate.help: Ce pourcentage sera retenu sur le total des produits
+  et versé à la société de livraison pour ses services. Il sera prélevé sur le paiement
+  du client mais ne sera pas affiché dans le panier
+restaurant.contract.restaurantPaysStripeFee.label: Responsable pour le paiement des
+  frais Stripe, des remboursements et des rétrofacturations
+restaurant.contract.restaurantPaysStripeFee.help: Sélection du responsable pour le
+  paiement des frais Stripe, des remboursements et des rétrofacturations
+restaurant.contract.restaurantPaysStripeFee.restaurant: Restaurant
+restaurant.contract.restaurantPaysStripeFee.cooperative: Coopérative
+restaurant.contract.onlyAdmin: Éditer les conditions contractuelles est réservé aux
+  administrateurs.
+restaurant.contract.noContract: Pas de conditions contractuelles sauvegardées. Veuillez
+  contacter un administrateur.
+restaurant.contract.showAdvanced: Montrer les réglages avancés
+restaurant.contract.variableDeliveryPrice.label: Montant variable facturé par la plateforme
+  pour la livraison
+restaurant.contract.variableDeliveryPrice.help: Le montant facturé sera calculé en
+  utilisant la tarification sélectionnée
+restaurant.contract.variableDeliveryPrice.placeholder: Veuillez sélectionner une tarification
+restaurant.contract.variableDeliveryPriceEnabled.label: Le montant facturé par la
+  plateforme est variable
+restaurant.contract.variableDeliveryPriceEnabled.disclaimer: Le montant est calculé
+  dynamiquement
+restaurant.contract.variableCustomerAmount.label: Montant variable payé par le client
+  pour la livraison
+restaurant.contract.variableCustomerAmount.help: Le prix payé par le client sera calculé
+  en utilisant la tarification sélectionnée
+restaurant.contract.variableCustomerAmount.placeholder: Veuillez sélectionner une
+  tarification
+restaurant.contract.variableCustomerAmountEnabled.label: Le montant payé par le client
+  est variable
+restaurant.contract.variableCustomerAmountEnabled.disclaimer: Le montant est calculé
+  dynamiquement
+restaurant.contract.calculation_info: Vous pouvez facturer au restaurant un montant
+  différent de celui qui est payé par le client. <br> Par exemple, vous pouvez offrir
+  la livraison au client tout en facturant une somme fixe au restaurant. <br> Vous
+  pouvez également configurer un montant dynamique (par exemple, en fonction de la
+  distance).
+restaurant.menus.noMenus: Vous n'avez pas créé de menu pour le moment.
+restaurant.menus.activate: Activer
+restaurant.menus.preview: Aperçu
+restaurant.menu_preview.title: 'Mode aperçu'
+restaurant.menu_preview.help: 'Vous consultez le menu « %menu% », qui n''est pas le
+  menu actif. Les clients voient toujours le menu actif.'
+restaurant.menu_preview.exit: Revenir au menu actif
+restaurant.menus.activated: Le menu « %menu_name% » a bien été activé. Il sera désormais
+  affiché sur la page du restaurant
+restaurant.closingForm.title: Ajouter une fermeture temporaire
+restaurant.closingForm.reason.label: Motif
+restaurant.closingForm.dates.label: Fermeture de/à
+restaurant.list.orders: Commandes
+restaurant.list.refunds: Remboursements
+restaurant.list.products: Produits
+restaurant.list.product_options: Options
+restaurant.list.catalogs: Catalogues
+restaurant.list.active_catalog: Catalogue activé
+restaurant.list.planning: Planning
+restaurant.list.settings: Paramètres
+restaurant.list.norestaurant: Pas de restaurant pour le moment
+restaurant.list.preparationTime: Préparation
+restaurant.list.stats: Statistiques
+restaurant.list.depositRefund: Consigne
+restaurant.product_options.help: "Les options permettent de rendre les produits <strong>configurables</strong>\n\
+  <br>\nIls permettent par exemple d'ajouter des suppléments, ou de choisir les éléments\
+  \ d'un menu (accompagnement, boisson…)\n<br>\nPour chaque option, vous pouvez définir\
+  \ une liste de valeurs\n"
+restaurant.product_options.list.values: Valeurs
+restaurant.form.uploadImage: Uploader une image
+restaurant.stats.order_number: Numéro de commande
+restaurant.stats.delivered_on: Livrée le
+restaurant.stats.total_products_including_all_taxes: Total produits TTC
+restaurant.stats.total_products_excluding_taxes: Total produits hors taxes
+restaurant.stats.delivery: Livraison
+profile.addresses.breadcrumb: Adresses
+profile.addresses.empty: Pas d'adresse sauvegardée pour le moment !
+profile.orders.empty: Pas de commande pour le moment !
+profile.myDeliveries: Mes livraisons
+profile.myStores: Mes magasins
+profile.myRestaurants: Mes restaurants
+profile.myRestaurants.noRestaurants: Vous n'avez pas encore de restaurants
+profile.myAccount: Mon compte
+profile.myTracking: Mes itinéraires
+profile.myShifts: Mes créneaux
+profile.myOrders: Mes commandes
+profile.myAddresses: Mes adresses
+profile.myReferrals: Mes parrainages
+profile.myPersonalInfo: Mes données personnelles
+profile.payment: Paiement
+profile.task.noTasks: Aucune tâche programmée
+profile.task.dueDate: Échéance
+profile.task.address: Adresse
+profile.task.complete: Terminer
+profile.task.date: Date
+profile.addresses.newAddress: Nouvelle adresse
+profile.addresses.add: Ajouter
+profile.editProfile: Modifier le profil
+profile.payment.title: Paiement
+profile.payment.stripeConnected: Votre compte Stripe est connecté
+profile.username: Nom d'utilisateur
+profile.email: Email
+profile.telephone: Numéro de téléphone
+profile.familyName: Nom
+profile.givenName: Prénom
+profile.fullName: Nom complet
+profile.managedStores: Magasins gérés par l'utilisateur
+profile.managedRestaurants: Restaurants gérés par l'utilisateur
+profile.accountType: Type de compte
+order.cart.title: Panier
+order.cart.donation: Dons aux associations
+order.items.products_with_count: Produits (%count%)
+order.summary.heading: Commande %number%
+order.total_excluding_tax: Total HT
+order.total_including_tax: Total TTC
+order.items_total: Total produits
+order.total_tax: TVA
+order.total_tax_by_rate: TVA %name%
+order.preparation_expected_at: Préparation à démarrer pour %date%
+order.preparation_expected_for: Préparation attendue pour %date%
+order.net_total_including_tax: Total TTC (net)
+order.stripe_fee: Frais bancaires
+order.fee: Frais plateforme
+order.shipping_date.title: Votre horaire de livraison
+order.payment.title: Vos informations de paiement
+order.payment.expiration.label: Expiration
+order.payment.month.label: Mois
+order.payment.year.label: Année
+order.payment.card_number.label: Numéro de carte
+order.payment.total: Payer %total%
+order.payment.card_number.help: 'Un <a href="https://stripe.com/docs/testing#cards"
+  target="_blank" tabindex="-1">numéro de test</a> Stripe est pré-rempli. Aucun compte
+  ne sera débité.'
+order.payment.cvc: CVC
+order.payment.waiting_for_confirmation: En attente de la confirmation de votre banque…
+order.state.cart: Panier
+order.state.accepted: Acceptée
+order.state.refused: Refusée
+order.state.new: Nouveau
+order.state.fulfilled: Réalisée
+order.state.cancelled: Annulée
+order.adjustment_type.delivery: Livraison
+order.adjustment_type.platform_fees: Frais CoopCycle
+order.adjustment_type.tip: Pourboire
+order.delivery_time: Livraison %time%
+order.public_link: Lien public
+order.payments: Paiements
+order.notes: Commentaires du client
+payment.state.cart: Panier
+payment.state.new: Nouveau
+payment.state.authorized: Autorisé
+payment.state.completed: Terminé
+payment.state.failed: Echec
+payment.state.cancelled: Annulé
+payment.state.refunded: Remboursé
+payment.state.refunded_partially: Remboursé partiellement
+order.list.total: Total
+order.list.shippedAt: Heure de livraison
+order.list.type: Type
+order.list.customer: Client
+order.list.state: État
+order.list.summary: Résumé
+order.list.summary.restaurant.text: Livraison au restaurant <a href="%restaurant_url%">%restaurant_name%</a>
+order.list.summary.deleted_restaurant.text: Livraison au restaurant %restaurant_name%
+order.list.summary.delivery.text: Livraison %distance%, %vehicle%
+order.list.receipt: Reçu
+order.list.generate_receipt: Générer
+vehicle.bike: Vélo
+vehicle.cargo_bike: Vélo cargo
+task.form.dateRange: Créneau pour la réalisation
+task.status.done: Succès
+task.status.failed: Échec
+task.status.todo: À faire
+form.task.address.label: Adresse
+form.task.courier.label: Coursier
+form.task.comments.label: Commentaires
+form.task.comments.placeholder: Précisez tous les détails utiles à l'exécution de
+  la tâche
+form.task.status.label: Status
+form.task.telephone.label: Téléphone
+form.task.recipient.label: Contact
+form.task.recipient.help: Spécifiez le nom de la personne à contacter
+form.task.dropoff.doorstep.label: Dépôt au pas de la porte
+form.task_event.notes.placeholder: 'Ex : adresse introuvable, aucun problème…'
+form.task_event.notes.help: Vous pouvez modifier le commentaire
+form.task_complete.done.label: Terminer
+form.task_complete.fail.label: Signaler un problème
+task.type.PICKUP: Retrait
+task.type.DROPOFF: Dépôt
+task.previous_task_not_completed_yet: La tâche précédente n'a pas été complétée
+demo.disclaimer: <i class="fa fa-bullhorn"></i>  Bienvenue sur la démo de la plateforme
+  <a target="_blank" href="https://coopcycle.org">CoopCycle</a>
+demo.disclaimer.subtitle: <a target="_blank" href="https://coopcycle.org/fr/aide/comment-utiliser-la-demo/"><i
+  class="fa fa-info-circle"></i>  Comment utiliser cette démo ?</a>
+maintenance.disclaimer: Le mode maintenance est activé
+cart.title: Panier
+cart.widget.title: Vos détails de livraison
+cart.widget.button: Commander
+checkout.breadcrumb.address: Adresse
+checkout.breadcrumb.payment: Paiement
+checkout.breadcrumb.confirm: Confirmation
+checkout.previous: Précédent
+form.geojson_upload.file: Fichier
+form.store_type.pricing_rule_set.label: Tarification
+form.store_type.pricing_rule_set.warning: Sans tarification,
+  le prix de livraison ne peut pas être calculé et suivi pour la facturation.
+  De plus, la contribution basée sur le montant de la commande ne sera pas disponible.
+form.store_type.pricing_rule_set.warning.list: La tarification n'est pas configurée
+form.store_type.prefill_pickup_address.label: Remplir automatiquement l'adresse de
+  retrait
+form.store_type.create_orders.label: Créer des commandes
+form.delivery.vehicle.VEHICLE_BIKE: Vélo
+form.delivery.vehicle.VEHICLE_CARGO_BIKE: Vélo cargo
+form.store_type.pricing_rule_set.placeholder: Choisissez une tarification
+form.store_type.setAsDefault.label: Définir comme adresse par défaut
+form.store_type.defaultAddress.label: Adresse par défaut
+form.store_type.time_slot.label: Tranche horaire
+form.store_type.weight_required.label: Exiger le poids
+form.store_type.packages_required.label: Exiger la marchandise
+form.store_type.packages_required.disabled_help: Veuillez configurer un ensemble de paquets dʼabord
+form.delivery.vehicle.placeholder: Choisissez un type de véhicule
+form.delivery.pickup.label: Retrait
+form.delivery.pickup.address_placeholder: Entrez l'adresse de retrait
+form.delivery.dropoff.label: Dépôt
+form.delivery.dropoff.address_placeholder: Entrez l'adresse de dépôt
+form.delivery.weight.label: Poids
+form.delivery.weight.help: Veuillez indiquer le poids en grammes (1kg = 1000g)
+form.delivery.vehicle.label: Vélo classique, ou vélo cargo ?
+form.delivery.pickup.doneBefore.label: Heure de retrait
+form.delivery.dropoff.doneBefore.label: Heure de dépôt
+form.delivery.distance.label: Distance
+form.delivery.duration.label: Durée
+form.delivery.store.label: Magasin
+form.delivery.store.placeholder: Rechercher un magasin…
+form.delivery.confirm.label: Confirmer
+form.delivery.price.label: Prix
+form.delivery.price.missing: Contactez-nous pour plus de détails
+form.delivery.price.missing.incident: "Commande #%number%: Le prix de livraison n'a pas pu être calculé. Veuillez l'entrer manuellement et vérifier la tarification."
+form.delivery.to_be_confirmed.warning: Vous devez confirmer la commande
+form.delivery.has_order.info: Cette livraison est liée à une commande
+form.delivery.view_order: Voir la commande
+form.delivery.time_slot.label: Tranche horaire
+form.order.accept.label: Accepter
+form.order.accept.help: Lorsque vous aurez accepté la commande, le client sera notifié
+  par email.
+form.order.refuse.label: Refuser
+form.order.fulfill.label: Terminer
+form.order.payment_complete.label: Valider
+form.order.payment_refund.label: Rembourser
+form.order.refund_modal.title: Remboursement
+form.payment.state.label: État
+form.payment.amount.label: Montant
+form.payment.refund_amount.label: Montant remboursé
+form.payment.last_update.label: Dernière mise à jour
+form.payment.refund_amount.help: Le montant que vous indiquez sera remboursé au client
+form.delivery_embed.name.label: Nom
+form.delivery_embed.name.help: Votre nom ou le nom de l'entreprise
+form.delivery_embed.telephone.label: Numéro de téléphone
+form.delivery_embed.vehicle.disclaimer: Nous livrons en vélo cargo les objets de plus
+  de 50x40x20 (cm) ou dont le poids excède 6kg.
+form.address.streetAddress.label: Adresse
+form.address.streetAddress.error.noLatLng: Veuillez sélectionner une adresse dans
+  la liste déroulante
+form.address.name.label: Nom
+form.address.name.placeholder: Maison, bureau…
+form.address.addressLocality.label: Ville
+form.address.postalCode.label: Code postal
+form.address.description.label: Instructions
+form.address.description.placeholder: 2ème porte à gauche…
+form.address.company.label: Entreprise
+form.address.company_name.label: Nom de l'entreprise
+form.address.company.business_reference.label: Contact de la personne référente pour
+  l’entreprise
+form.address.company.function.label: Poste
+form.address.company.collaborator_number.label: Nombre de collaborateur-ices
+form.address.company.meal_estimate.label: Estimation du nombre de repas (par jour)
+form.company.make_the_request.label: Faire la demande
+pricing_rule_set.new: Nouvelle tarification
+form.pricing_rule_set.name.label: Nom
+form.pricing_rule_set.rules.label: Règles
+form.pricing_rule.price.label: Prix
+form.preparation_time_rule.expression.label: Expression
+form.preparation_time_rule.time.label: Temps
+form.preparation_time.defaults_warning: "Ce restaurant n'a pas de temps de préparation\
+  \ personnalisé pour le moment. Les règles par défaut ont été copiées ci-dessous,\
+  \ vous pouvez les modifier.\n"
+form.settings.date_time: Date et heure
+form.settings.stripe.title: Compte Stripe
+form.settings.stripe.help: 'Stripe est le service de paiement que nous utilisons pour
+  sécuriser le paiement par carte bleue. Pour utiliser la partie e-commerce de la
+  plateforme, il est nécessaire de configurer cette section, ainsi que Stripe Connect.
+  Stripe prend une commission de 0.25cts + 1.4% par paiement (indicatif, tarifs actualisés
+  <a href="https://stripe.com/fr/pricing">ici</a>) à la charge du commerçant. '
+form.settings.stripe_testmode.help: "En mode « test », vous devez utiliser des <a\
+  \ href=\"https://stripe.com/docs/testing\">cartes de test</a> pour faire des achats.\
+  \ <strong>Personne n'est débité, aucun argent échangé.</strong> "
+form.settings.stripe_enable_livemode.help: Pour activer le mode « live », vous devez
+  configurer les identifiants « live ».
+form.settings.brand_name.label: Nom de la marque
+form.settings.stripe_publishable_key.label: Clé publique Stripe
+form.settings.stripe_publishable_key.help: "Créez un compte Stripe pour récupérer\
+  \ votre <a href=\"https://stripe.com/docs/dashboard#api-keys\">clé publique</a>\n"
+form.settings.stripe_secret_key.label: Clé secrète Stripe
+form.settings.stripe_secret_key.help: "Créez un compte Stripe pour récupérer votre\
+  \ <a href=\"https://stripe.com/docs/dashboard#api-keys\">clé secrète</a>\n"
+form.settings.stripe_connect_client_id.label: Identifiant Stripe Connect
+form.settings.stripe_connect_client_id.help: "Récupérez l'identifiant Stripe Connect\
+  \ sur la <a href=\"https://dashboard.stripe.com/settings/connect/onboarding-options/oauth\"\
+  >page des paramètres</a>\n"
+form.settings.latlng.label: Coordonnées géographiques
+form.settings.latlng.help: "Spécifiez la latitude et la longitude par défaut. Vous\
+  \ pouvez l'obtenir sur <a href=\"https://www.latlong.net/\">latlong.net</a>\n"
+form.settings.administrator_email.label: Email de l'administrateur
+form.settings.administrator_email.help: Les notifications seront envoyées à cet email
+form.settings.phone_number.label: Numéro de téléphone
+form.settings.phone_number.help: Ce numéro sera affiché aux clients
+form.settings.enable_restaurant_pledges.label: Autoriser les clients à suggérer des
+  restaurants
+form.settings.subject_to_vat.label: Assujetti à la tva
+form.suggest.name.label: Nom du restaurant
+form.suggest.name.help: Veuillez indiquer le nom exact
+form.suggest.message: "Vous ne trouvez pas votre restaurant préféré ?\n<br>\nDonnez-nous\
+  \ son nom et son adresse. Ensuite les autres utilisateur·ice·s pourront voter afin\
+  \ de le voir apparaître dans la liste des restaurants.\n<br>\nCela nous permettra\
+  \ de mieux identifier les restaurants à démarcher et leur apporter la preuve d'une\
+  \ réelle demande.\n"
+form.suggest.thank_you_message: Merci de nous avoir suggéré ce restaurant !
+restaurant.suggest.message: "Aidez-nous à convaincre %restaurant.name% de travailler\
+  \ avec %brand_name% !\n<br>\nPour le voir sur la plateforme nous avons besoin de\
+  \ vous et de votre voix afin d'appuyer notre future demande de collaboration avec\
+  \ cette enseigne.\n"
+restaurant.suggest.vote: Je vote pour %name%
+restaurant.suggest.has_voted: Vous avez déjà voté pour ce restaurant !
+restaurant.suggest.banner_disclaimer: Ce restaurant n'est pas disponible pour le moment.
+  Votez pour %restaurant.name% !
+pledge.vote_count_equals_two: '%first_user% et %second_user% ont voté pour ce restaurant'
+pledge.vote_count_equals_one: '%username% a voté pour ce restaurant'
+pledge.vote_count_human: '%number_of_votes% votes : %usernames% et %rest% autre(s)'
+pledge.suggested_by: Suggéré par @%username%
+pledge.accept: Accepter
+pledge.reject: Refuser
+form.suggest.submit.label: Enregistrer
+form.maintenance.enable.label: Activer la maintenance
+form.maintenance.disable.label: Désactiver la maintenance
+form.maintenance.enable.alert: Vous allez activer le mode maintenance.<br>Seuls les
+  administrateurs auront accès au site.
+form.maintenance.disable.alert: Vous allez désactiver le mode maintenance
+form.maintenance.message.label: Message
+mardown_formatting.help: Vous pouvez écrire du texte au format Markdown
+form.banner.enable.label: Activer la bannière
+form.banner.disable.label: Désactiver la bannière
+form.banner.enable.alert: Vous allez activer la bannière
+form.banner.disable.alert: Vous allez désactiver la bannière
+form.banner.message.label: Message affiché dans la bannière
+form.stripe_livemode.enable.label: Utiliser Stripe en mode « live »
+form.stripe_livemode.enable.alert: En mode « live », les cartes seront débitées.
+form.stripe_livemode.disable.label: Utiliser Stripe en mode « test »
+form.stripe_livemode.disable.alert: En mode « test », les cartes ne seront pas débitées.
+form.stripe_livemode.disable_and_enable_maintenance.label: Passer en mode « test »
+  et activer la maintenance
+form.stripe_livemode.disable_and_enable_maintenance.alert: Vous êtes actuellement
+  en mode « live ».<br>Si vous souhaitez passer en « test », le mode maintenance sera
+  activé automatiquement.
+form.settings.currency_code.label: Devise
+form.local_business.stripe_account.title: Compte Stripe
+form.local_business.stripe_account.help: Connectez un compte Stripe pour transférer
+  de l'argent sur un autre compte bancaire
+form.local_business.stripe_account.connect_button.text: Connexion avec Stripe
+form.local_business.stripe_account.not_configured: Vous ne pouvez pas encore connecter
+  un compte
+form.local_business.stripe_account.success: Compte Stripe connecté avec succès
+form.local_business.stripe_account.need_stripe_account: "Vous n'avez pas encore créé\
+  \ de compte Stripe pour ce restaurant. Stripe est notre prestataire pour les paiements,\
+  \ qui nous permet de sécuriser les paiements sur la plateforme et de transférer\
+  \ les fonds vers votre compte bancaire.<br>\nPour créer un compte Stripe pour ce\
+  \ restaurant <a href=\"%stripeAuthorizeURL%\">cliquez ici</a>.\n"
+form.local_business.stripe_account.link_ok: "Ce restaurant est lié à un compte Stripe\
+  \ et peut donc recevoir des paiements depuis la plateforme.<br>\nPour accéder au\
+  \ compte Stripe lié, <a href=\"https://dashboard.stripe.com/\" target=\"_blank\"\
+  >rendez vous sur votre dashboard Stripe</a>.\n"
+form.local_business.mercadopago_account.title: Compte MercadoPago
+form.menu_item.name.label: Nom
+form.menu_item.price.label: Prix
+form.menu_item_modifier.name.label: Nom du groupe
+form.menu_item_modifier.price.label: Prix
+form.menu_item_modifier.calculusStrategy.label: Coût du supplément
+form.menu_taxon.name.label: Nom
+form.menu_taxon.add_child.label: Ajouter une section
+form.menu_taxon.child_name.placeholder: "Exemple : plats, desserts…\n"
+form.menu_editor.products_panel.title: Produits
+form.menu_editor.save.label: Enregistrer les modifications
+form.menu_editor.zelty.help: 'Ce menu est importé depuis Zelty. Les sections et les
+  produits sont gérés dans Zelty et ne peuvent donc pas être modifiés ici : le prochain
+  import écraserait les changements. Vous pouvez toujours réordonner les sections :
+  cet ordre ne sert qu''à l''affichage sur CoopCycle.'
+form.menu_editor.help: "Utilisez l'éditeur ci-dessous pour composer les élements du\
+  \ menu\n<br>\nGlissez-déposez les produits dans les sections sur la gauche pour\
+  \ les rendre disponibles à la vente\n<br>\nSi vous souhaitez retirer un produit\
+  \ de la vente, déposez-le dans la section « Produits » à droite\n<br>\nN'oubliez\
+  \ pas de cliquer sur le bouton « Enregistrer les modifications » ci-dessous\n"
+form.menu_editor.products.help: "Pour ajouter des produits dans la liste de droite,\
+  \ ajoutez-les d'abord au <a href=\"%products_url%\">catalogue</a>"
+form.menu_editor.taxon_modal.title: Modifier une section
+form.product.name.label: Nom
+form.product.description.label: Description
+form.product.price.label: Prix
+form.product.taxCategory.label: Taxes
+form.product.enabled.label: Activé
+form.product.allergens.label: Allergènes
+form.product.allergens.help: Ce produit contient-il les allergènes suivants ?
+form.product.restricted_diets.label: Régimes restreints
+form.product.restricted_diets.help: Ce produit convient-il aux régimes alimentaires
+  suivants ?
+form.product.confirm.label: Confirmer la modification
+form.product.confirm.help: "Vous avez modifié le nom du produit. S'il s'agit d'une\
+  \ <strong>modification mineure</strong> (faute d'orthographe, majuscule…), cliquez\
+  \ sur « Confirmer la modification ».\n<br>\nDans le cas contraire, vous devez <a\
+  \ href=\"%link%\">créer un nouveau produit</a>, afin de pouvoir distinguer les produits\
+  \ vendus et conserver un historique. "
+form.product.reusable_packaging_enabled.label: Activer les emballages réutilisables
+  pour ce produit
+form.product.reusable_packaging.loopeat_mandatory_warning: Ce restaurant impose
+  l'emballage zéro déchet pour les commandes, mais aucun emballage réutilisable
+  n'est configuré pour ce produit. Si ce produit n'est pas concerné par l'emballage
+  zéro déchet (une boisson par exemple), vous pouvez ignorer cet avertissement.
+form.product.reusable_packaging.label: Type d'emballage réutilisable
+form.product.reusable_packaging_unit.label: Nombre d'unités
+form.product_option.name.label: Nom
+form.product_option.strategy.label: Calcul du prix
+form.product_option.add_value.label: Ajouter une valeur
+form.product_option.values.title: Valeurs
+form.product_option.values.help: Vous devez définir une liste de valeurs pour cette
+  option
+form.product_option_value.value.label: Valeur
+form.product_option_value.price.label: Prix
+form.product_option_value.weight.label: Poids
+form.product_option_value.weight.help: Poids ajouté au produit quand cette option est choisie (facultatif)
+form.product_option.additional.label: Cette option est un supplément
+form.product_option.additional.help: Le client pourra choisir plusieurs valeurs, sans
+  être obligé d'en choisir au moins une
+form.checkout_address.notes.label: Laissez un message pour le restaurant
+form.checkout_address.notes.placeholder: "Exemple : sans sauce, sans tomates…\n"
+form.checkout_address.notes.help: Votre remarque sera transmise au restaurant
+form.checkout_address.promotion_coupon.label: Code promotionnel
+form.checkout_address.telephone.label: Téléphone
+form.checkout_address.reusable_packaging_enabled.label: Je veux des emballages réutilisables
+  (%price%)
+form.checkout_address.reusable_packaging_loopeat_enabled.label: Activer l'option zéro déchet
+form.checkout_address.reusable_packaging.loopeat.learn_more: En savoir plus à propos
+  de LoopEat
+form.checkout_address.reusable_packaging.loopeat.reusable_quantity.label: Votre commande
+  présente <strong>%count%</strong> plat adapté à la livraison zero déchet, pour un total de <strong>%amount%</strong> de consigne|Votre commande
+  présente <strong>%count%</strong> plats adaptés à la livraison zero déchet, pour un total de <strong>%amount%</strong> de consigne
+form.checkout_address.reusable_packaging.loopeat.available_credits.label: Vous avez
+  <strong>%amount%</strong> sur votre cagnotte %name%
+form.checkout_address.reusable_packaging.loopeat.available_credits.help: (1 crédit
+  = 1 plat dans une lunchbox)
+form.checkout_address.reusable_packaging.loopeat.containers.label: Vous avez
+  <strong>%count%</strong> boîte chez vous, pour un total de <strong>%amount%</strong>|Vous avez
+  <strong>%count%</strong> boîtes chez vous, pour un total de <strong>%amount%</strong>
+form.checkout_address.reusable_packaging.loopeat.return_pledge_label: Vous allez rendre
+  %field% lunchbox LoopEat au coursier
+form.checkout_address.reusable_packaging.loopeat.no_pledge_label: Vous n'avez pas
+  de lunchbox à rendre.
+form.checkout_address.reusable_packaging.loopeat.enough_credits: C'est tout bon, vous pouvez finaliser votre commande !
+form.checkout_address.reusable_packaging.loopeat.confirm: Valider
+form.checkout_address.reusable_packaging.loopeat.add: Ajouter %missing% crédits
+form.checkout_address.reusable_packaging.loopeat.manage_account: Gérer mon compte zéro déchet
+form.checkout_address.reusable_packaging.loopeat.website: Site Internet %name%
+form.checkout_address.reusable_packaging.loopeat.how_it_works: Comment ça marche ?
+form.checkout_address.reusable_packaging.loopeat.enable_zero_waste: Activez l'option zéro déchet pour bénéficier d'un service de boîtes réutilisables consignées sur votre commande
+form.checkout_address.reusable_packaging.loopeat.connect: Veuillez créer ou connecter votre compte %name% à %brand_name% pour régler votre consigne, ou désactivez l'option zéro déchet.
+form.checkout_address.reusable_packaging.loopeat.connect_mandatory: Veuillez créer ou connecter votre compte %name% à %brand_name% pour régler votre consigne.
+form.checkout_address.reusable_packaging.loopeat.connect_account: Se connecter à %name%
+form.checkout_address.reusable_packaging.loopeat.add_credits: Créditer ma cagnotte
+form.checkout_address.reusable_packaging.loopeat.manage_deposit: Gérer ma consigne
+form.checkout_address.quote.label: Demander un devis
+form.checkout_address.add_promotion.label: Appliquer
+form.checkout_address.tip_amount.label: Pourboire
+form.checkout_address.tip_amount.help: Merci ❤
+form.checkout_address.add_tip.label: Appliquer
+form.checkout_payment.method.label: Veuillez choisir un moyen de paiement
+form.checkout_address.takeaway.disclaimer: Vous avez opté pour le retrait sur place
+  de votre commande. Vous vous engagez à venir récupérer votre commande le jour et
+  l'heure indiqués.
+form.checkout_address.takeaway.contact: En cas de problème, contactez l'établissement
+  au %telephone%.
+form.checkout_address.takeaway.no_show_disclaimer: Si vous ne vous présentez pas,
+  nous encaisserons la commande dans son intégralité.
+form.task_export.start.label: Début
+form.task_export.end.label: Fin
+form.api_app.name.label: Nom de l'application
+form.api_app.store.label: Magasin
+form.api_app.client_id.label: Identifiant
+form.api_app.client_secret.label: Clé secrète
+form.credit_note.user_search.help: La réduction ne sera utilisable que par cet utilisateur
+form.credit_note.amount.label: Montant
+form.credit_note.name.label: Nom
+form.credit_note.name.help: Le nom de la réduction qui sera affichée dans le panier
+form.credit_note.restaurant.help: La réduction ne sera utilisable qu'en cas de commande
+  dans ce restaurant. Laissez vide pour appliquer à tous les restaurants.
+form.embed_settings.name.label: Nom
+form.embed_settings.name.help: Visible uniquement par les administrateurs, pour distinguer les formulaires
+form.embed_settings.store.label: Magasin
+form.embed_settings.store.placeholder: Aucun magasin
+form.embed_settings.store.help: Les livraisons commandées via ce formulaire seront rattachées à ce magasin
+form.embed_settings.with_vehicle.label: Ajouter le choix du type de véhicule
+form.embed_settings.with_weight.label: Demander le poids de la marchandise
+form.embed_settings.banner_content.label: "Message personnalisé"
+form.embed_settings.banner_content.preview: "Aperçu du message personnalisé"
+form.resend_confirmation_email.submit.label: Renvoyer l'email
+form.time_slot.name.label: Nom
+form.time_slot.working_days_only.label: Limiter les choix aux jours ouvrés
+form.time_slot_choice.start_time.label: Date de début
+form.time_slot_choice.end_time.label: Date de fin
+form.time_slot.prior_notice_hours.label: Délai de prévenance (heures)
+form.user.quotes_allowed.label: Autoriser cet utilisateur à faire des demandes de
+  devis
+form.reusable_packaging.name.label: Nom
+form.reusable_packaging.is_tracked.label: Suivi activé
+form.reusable_packaging.price.label: Prix
+form.reusable_packaging.on_hand.label: Stock
+form.deposit_refund_settings.deposit_refund_optin.label: Le système de consigne est
+  optionnel
+form.deposit_refund_settings.deposit_refund_optin.help: Lorsque le système de consignes
+  est optionnel, le client pourra choisir s'il veut ou non des emballages. Lorsqu'il
+  est obligatoire, les emballages seront automatiquement ajoutés au total de la commande.
+form.new_order.variant_name.label: Nom du produit
+form.new_order.variant_name.help: Le nom qui apparaîtra dans le résumé de la commande
+  et la facture
+form.new_order.variant_price.label: Prix TTC
+form.customize.about_us.label: Contenu de la page « à propos »
+promotion_coupon.used.label: Nombre d'utilisations
+product_option.strategy.free: Gratuit
+product_option.strategy.option_value: Chaque choix a un prix différent
+roles.ROLE_ADMIN: Administrateur
+roles.ROLE_COURIER: Coursier
+roles.ROLE_RESTAURANT: Restaurant
+roles.ROLE_STORE: Magasin
+roles.ROLE_USER: Utilisateur
+user.edit.roles.help: Configurez les autorisations de l'utilisateur
+user.edit.enabled.label: Activé
+user.edit.disabled.label: Désactivé
+user.edit.enabled.help: Un utilisateur désactivé est déconnecté et ne peut plus se
+  connecter à la plateforme.
+user.profile.familyName: Nom
+user.profile.givenName: Prénom
+roles.ROLE_ADMIN.help: "Administrateur : Accès total à toutes les fonctions\n"
+roles.ROLE_COURIER.help: "Coursier : visualiser les courses à faire, changer l'état\
+  \ des courses qui lui sont assignées…\n"
+roles.ROLE_RESTAURANT.help: "Restaurant : gérer les restaurants qui lui sont assignés,\
+  \ gérer les commandes…"
+roles.ROLE_STORE.help: 'Magasin : gérer les magasins qui lui sont assignés, créer
+  des courses…'
+stores.manage: Gérer
+stores.settings: Paramètres
+stores.createNewDelivery: Créer une livraison
+stores.createNewOrder: Créer une nouvelle commande
+stores.users: Utilisateurs
+stores.pricing_rule_set: Tarification
+stores.deliveries: Livraisons
+stores.deliveries.heading: 'Livraison %delivery_id% - %delivery_distance%'
+stores.deliveries.heading2: 'Livraison %delivery_id%'
+stores.api_keys: Clés d'API
+stores.deliveries.task_unassigned: Non assignée
+stores.orders: Commandes
+stores.addresses: Adresses
+stores.deliveries.bookmarks: Commandes enregistrées
+stores.deliveries.bookmarks.empty_message: Marquez les commandes sur la page de Livraison pour les retrouver facilement plus tard
+stores.deliveries.bookmarks.remove: Retirer des commandes enregistrées
+stores.deliveries.bookmarks.confirm: 'Confirmez-vous la suppression de %number% des commandes enregistrées ?'
+stores.deliveries.bookmarks.error: Impossible de supprimer le signet
+stores.metrics.orders: Commandes
+stores.metrics.yesterday: Hier
+stores.metrics.last_days: '%count% derniers jours'
+stores.metrics.breakdown: Jour par jour
+stores.metrics.day: Jour
+stores.metrics.total: Total
+stores.recurrence_rules: Règles de récurrence
+stores.recurrence_rules.empty_message: Lorsqu\'une commande récurrente est créée, les règles de récurrence apparaîtront ici
+recurrence_rules.table.repeat: Répéter
+recurrence_rules.table.generate_orders: Générer des tâches/commandes automatiquement
+recurrence_rules.table.created_at: Règle créée
+recurrence_rules.from_date: "À partir du %date%"
+recurrence_rules.until_date: "Jusqu'au %date%"
+recurrence_rules.inactive: Inactive aujourd'hui
+recurrence_rule.legacy: Supprimer cette règle dans le panneau de dispatch
+recurrence_rule.price.missing: Le prix de livraison n'a pas pu être calculé. Veuillez vérifier la tarification.
+suggest.submitted.title: Merci de nous avoir suggéré ce restaurant !
+meta.title: Plateforme de livraison pour les sociétés coopératives
+admin.settings.missing_mandatory_settings: "Des paramètres obligatoires sont manquants.\n\
+  Allez à la <a href=\"%settings_url%\">page des paramètres</a> pour les configurer.\n"
+index.map.tip: Utilisez la carte ci-dessous pour trouver des restaurants
+index.banner: De bons plats livrés à domicile
+index.our_restaurants: Nos restaurants
+index.view_all_restaurants: Voir tous les restaurants
+index.our_shops: Nos commerces
+index.view_all_shops: Voir tous les commerces
+pagination.previous: Précédent
+pagination.next: Suivante
+basics.save: Enregistrer
+basics.next: Suivant
+basics.continue: Continuer
+basics.powered_by: Propulsé par <a href="https://coopcycle.org">CoopCycle</a>
+basics.edit: Modifier
+basics.editing: Édition
+basics.pause: Mettre en pause
+basics.resume: Reprendre
+basics.add: Ajouter
+basics.view: Voir
+basics.delete: Supprimer
+basics.cancel: Annuler
+basics.open: Ouvert
+basics.tomorrow: Demain
+basics.price: Prix
+basics.tax_category: TVA
+basics.export: Exporter
+basics.name: Nom
+basics.today: Aujourd'hui
+basics.are_you_sure: Êtes-vous sûr‧e ?
+basics.no_entries: Aucun élément pour l'instant
+basics.created_at: Créé le %date%
+basics.date_range: Du %start% au %end%
+basics.total_including_tax: Total TTC
+basics.platform_fees: Frais de plateforme
+basics.net_income: Revenu net
+basics.send_invitation: Envoyer une invitation
+basics.send_invitation.confirm: Votre invitation a bien été envoyée ! Vous pouvez
+  à présent éditer les paramètres du nouvel utilisateur.
+basics.send_invitation.invitated_user_after_password_confirmation: Votre compte a
+  bien été créer, veuillez vérifier dès à présent vos <a target="_blank" href="%restaurantEditUrl%">informations
+  personnelles</a>
+basics.address: Adresse
+warehouses.breadcrumb: Entrepôts
+warehouses.breadcrumb.help: Définir les entrepôts
+adminDashboard.embed.title: Formulaires
+embed.delivery.title: Formulaire de création de livraison
+embed.delivery.configure_pricing_rule_set: Vous devez d'abord configurer un règle
+  tarifaire à appliquer
+embed.delivery.iframe_code: Utilisez le code HTML ci-dessous pour intégrer le formulaire
+  sur votre site
+embed.breadcrumb.start: Information
+embed.breadcrumb.summary: Résumé
+embed.breadcrumb.confirm: Confirmation
+embed.payment.heading: Payer ma commande
+embed.delivery.summary.title: Résumé de votre commande
+embed.delivery.use_form_below: Utilisez le formulaire ci-dessous pour payer votre
+  commande par carte bancaire
+embed.delivery.paid_at: Paiement effectué le %date%
+embed.delivery.contact_heading: Contact
+embed.delivery.specify_billing_address: Spécifier une adresse de facturation
+embed.delivery.billing_address: Adresse de facturation
+notifications.empty: Aucune notification
+notifications.tap_to_open: Appuyez pour ouvrir
+notifications.delivery_created: Une livraison avec enlèvement %date% a été créée
+notifications.deliveries_created: '%count% livraisons avec enlèvement %date% ont été créées'
+notifications.deliveries_created.no_date: '%count% livraisons ont été créées'
+notifications.delivery_updated: 'La livraison avec enlèvement %date% a été modifiée par %store%'
+notifications.delivery_cancelled: 'La livraison avec enlèvement %date% a été annulée par %store%'
+notifications.delivery_changed.order: 'Commande %number%'
+notifications.tasks_changed: Les tâches du %date% ont changé !
+notifications.tasks_changed_today: Vos tâches pour aujourd'hui ont été mises à jour
+notifications.shifts.assigned: Un créneau vous a été assigné le %date%
+notifications.shifts.week_assigned: Vos créneaux pour la semaine du %date% ont été publiés
+notifications.shifts.waitlist_promoted: Une place s'est libérée — vous êtes maintenant assigné(e) à un créneau le %date%
+notifications.shifts.schedule_published: Votre planning de la semaine du %date% a été publié
+shifts.calendar.break: 'Pause : %minutes% min'
+payroll.export.username: Identifiant
+payroll.export.name: Nom
+payroll.export.planned_hours: Heures planifiées
+payroll.export.worked_hours: Heures travaillées
+payroll.export.overtime_hours: Heures supplémentaires
+payroll.export.holiday_days: Jours de congés
+notifications.holiday_request.approved: Votre demande de congés du %start% au %end% a été approuvée
+notifications.holiday_request.rejected: Votre demande de congés du %start% au %end% a été refusée
+notifications.restaurant.new_order: Nouvelle commande à confirmer
+notifications.restaurant.accepted_order: "Nouvelle commande"
+notifications.messenger_approaching: Bonjour %customer% ! Votre livreur·se %messenger%
+  est tout·e proche. Tenez-vous prêt·e !
+form.settings.notifications.title: Notifications
+form.settings.notifications.order.created: Commande créée
+form.settings.notifications.order.updated: Commande mise à jour
+form.settings.notifications.order.accepted: Commande acceptée
+form.settings.notifications.order.refused: Commande refusée
+form.settings.notifications.order.delayed: Commande retardée
+form.settings.notifications.order.cancelled: Commande annulée
+form.settings.notifications.order.picked: Commande récupérée
+form.settings.notifications.order.dropped: Commande déposée
+form.settings.notifications.order.fulfilled: Commande terminée
+form.settings.notifications.task.created: Tâche créée
+form.settings.notifications.task.updated: Tâche mise à jour
+form.settings.notifications.task.assigned: Tâche assignée
+form.settings.notifications.task.unassigned: Tâche désassignée
+form.settings.notifications.task.started: Tâche commencée
+form.settings.notifications.task.done: Tâche terminée
+form.settings.notifications.task.failed: Tâche échouée
+form.settings.notifications.task.cancelled: Tâche annulée
+form.settings.notifications.task.rescheduled: Tâche reprogrammée
+form.settings.notifications.help: En désactivant les notifications pour les événements ci-dessous,
+  les administrateurs ne recevront pas d'e-mails, ni de notifications dans la barre de menu.
+adminDashboard.statistics: Statistiques
+adminDashboard.activity.title: Activité
+activity.task.created: "@%owner% a créé la tâche #task/%aggregate_id%\n"
+activity.task.assigned: "@%owner% a assigné la tâche #task/%aggregate_id%\n"
+activity.task.unassigned: "@%owner% a désassigné la tâche #task/%aggregate_id%\n"
+activity.task.done: "@%owner% a terminé la tâche #task/%aggregate_id%\n"
+activity.task.failed: "@%owner% n'a pas pu terminer la tâche #task/%aggregate_id%\n"
+activity.task.cancelled: "@%owner% a annulé la tâche #task/%aggregate_id%\n"
+activity.order.created: "La commande #order/%aggregate_id% a été créée par @%owner%\n"
+activity.order.accepted: "La commande #order/%aggregate_id% a été acceptée\n"
+activity.order.refused: "La commande #order/%aggregate_id% a été refusée\n"
+activity.order.picked: "@%owner% a récupéré la commande #order/%aggregate_id%\n"
+activity.order.dropped: "@%owner% a livré la commande #order/%aggregate_id%\n"
+activity.order.fulfilled: "La commande #order/%aggregate_id% est terminée\n"
+activity.order.cancelled: "La commande #order/%aggregate_id% est annulée\n"
+activity.order.delayed: "La commande #order/%aggregate_id% a été retardée\n"
+activity.order.restored: "La commande #order/%aggregate_id% a été restaurée"
+embed.delivery.summary: "Vous avez demandé une course qui vous sera déposée le <strong>%dropoff_date%</strong>\
+  \ à l'adresse suivante : <strong>%dropoff_address%</strong><br>Nous avons calculé\
+  \ une distance de <strong>%distance% kilomètres</strong>. <br>Selon nos tarifs,\
+  \ cette course vous coûtera <strong>%total_excluding_tax% HT</strong> (%total_including_tax%\
+  \ TTC). "
+embed.delivery.submit.help: Cliquez pour confirmer le devis et commander la course.
+embed.delivery.confirm_message: "Nous avons bien enregistré votre demande. Votre course\
+  \ est en attente de validation. Nous allons vous envoyer un email d'ici quelques\
+  \ minutes. Vous recevrez un second mail dès que la course est confirmée."
+deliveryForm.noPriceWarning: Le tarif ne peut être calculé. Veuillez intégrer un nouveau
+  prix.
+deliveryForm.noPriceFromPricingWarning: Le tarif ne peut pas être calculé à partir
+  du prix. Entrez le manuellement ou éditez le prix.
+task.form.finish.FAIL.info: La tâche n'a pas pu être effectuée
+profile.password.change: Changez votre mot de passe
+authentication.forgot_password: Mot de passe oublié ?
+authentication.not_registered_yet: Pas encore inscrit ?
+authentication.create_account: Créez votre compte
+authentication.already_registered: Vous avez déjà un compte ?
+authentication.sign_in: Identifiez-vous
+authentication.choose_password: Choisissez votre mot de passe
+authentication.unsubscribe: Vous pourrez facilement vous désinscrire à tout moment via les liens de désinscription présents dans chacun de nos emails
+maintenance.text: Site en maintenance - Nous revenons dans quelques instants
+api_apps.breadcrumb: Clients d'API
+api_apps.created.message: Le client a bien été ajouté. Utilisez les identifiants ci-dessous
+  pour vous authentifier.
+promotions.breadcrumb: Promotions
+organizations.breadcrumb: Organisations
+promotions.breadcrumb.new_credit_note: Nouvel avoir commercial
+promotions.heading.free_delivery: Livraison offerte
+promotions.heading.free_delivery.help: Créez des codes promotionnels pour offrir la
+  livraison
+promotions.heading.credit_note: Avoirs commerciaux
+promotions.heading.credit_note.help: Créez des avoirs commerciaux uniques pour les
+  clients
+promotions.promotion_coupon.success: Votre code promotionnel %code% a été pris en
+  compte
+promotions.add_free_delivery_coupon: Ajouter un code promotionnel « Livraison offerte
+  »
+promotions.create_credit_note_coupon: Créer un avoir commercial
+delivery.table.heading.summary: Résumé
+delivery.table.heading.courier: Coursier
+delivery.table.heading.order: Commande
+delivery.table.heading.external_reference: Référence externe
+delivery.barcodes.show: Voir les codes-barres
+search.users: Rechercher un utilisateur…
+allergens.CEREALS_CONTAINING_GLUTEN: Céréales contenant du gluten
+allergens.CRUSTACEANS: Crustacés
+allergens.EGGS: Oeufs
+allergens.FISH: Poisson
+allergens.PEANUTS: Arachides
+allergens.SOYBEANS: Soja
+allergens.MILK: Lait
+allergens.NUTS: Fruits à coque
+allergens.CELERY: Céleri
+allergens.MUSTARD: Moutarde
+allergens.SESAME_SEEDS: Graines de sésame
+allergens.SULPHUR_DIOXIDE_SULPHITES: Dioxyde de soufre
+allergens.LUPIN: Lupins
+allergens.MOLLUSCS: Mollusques
+restricted_diets.DIABETIC_DIET: Diabétique
+restricted_diets.GLUTEN_FREE_DIET: Sans gluten
+restricted_diets.HALAL_DIET: Halal
+restricted_diets.HINDU_DIET: Hindou
+restricted_diets.KOSHER_DIET: Casher
+restricted_diets.LOW_CALORIE_DIET: Faible calorie
+restricted_diets.LOW_FAT_DIET: Sans graisses
+restricted_diets.LOW_LACTOSE_DIET: Sans lactose
+restricted_diets.LOW_SALT_DIET: Sans sel
+restricted_diets.VEGAN_DIET: Vegan
+restricted_diets.VEGETARIAN_DIET: Végétarien
+restricted_diets.EGG_FREE_DIET: Sans œuf
+time_slot.human_readable: '%day% entre %start% et %end%'
+time_range: entre %start% et %end%
+time_range.same_day: "[Aujourd'hui] [%range%]"
+time_range.next_day: '[Demain] [%range%]'
+time_range.last_day: '[Hier] [%range%]'
+time_range.same_else: '[Le] LL [%range%]'
+resend_confirmation_email.disclaimer: Vous n'avez pas l'email de confirmation ? Cliquez
+  sur le bouton ci-dessous.
+sylius.ui.code: Code
+sylius.form.promotion_coupon.per_customer_usage_limit: Limite d'utilisation par client
+adminDashboard.time_slots.title: Tranches horaires
+help.title: Aide
+help.home: Accueil
+task.form.create: Créer une tâche
+task.form.timeWindow: Plage horaire
+task.form.showHistory: Voir l'historique
+task.form.modal.moreOptions: Plus d'options
+task.form.edit: Modifier la tâche %id%
+task.form.finish: Terminer la tâche
+task.form.details: Détails
+task.form.finish.DONE.info: La tâche a été terminée avec succès
+task.cancel.order_not_cancellable: "La commande %number% ne peut pas être annulée"
+form.registration.username.help: "Votre nom d'utilisateur ne peut pas dépasser 15\
+  \ caractères. Un nom d'utilisateur ne peut contenir que des caractères alphanumériques\
+  \ (lettres A-Z, chiffres 0-9) à l'exception du tiret bas (_)\n"
+form.registration.legal.label: J'accepte les Conditions Générales et la Politique
+  de Confidentialité
+form.registration.legal.help: En cochant cette case, vous acceptez nos <a href="%terms_url%">Conditions
+  Générales</a> et notre <a href="%privacy_url%">Politique de Confidentialité</a>.
+order.adjustment_type.reusable_packaging: Consigne
+form.registration.optin.newsletter.label: J'accepte de recevoir la newsletter de %brand_name%
+form.registration.optin.marketing.label: J'accepte de recevoir des promotions ponctuelles
+form.store_type.package_set.label: Ensemble de paquets
+adminDashboard.package_sets.title: Paquets
+form.package.volume_units.label: Unité de volume
+form.package.name.label: Nom
+form.package_set.packages.label: Emballages
+form.package_set.name.label: Nom
+form.package_set.duplicatePackageNames: Les noms de paquets doivent être uniques
+form.package.description.label: Description pour le client
+form.package.enter_details: Masquer/afficher les détails
+form.package.average_volume_units.label: Unités de volume moyen (VU)
+form.package.max_volume_units.label: Unités de volume maximum (VU)
+form.package.average_estimation: Estimé à 75 % du maximum si non défini
+form.package.max_volume_units : Cette valeur sera utilisée pour calculer les prix en fonction du volume
+form.package.tags.label: Tags à appliquer automatiquement aux tâches
+form.package.average_weight.label: Poids moyen (kg)
+form.package.max_weight.label: Poids maximum (kg)
+form.package.shortCode.label: Code de 2 lettres
+form.package.shortCode.help: Limité à 2 caractères
+form.time_slot.interval.label: Intervalle
+form.delivery.packages.label: Marchandise
+form.delivery.package.label: Emballage
+order_item.adjustment_type.reusable_packaging: '%quantity% × « %name% » emballage(s)'
+order.reusable_packaging.alert: Cette commande doit être conditionnée dans des emballages
+  réutilisables
+deliveries.sort.newest: Les plus récentes
+deliveries.sort.oldest: Les plus anciennes
+deliveries.filter.clear: Afficher tout
+orders.new: Nouvelle commande
+orders.duplicate: Dupliquer une commande
+organizations.new: Nouvelle organisation
+basics.copy: Copier
+orders.payment_link.send_by_email: Envoyer un lien de paiement
+orders.payment_link.sent: L'email a été envoyé
+orders.payment_refunded: Le paiement a été remboursé
+form.min_max.lower.label: Valeur min.
+form.min_max.upper.label: Valeur max.
+form.min_max.infinity.label: Pas de maximum
+form.local_business.iso_code.fr.siret: Numéro de SIRET
+form.local_business.iso_code.fr.vat_number: Numéro d'identification à la TVA
+form.local_business.iso_code.fr.rcs_number: Numéro RCS
+form.local_business.iso_code.ar.cuit: Numéro CUIT/CUIL
+receipt.title: Reçu pour votre commande n° %number%
+receipt.line_item.name: Produit
+receipt.line_item.unit_price: Prix unitaire
+receipt.line_item.quantity: Quantité
+receipt.line_item.tax_total: TVA
+receipt.line_item.total: Total
+receipt.footer_item.total_products: 'Total produits TTC'
+receipt.footer_item.total_services: 'Total services TTC'
+receipt.footer_item.total_excl_tax: Total HT
+receipt.footer_item.total_incl_tax: Total TTC
+receipt.total: Total TTC
+receipt.billing_details: Commande payée par %payment_method% le %date%
+receipt.emitter_details: Commande au restaurant <strong>%restaurant_name%</strong>
+receipt.emitter_details_delivery: "Livraison commandée auprès de <strong>%name%</strong>"
+receipt.customer.name: 'Nom :'
+receipt.customer.email: 'Mail :'
+receipt.customer.phone: 'Num tel :'
+receipt.customer.payment_method: 'Moyen de paiement :'
+profile.loopeat.connect: Connecter mon compte %name%
+profile.loopeat.connected: Compte %name% connecté
+profile.loopeat.disconnect: Déconnecter mon compte %name%
+basics.free: gratuit
+task.receipt.greeting: Cher client, chère cliente,
+task.receipt.message: Par la présente, nous confirmons que nous avons bien livré votre
+  colis à <strong>%address%</strong> le <strong>%date%</strong>
+task.receipt.received_by: Le colis a été reçu par <strong>%name%</strong>
+task.receipt.attached_images: Images jointes
+task.receipt.reference: 'Référence : <strong>%ref%</strong>'
+pod.title: Feuille de route
+pod.completed_at: du %date%
+pod.client_file_number: N° de dossier client
+pod.receipt_number: N° de récépissé
+pod.shipper_references: Référence expéditeur
+pod.consignee_orders: N° de commande destinataire
+pod.sender: Donneur d'ordre
+pod.shipper: Expéditeur
+pod.consignee: Destinataire
+pod.delivery_instructions: Instructions de livraison
+pod.handling_units: Nombre d'UM
+pod.packages: Nombre de colis
+pod.returnables: Nombre de consignés
+pod.gross_weight: Poids brut (kg)
+pod.volume: Volume (m³)
+pod.nature_of_goods: Nature de la marchandise
+pod.dangerous_goods: Marchandises dangereuses (ADR)
+pod.dangerous_goods.class: classe %class%
+pod.dangerous_goods.packing_group: GE %group%
+pod.cash_on_delivery: Contre-remboursement
+pod.bl_number: N° de B/L
+pod.no: Non
+pod.reservations: Toute réserve pour perte ou avarie doit être précise et confirmée dans les trois jours par lettre recommandée avec accusé de réception (art. L. 133-3 du Code de commerce).
+pod.signatory: 'Signataire : %name%'
+pod.signature: Signature
+pod.no_signature: Pas de signature
+pod.photos: Photos
+pod.photo: Photo
+pod.legal: Feuille de route reconstituée valant preuve (art. 1366 et 1367 du Code civil)
+basics.hours: '%count% heure|%count% heures'
+basics.days: '%count% jour|%count% jours'
+basics.weeks: '%count% semaine|%count% semaines'
+basics.months: '%count% mois'
+basics.none: Aucun
+basics.yes: Oui
+basics.no: Non
+order.export.heading.restaurant_name: Restaurant
+order.export.heading.order_number: Numéro de commande
+order.export.heading.completed_at: Livrée le
+order.export.heading.total_products_excl_tax: Total produits HT
+order.export.heading.total_products_incl_tax: Total produits TTC
+order.export.heading.delivery_fee: Livraison
+order.export.heading.packaging_fee: Emballages
+order.export.heading.tip: Pourboire
+order.export.heading.total_incl_tax: Total TTC
+order.export.heading.stripe_fee: Frais Stripe
+order.export.heading.platform_fee: Frais Plateforme
+order.export.heading.net_revenue: Revenu net
+order.export.heading.completed_by: Livrée par
+order.export.heading.refund_total: Remboursements
+order.export.heading.incident_adjustments: Ajustements des incidents
+order.export.heading.incidents: Incidents
+order.export.heading.payment_gateway: Plateforme de paiement
+form.order_export.messenger.label: Inclure une colonne avec le coursier ayant livré
+  la commande
+basics.show: Afficher
+basics.hide: Masquer
+basics.show_more: '+%count% de plus'
+basics.show_less: Afficher moins
+restaurant_promotion.disclaimer: Votre marge sera réduite du montant des
+  frais de livraison. Cela ne <strong>diminuera pas</strong> les frais perçus par
+  la plate-forme.
+form.offer_delivery.coupon_code.error.exists: Ce code existe déjà
+form.offer_delivery.coupon_code.help: Il est de votre responsabilité de communiquer
+  ce code au client, soit personnellement, soit via les réseaux sociaux
+users.all: Tous les utilisateurs
+users.couriers: Coursiers
+users.restaurant_owners: Restaurants
+users.store_owners: Magasins
+users.administrators: Administrateurs
+users.sort.alphabetically: Par ordre alphabétique
+users.sort.newest: Inscrit·es récemment
+sms.simple: |
+  Bonjour,
+  Notre coursier se dirige vers %address%.
+sms.with_tracking: |
+  Bonjour,
+  Notre coursier se dirige vers %address%.
+  Suivez l'avancement sur %link%
+fulfillment_method.delivery: Livraison
+fulfillment_method.collection: Retrait sur place
+basics.close: Fermer
+basics.allow_edit: Permettre de modifier
+form.price_with_tax.tax_excl.label: Prix (HT)
+form.price_with_tax.tax_incl.label: Prix (TTC)
+confirm.deposit_refund_enabled: Le système de consignes est activé, vous pouvez maintenant
+  <a href="%url%">configurer les types d'emballages</a>.
+info.deposit_refund: Chaque entrée de la liste ci-dessous représente un type d'emballage
+  (petit, grand, etc…). Une fois les types d'emballages créés, vous pouvez les configurer
+  pour chaque produit.
+form.receipt.billing_address.label: Adresse de facturation
+form.receipt.billing_address.help: Si vous souhaitez utiliser une adresse de facturation,
+  indiquez-la ici
+order.refund.total_amount: Cette commande a été remboursée d'un montant de %amount%
+spreadsheet.download_example: Télécharger un exemple de feuille de calcul
+nav.about_us: À propos
+basics.tax_incl: TTC
+basics.tax_excl: HT
+form.product_tax_category_choice.placeholder: Choisissez une catégorie
+form.package_with_quantity.package.placeholder: Choisissez un type de marchandise
+form.time_slot.same_day_cutoff.label: Cutoff pour le jour même
+form.time_slot.same_day_cutoff.help: Par exemple si vous sélectionnez 11h, les choix
+  pour le jour même ne seront pas affichés après 11h
+form.customize.about_us_enabled.label: Activer la page à propos
+form.customize.motto.label: Slogan
+form.customize.motto.help: Ceci sera affiché sur la page d'accueil
+localBusiness.form.enabled: Activé
+restaurant.contract.takeAwayFeeRate.label: Frais de plateforme pour la vente à emporter
+restaurant.contract.takeAwayFeeRate.help: Ce pourcentage sera retenu par la plateforme
+  sur le total des produits
+restaurant.list.promotions: Promotions
+order.payment.do_not_close: Ne fermez pas cette page
+order.payment.waiting_success: Votre banque a confirmé le paiement
+form.pricing_rule_set.strategy.help: Les règles sont évaluées de haut en bas. En fonction
+  du mode de calcul choisi, soit la première règle qui correspond déterminera le prix,
+  soit le prix sera calculé en additionnant toutes les règles qui correspondent.
+form.pricing_rule_set.strategy.label: Mode de calcul
+form.pricing_rule_set.strategy.find.label: La première règle qui correspond
+form.pricing_rule_set.strategy.map.label: Toutes les règles qui correspondent
+form.settings.company_logo.label: Logo de l'entreprise
+restaurant.form.section.taxonomy: Taxonomie
+localBusiness.form.use_different_business_address.label: Utiliser une adresse commerciale
+  différente
+localBusiness.form.business_address.label: Adresse commerciale
+form.settings.company_logo.help: Ce logo sera utilisé pour les factures et les preuves
+  de livraison
+form.product_option.preview_title: Aperçu de l'option
+form:
+  restaurant:
+    name:
+      label: Nom du restaurant
+    contact_referent:
+      label: Contact de la personne référente pour le restaurant
+    b2b:
+      label: Souhaitez-vous proposer une offre à destination des entreprises ?
+refund.list.debit_total: Montant total dû par la plateforme à l'entreprise
+refund.list.refunded_at: Remboursé à
+refund.list.liable_party: Partie responsable
+refund.list.amount: Montant du remboursement
+refund.list.comments: Commentaires
+loopeat.oauth_connect.success: Votre compte %name% est connecté !
+loopeat.oauth_redirect.warning: Vous allez être redirigé·e vers le site de LoopEat
+  pour vous identifier ou créer votre compte
+authentication.register_benefits: Créez un compte pour commander plus rapidement.
+  Vous pourrez aussi retrouver l'historique de vos commandes précédentes.
+guest_checkout.user_with_same_email_exists: Un compte avec le même email existe déjà.
+  Veuillez vous connecter pour continuer, ou utilisez un autre email pour commander
+  sans créer de compte.
+guest_checkout.use_another_email: Utiliser un autre email
+form.checkout_address.telephone.help: Pour vous contacter en cas de problème
+restaurant.embed.disclaimer: Vous pouvez intégrer le tunnel de commande directement
+  sur votre site. Suivez les instructions ci-dessous pour démarrer.
+restaurant.embed.step_1: 'Ajoutez le script <code>coopcycle.js</code> à votre page'
+restaurant.embed.step_2: "Ajoutez l'attribut <code>data-coopcycle-embed=\"%url%\"\
+  </code> à un élément HTML cliquable"
+restaurant.embed.greeting: C'est tout ! Désormais, quand les visiteurs cliquent sur
+  le bouton, une fenêtre s'ouvre directement sur votre site.
+form.settings.guest_checkout_enabled.label: Autoriser à commander sans créer de compte
+form.settings.new_shop_days.label: Fenêtre « nouveau commerce » (jours)
+form.settings.new_shop_days.help: Nombre de jours après la création pendant lesquels un commerce est considéré comme nouveau
+homepage.form.title: Vous avez besoin d'une livraison ?
+homepage.form.content: "<strong>%brand_name%</strong> propose des services locaux\
+  \ et non polluants de livraison à vélo à la demande. Expédiez un colis ponctuellement\
+  \ ou de manière récurrente pour votre entreprise."
+restaurant.form.section.embed: Intégration
+form.attach_to_org.modal.title: Associer au magasin
+basics.kilos: Kilos
+promotion_rule.is_customer: Le client est %username%
+promotion_rule.is_restaurant: Le restaurant est %restaurant%
+food_establishment.BAR_OR_PUB: Bar ou pub
+food_establishment.BAKERY: Boulangerie
+order.export.heading.fulfillment_method: Réalisation
+basics.view_example: Voir un exemple
+form.delivery_import.store.label: Magasin
+form.time_slot.choices.error.empty: La liste de choix ne peut pas être vide
+store.FLORIST: Fleuriste
+order.list.reorder: Commander de nouveau
+search.orders: Rechercher une commande (numéro, email du client…)
+basics.configure: Configurer
+basics.updated_at: Mis à jour le %date%
+basics.last_updated: Mis à jour %time%
+basics.description: Description
+basics.import: Importer
+activity.task.started: "@%owner% a démarré la tâche #task/%aggregate_id%\n"
+form.customize.custom_banner.help: "Formats acceptés : SVG (motif répétable), JPG ou PNG (image de fond complète)"
+form.customize.custom_banner.label: Bannière personnalisée
+form.customize.custom_privacy.label: Contenu de la politique de confidentialité personnalisée
+form.customize.custom_privacy_enabled.label: Activer la politique de confidentialité
+  personnalisée
+form.customize.custom_terms.label: Contenu de la page conditions générales personnalisées
+form.customize.custom_terms_enabled.label: Activer les conditions générales personnalisées
+form.customize.custom_legal.label: Contenu de la page mentions légales personnalisées
+form.customize.custom_legal_enabled.label: Activer les mentions légales personnalisées
+form.menu_editor.name.help: C'est uniquement pour vous, pour distinguer les menus.
+  Ce n'est pas affiché au client.
+form.settings.sms_gateway_config.twilio.from.label: Numéro de téléphone Twilio
+form.settings.sms_gateway_config.twilio.auth_token.label: Auth Token Twilio
+form.settings.sms_gateway_config.twilio.sid.label: SID Twillio
+form.settings.sms_gateway_config.mailjet.api_token.label: Token d'API Mailjet
+form.settings.sms_gateway.label: Passerelle SMS
+form.settings.sms.title: SMS
+form.settings.sms_enabled.label: Activer l'envoi de SMS
+form.payment.refund_comment.help: Veuillez décrire ce qu'il s'est passé
+form.payment.refund_comment.label: Commentaires
+form.payment.refund_liable.help: Qui est responsable de l'incident ?
+form.order.refuse.refund.alert: Cette commande a été payée avec une méthode qui ne
+  supporte pas les pré-autorisations. Si vous la refusez, le paiement sera remboursé.
+  Êtes-vous sûr ?
+form.store_type.package_set.placeholder: Choisissez un ensemble de paquets
+form.store_type.time_slot.placeholder: Choisissez une tranche horaire
+order.payment.waiting_failure: Votre banque a décliné le paiement
+order.list.summary.hub.text: Commande au hub %name%
+index.view_all_merchants: Voir toutes les boutiques
+form.hub.restaurants.label: Liste des boutiques
+basics.search: Rechercher…
+store.SHOE_STORE: Chaussures
+store.MUSIC_STORE: Magasin de musique
+store.JEWELRY_STORE: Bijoux
+store.GROCERY_STORE: Épicerie
+store.ELECTRONIC_STORE: Magasin d'électronique
+store.CLOTHING_STORE: Mode et accessoires
+store.BOOK_STORE: Librairie
+store.HOME_GOODS_STORE: Articles de maison
+store.CONVENIENCE_STORE: Cosmétiques
+store.GARDEN_STORE: Jardinerie
+store.HOBBY_SHOP: Loisirs
+store.FURNITURE_STORE: Ameublement
+store.COMPUTER_STORE: Informatique
+store.BIKE_STORE: Cycles
+store.AUTO_PARTS_STORE: Automobile
+store.TOY_STORE: Jeux
+basics.enabled: Activé
+form.option_value.value.placeholder: ex. frites, salade…
+order.hub.sub_total.disclaimer: Cette commande a été réalisée auprès de plusieurs
+  marchands. La colonne "%column%" affiche le montant qui correspond à vos produits
+  (%amount%).
+profile.dashboard_suggest: Vous cherchez à gérer vos commandes et vos livraisons ?
+  <a href="%link%">Découvrez votre nouveau tableau de bord</a> ✨
+form.fulfillment_method.pre_ordering_allowed.label: Autoriser les pré-commandes
+form.fulfillment_method.pre_ordering_allowed.help: Si vous décochez cette case, les
+  client·es ne pourront commander que pour le jour même.
+form.fulfillment_method.options.range_duration.label: Durée des créneaux
+ordering_delay.admin_reminder: Vous avez configuré un délai de pickup global pour les commandes foodtech
+profile.edenred.connected: Compte Edenred connecté
+profile.edenred.connect: Connecter mon compte Edenred
+edenred.oauth_connect.success: Votre compte Edenred est connecté !
+food_establishment.WINERY: Caviste
+food_establishment.BREWERY: Brasserie
+order.export.empty: Il n'y a pas de commandes à exporter
+form.payment.method.name.label: Méthode de paiement
+deliveries.section.upcoming: À venir
+deliveries.section.past: Passées
+stores.address_book: Carnet d'adresses
+store.form.section.settings: Paramètres
+store.form.section.cyke: Cyke
+form.store.cyke_user_email: Email utilisateur Cyke
+form.store.cyke_user_token: Jeton API Cyke
+form.store.cyke_webhook_url.label: URL du webhook Cyke
+form.store.cyke_webhook_url.help: L'URL à utiliser lors de la création du webhook dans votre compte Cyke (Compte > Gérer mon entreprise > Webhooks)
+form.store.cyke_webhook_secret.label: Secret du webhook Cyke
+form.store.cyke_webhook_secret.help: Généré automatiquement. Copiez-le et collez-le comme secret lors de la création du webhook ci-dessus dans votre compte Cyke
+form.store.cyke_package_type_id.label: Type de colis
+form.store.cyke_package_type_id.help: Le type de colis envoyé à Cyke pour chaque livraison créée depuis cette boutique
+form.store.cyke_package_type_id.placeholder: Sélectionner un type de colis
+form.store.cyke_time_slot.label: Horaires d'ouverture pour les livraisons
+form.store.cyke_time_slot.help: 'Les horaires d''ouverture utilisés pour planifier les livraisons envoyées à Cyke, au format schema.org (par ex. « Mo-Fr 09:00-18:00, Sa 09:00-16:00 »). Ils doivent correspondre aux horaires d''ouverture configurés dans votre compte Cyke, afin qu''aucune livraison ne soit planifiée en dehors de ceux-ci.'
+form.store.cyke_time_slot.placeholder: 'Mo-Fr 09:00-18:00, Sa 09:00-16:00'
+form.store.cyke_time_slot.invalid: 'Cette valeur doit respecter le format d''horaires d''ouverture de schema.org, par ex. « Mo-Fr 09:00-18:00, Sa 09:00-16:00 »'
+adminDashboard.hubs.title: Hubs
+adminDashboard.hubs.createNew: Créer un nouveau hub
+adminDashboard.hubs.help: Les hubs permettent de regrouper des boutiques partageant
+  le même point de retrait, comme un marché par exemple.
+restaurant.form.edenred_merchant_id.label: Identifiant marchand Edenred
+restaurant.form.edenred_merchant_id.help: Laissez vide pour désactiver Edenred
+restaurants.mode.list: Afficher la liste
+restaurants.mode.map: Afficher la carte
+order.number: 'Votre commande porte le numéro <strong><span class="text-monospace">%number%</span></strong>'
+adminDashboard.stores.help: Créez des comptes client
+adminDashboard.pricing.help: Définissez des règles pour calculer le prix d'une livraison
+adminDashboard.embed.help: Créez des formulaires pour commander des livraisons
+adminDashboard.time_slots.help: Configurez des tranches horaires
+adminDashboard.package_sets.help: Configurez les types de marchandise à transporter
+adminDashboard.zones.help: Définissez des zones géographiques
+adminDashboard.tags.help: Associez des tags et des couleurs aux tâches
+adminDashboard.api.help: Créez des livraisons de facon automatisée
+checkout.suggestions.continue_shopping_hub: Vous pouvez continuer votre commande dans
+  les autres boutiques <strong>%name%</strong>
+hub.disclaimer: Commandez dans plusieurs boutiques, et on vous livre en une seule
+  fois !
+form.adress_book.remember_address: Se souvenir de cette adresse
+restaurant.list.tags.zerowaste: Zéro déchet
+homepage.zerowaste: Découvrez nos restaurants zéro déchet !
+restaurant.stats.view_simple: Affichage simple
+restaurant.stats.view_detailed: Affichage détaillé
+form.items_total_promotion.items_total.label: À partir de
+form.items_total_promotion.fixed_discount_amount.label: Appliquer une réduction de
+restaurants.meal_vouchers_transactions.disclaimer: Cette page liste l'ensemble des commandes
+  payées en titres-restaurant, en partie ou en totalité. Pour ces commandes, l'ensemble de
+  l'argent a été perçu par le restaurant. Vous devez donc envoyer une facture à chaque
+  restaurant, pour réclamer les commissions dûes.
+restaurants.meal_vouchers_transactions.amount: Montant payé en titres-restaurant
+restaurants.meal_vouchers_transactions.title: Transactions titres-restaurant
+form.product.alcohol.label: Ce produit est une boisson alcoolisée
+form.product.alcohol.help: Cochez cette case seulement si ce produit est une boisson
+  alcoolisée, comme une bouteille de vin.
+form.product.weight.label: Poids
+form.product.weight.help: Facultatif. Sert à calculer le prix de la livraison quand les règles de prix sont basées sur le poids.
+products.on_demand_delivery.name: Livraison à la demande
+index.view_all: Voir tout
+order.adjustment_type.reusable_packaging.loopeat: Service zéro déchet
+order.adjustment_type.reusable_packaging.loopeat.help: Ces frais couvrent la course
+  pour rapporter les boîtes au dépôt, le lavage des boîtes et l’achat des sacs en tissu réutilisables
+promotion_rule.is_items_total_above: Le total des produits est supérieur à %amount%
+form.store_type.multi_drop_enabled.label: Activer les dépôts multiples
+form.store_type.multi_drop_enabled.help: Permet aux utilisateur·ice·s d'ajouter un
+  point de dépôt supplémentaire lors de la création d'une livraison
+api_apps.regenerate_secret: Renouveler la clé secrète
+api_apps.regenerate_secret_warning: Toutes les applications utilisant la clé secrète
+  précédente ne fonctionnera plus.
+restaurant.form.cash_on_delivery_enabled.label: Activer le paiement en contre-remboursement
+restaurant.form.cash_on_delivery_enabled.help: Cela permettra aux clients de payer
+  en espèces. À utiliser avec précaution.
+restaurant.form.tags.label: Tags à appliquer automatiquement aux tâches
+restaurant.form.tags.help: Ces tags sont ajoutés aux tâches des commandes de ce restaurant.
+store.form.cash_on_delivery_enabled.label: Activer le paiement en contre-remboursement
+store.form.cash_on_delivery_enabled.help: Cela permettra aux clients de payer en
+  espèces. À utiliser avec précaution.
+localBusiness.form.business_address.help: Cette adresse sera utilisée dans les reçus
+restaurants.pre_order: Pré-commander
+restaurant.closedOpensTodayLaterWarning: Cette boutique est fermée maintenant mais ouvre
+  aujourd'hui à <strong>%time%</strong>.
+restaurant.canOrderForLater: Mais vous pouvez pré-commander !
+restaurant.closedOpensTomorrowWarning: Cette boutique est fermée pour la journée mais
+  ouvre demain à <strong>%time%</strong>.
+restaurant.canOrderForTomorrow: Vous pouvez pré-commander pour demain !
+restaurant.closedOpensAfterTomorrowWarning: Cette boutique est fermée jusqu'au <strong>%date%</strong>.
+restaurant.canOrderForOtherDay: Vous pouvez pré-commander pour ce jour.
+restaurant.closedNowWarning: Cette boutique est fermée actuellement.
+restaurant.form.section.en_boite_le_plat: En Boîte Le Plat
+restaurant.form.en_boite_le_plat_enabled.label: Activer le système de consigne En
+  Boîte Le Plat
+form.checkout_address.reusable_packaging_en_boite_le_plat_enabled.label: 'Je veux
+  des contenants consignés <a href="%url%" target="_blank">En
+  Boîte Le Plat</a>.'
+adminDashboard.users.confirmDeleteUser: Voulez-vous vraiment supprimer l'utilisateur
+  avec l'email %email% ?
+adminDashboard.users.userHasBeenDeleted: L'utilisateur a été supprimé.
+order.cart.donation.disclaimer: Nous vous proposons de consacrer %percentage% des
+  revenus tirés de votre commmande à l'une de nos associations partenaires. Vous ne
+  paierez pas plus cher.
+form.delivery.arbitrary_price.label: Definir le prix manuellement
+form.delivery.bookmark.label: Ajouter aux Commandes enregistrées
+form.store_type.time_slots.label: Tranches horaires
+form.store_type.time_slots.set_as_default: Définir comme tranche horaire par défaut
+form.store_type.defaultCourier.label: Livreur·euse par défaut
+form.store_type.defaultCourier.placeholder: Aucun
+form.store_type.defaultCourier.help: Les commandes passées pour ce magasin seront automatiquement attribuées à ce·tte livreur·euse
+homepage.featured: À la une
+homepage.exclusive: Exclusivités
+homepage.shops.new: Nouveautés
+users.disabled: Désactivés
+shops.filters.clear_all: Effacer tout
+shops.filters.title.types: Type de commerce
+shops.filters.title.categories: Catégories
+shops.filters.title.cuisines: Cuisines
+shops.filters.title: Filtres
+adminDashboard.integrations.title : Intégrations
+adminDashboard.integrations.help : Permet de configurer les contraintes d'une intégration
+integrations.breadcrumb : Intégrations
+form.integration.name.label : Nom de l'intégration
+form.integration.store.label : Magasin
+form.integration.zone.label : Zone
+form.integration.maxWeight.label : Poids maximum autorisé (kg)
+form.integration.maxHeight.label : Hauteur maximum autorisée (cm)
+form.integration.maxWidth.label : Largeur maximum autorisée (cm)
+form.integration.maxLength.label : Longueur maximale autorisée (cm)
+form.integration.productTypes.label : Types de produits autorisés
+form.integration.woopitStoreId.label : Identifiant du magasin Woopit
+integration.created.message : L'intégration a été créée.
+security.login.remember_me: Se souvenir de moi
+loopeat.how_it_works.title: |
+  Votre restaurant fait partie du réseau « %name% » : bénéficiez de plats à emporter ou livrés en boîtes consignées. Vous pouvez désactiver cette option à tout moment dans votre panier de commande.
+loopeat.how_it_works.step_1.title: Je m'inscris
+loopeat.how_it_works.step_1.text: sur « %name% » et j'alimente ma cagnotte (UNE SEULE FOIS)
+loopeat.how_it_works.step_2.title: Je commande
+loopeat.how_it_works.step_2.text: et je me fais livrer en boîtes consignées
+loopeat.how_it_works.step_3.title: Je me régale
+loopeat.how_it_works.step_3.text: sans jeter d'emballage
+loopeat.how_it_works.step_4.title: Je rends mes boîtes
+loopeat.how_it_works.step_4.text: chez un partenaire « %name% » ou à la prochaine livraison
+stores.filters.input.placeholder: "Recherche par adresse, nom ou #id"
+basics.filter: "Filtrer"
+stores.search.results_for: 'Résultats pour la recherche <mark>%query%</mark>'
+form.checkout_address.reusable_packaging.loopeat.suggest_returns.label: Nous vous suggérons de rendre vos boîtes lors de la livraison
+loopeat.manage_modal.title: Je règle ma consigne %name%
+loopeat.manage_modal.text: Vous pouvez régler la consigne avec une somme à charger sur votre cagnotte ou en rendant vos boîtes consignées.
+form.checkout_address.reusable_packaging.loopeat.returns.label: Vous allez rendre
+  <strong>%count%</strong> boîte, pour un total de <strong>%amount%</strong>|Vous allez rendre
+  <strong>%count%</strong> boîtes, pour un total de <strong>%amount%</strong>
+loopeat.task_comments.returns: Attention, vous devez récupérer des boîtes chez le client
+activity.task.rescheduled: "@%owner% a reprogrammé la tâche #task/%aggregate_id%\n"
+delivery.failure_reason:
+  default:
+    damaged: "Endommagé"
+    lost: "Perdu"
+    late: "Livraison en retard"
+    incorrect_address: "Adresse incorrecte"
+    customer_refused: "Refus du client"
+    item_missing: "Article manquant"
+    incorrect_item: "Article incorrect"
+    bad_weather: "Mauvaises conditions météorologiques"
+    vehicle_breakdown: "Panne de véhicule"
+    traffic_delays: "Retards de circulation"
+    routing_problems: "Problèmes de routage"
+    customs_issues: "Problèmes de dédouanement"
+    inventory_shortage: "Rupture de stock"
+    address_unreachable: "Adresse inaccessible"
+    insufficient_funds: "Fonds insuffisants"
+    data_entry_error: "Erreur de saisie des données"
+    packaging_problems: "Problèmes d'emballage"
+    holiday_closure: "Fermeture pour congé"
+    closed_store: "Magasin fermé"
+    address_review_needed: "Nécessité d'un réexamen de l'adresse"
+    not_at_home: "Client absent"
+    price_review_needed: "Nécessité d'un réexamen du prix"
+adminDashboard.failureSet.title: "Motifs d'échec"
+adminDashboard.failureSet.help: "Définissez les motifs pour lesquelles vos livraisons peuvent échouer."
+adminDashboard.failureSet.nofailureSet: "Aucun motif d'échec"
+adminDashboard.failureSet.createNew: "Créer un nouveau motif"
+adminDashboard.failureSet.settings: "Paramétrer"
+adminDashboard.failureSet.cant_delete_failure_reason_used: "Ce motif ne peut pas être supprimé car il est utilisé dans des magasins."
+form.failure_reason_set.name.label: Nom
+form.failure_reason.code.label: Code
+form.failure_reason.description.label: Description
+basics.manage: Gérer
+basics.settings: Paramètres
+form.store_type.failure_reason_set.label: "Motifs d'échec"
+form.store_type.failure_reason_set.help: Sélectionnez une liste de <a href="%failure_reason_set%">motifs dʼéchec</a> à utiliser dans ce %entity%.
+profile.delete_my_account: "Supprimer mon compte"
+profile.type_username_to_confirm: "Saisissez votre nom d'utilisateur pour confirmer la suppression du compte"
+form.pricing_rule_set.options.label: Options
+tags.featured: À la une
+tags.exclusive: Exclusivités
+tags.shops.new: Nouveautés
+tags.zero_waste: Zéro déchet
+delivery.state:
+  pending: 'En attente, À récupérer'
+  in_delivery: 'Récupéré, en livraison'
+  delivered: 'Livré'
+  failed: 'Échoué'
+  cancelled: 'Annulé'
+order.export.heading.payment_method: Moyen de paiement
+payment_method:
+  card: Carte de crédit
+  edenred: Edenred
+  edenred+card: Edenred
+  cash_on_delivery: Contre remboursement
+  gift_card: Carte cadeau
+profile.businessAccount: Compte professionnel
+adminDashboard.business_accounts.title: Comptes professionnels
+adminDashboard.business_accounts.createNew: Créer un nouveau compte professionnel
+form.business_account.hub.label: Hub
+form.business_account.hub.placeholder: Choisir un hub
+form.business_account.employees.label: Liste des employés
+form.business_account.restaurants.add: Ajouter un restaurant
+form.business_account.employees.add: Ajouter un employé
+form.business_account.manager.email.label: Courriel du gestionnaire de compte
+form.business_account.manager.email.help: Un email d'invitation à Coopcycle sera envoyé
+form.business_account.manager.email_sent.help: Un email d'invitation à Coopcycle a été envoyé
+form.business_account.save_and_send_invitation.label: Sauvegarder et envoyer l'invitation
+form.business_acount.send_invitation.confirm: Le courriel d'invitation à Coopcycle a été envoyé
+registration.navigation.title: "Création de compte personnel"
+registration.info.title: "C'est quoi CoopCycle ?"
+registration.info.text: "Sur CoopCycle, vous pouvez commander auprès des restaurants proches de chez vous et être livré par votre coopérative locale. Nous sommes fiers d'être une alternative éthique à l'ubérisation de notre société !"
+registration.info.business.account.attachment: "Vous serez rattaché au compte professionnel %businessAccountName%, mais vous pouvez également commander pour vous."
+registration.alert.text: "Vous avez été invité à créer votre compte sur %brandName% par %invitedBy%."
+registration.alert.business.account.text: "Bienvenue chez CoopCycle - %brandName% ! Veuillez créer votre compte professionnel avant de passer votre première commande."
+registration.form.title: "Vos informations"
+registration.step.personal: "Informations personnelles"
+registration.step.company: "Informations société"
+registration.step.company.name: "Nom de la société"
+registration.step.company.legal_name: "Nom légal de la société"
+registration.step.company.vat_number: "Numéro de TVA"
+registration.step.invitation: "Invitez vos collègues"
+registration.step.invitation.copy.link: "Copiez le lien ci-dessous et envoyez-le à vos collègues"
+registration.step.invitation.copy.button: "Copier le lien"
+registration.step.invitation.link.copied: "Copié !"
+registration.flow.next: "Suivant"
+registration.flow.back: "Précédent"
+registration.company.address: "Adresse"
+registration.company.address.different.for.billing: "Utiliser une adresse différente pour la facturation"
+registration.company.billing.address: "Adresse de facturation"
+business.account.settings.link: Lier avec mon compte
+registration.email.taken.use.another: Vous pouvez vous inscrire avec un autre email.
+registration.link.to.login: Veuillez cliquer ici pour vous connecter.
+registration.email.taken: Cet email est déjà prix, voulez vous vous connecter avec celui-ci ?
+error.404: Page non trouvée.
+error.502: Le serveur a dépassé sa capacité. Veuillez réessayer plus tard.
+error.504: Le serveur a mis trop de temps à répondre.
+error.return_to_homepage: Retourner à la page d'accueil
+deliveries.imports: Fichiers importés
+deliveries.importing: Le fichier %filename% va bientôt être importé.
+deliveries.imports.created_at: Créé le
+deliveries.imports.progress: Progression
+deliveries.imports.cancel: Annuler
+deliveries.imports.cancel_deliveries: "Annuler les livraisons"
+deliveries.imports.see_file: Voir le fichier
+deliveries.imports.continue_mapping: Associer les colonnes
+deliveries.imports.drop_file: Abandonner ce fichier
+deliveries.imports.mapping_cancelled: "L'import de %filename% a été abandonné, rien n'a été importé."
+deliveries.imports.unreadable: "Ce fichier n'a pas pu être lu. Vérifiez-le et importez-le à nouveau."
+deliveries.imports.error.abandoned: "L'import a été abandonné car les colonnes du fichier n'ont jamais été associées aux champs qu'elles contiennent. Rien n'a été importé, importez le fichier à nouveau."
+deliveries.imports.see_errored_file: Voir les erreurs
+deliveries.imports.error.interrupted: "L'import a été interrompu par une erreur inattendue, et aucune livraison n'a été importée. Merci d'importer à nouveau le fichier."
+deliveries.imports.error.stalled: "L'import a été arrêté car il n'avançait plus depuis un temps anormalement long, probablement parce que le worker qui le traitait a disparu. Aucune livraison n'a été importée, merci d'importer à nouveau le fichier."
+deliveries.imports.error.rolled_back: "L'enregistrement des livraisons a échoué sur cette ligne, et aucune n'a été importée. Merci d'importer à nouveau le fichier."
+adminDashboard.business_restaurant_groups.title: Groupes de restaurants d'entreprise
+registration.flow.finish: "Terminer mon inscription"
+form.settings.company_legal_name.label: "Nom légal de l'entreprise"
+form.settings.company_legal_name.help: "Veuillez entrer le nom légal complet de l'entreprise tel qu'il apparaît sur ses documents officiels."
+form.settings.company_legal_id.label: "Numéro de SIRET"
+form.settings.company_legal_id.help: "Ce numéro est généralement disponible sur les documents officiels de l'entreprise, tels que les factures ou les contrats."
+restaurant.form.edenred_enabled.label: Activer Edenred
+restaurant.form.paygreen_shop_id.label: Identifiant de boutique Paygreen
+adminDashboard.users.export.optins.title: "Sélectionnez ce que vous souhaitez exporter"
+adminDashboard.users.export.optins.newsletter: "Utilisateurs qui acceptent de recevoir la newsletter"
+adminDashboard.users.export.optins.marketting: "Utilisateurs qui acceptent de recevoir des promotions"
+adminDashboard.pricing.duplicate: "Dupliquer"
+adminDashboard.pricing.copyOf: "Copie de %rule_set_name%"
+restaurant.form.allow_mercadopago_connect.label: "Permettre au restaurant de gérer son compte Mercadopago de manière autonome"
+restaurant.form.auto_accept_orders_enabled.label: "Accepter automatiquement les commandes"
+profile.orders: "Commandes"
+profile.configuration: "Configuration"
+order.payer.title: "Informations sur l'acheteur"
+order.payer.email: "E-mail"
+order.payer.identificationType: "Type d'identification"
+order.payer.identificationNumber: "Numéro d'identification"
+order.state.started: "En préparation"
+order.state.ready: "Prêt"
+form.payment.refund_liable.label: "Partie responsable"
+form.payment.refund_application_fee.help: "Si vous cochez cette case, la commission facturée par la plateforme au partenaire sera remboursée proportionnellement\n<br>\n<a href=\"https://stripe.com/docs/connect/direct-charges#issuing-refunds\">En savoir plus</a>\n"
+form.registration.terms.and.conditions.label: "J'accepte les Conditions Générales"
+form.registration.terms.and.conditions.help: "En cochant cette case, vous acceptez nos <a href=\"%terms_url%\">Conditions Générales</a>."
+form.registration.privacy.policy.label: "J'accepte la Politique de Confidentialité"
+form.registration.privacy.policy.help: "En cochant cette case, vous acceptez notre <a href=\"%privacy_url%\">Politique de Confidentialité</a>."
+form.credit_note.user_search.label: "Utilisateur"
+form.credit_note.type.label: "Type de réduction"
+form.credit_note.percentage.label: "Pourcentage"
+form.embed_settings.show_home_page.label: "Afficher sur la page d'accueil"
+form.package.color.label: "Couleur (cliquez pour sélectionner)"
+form.package.maxWeight.help: "(Non utilisé ailleurs sur la plateforme pour le moment)"
+roles.ROLE_DISPATCHER: "Dispatcheur"
+roles.ROLE_DISPATCHER.help: "Dispatcheur : Accès complet aux tâches\n"
+activity.order.updated: "La commande #order/%aggregate_id% a été mise à jour\n"
+activity.task.updated: "@%owner% a modifié la tâche #task/%aggregate_id%\n"
+activity.order.price_updated: "@%owner% a modifié le prix de la commande #order/%aggregate_id% de %old_price% à %new_price%\n"
+activity.order.state_changed: "La commande #order/%aggregate_id% est maintenant %state%\n"
+activity.order.checkout_failed: "Le paiement de la commande #order/%aggregate_id% a échoué\n"
+activity.order.preparation_started: "La préparation de la commande #order/%aggregate_id% a commencé\n"
+activity.order.preparation_finished: "La préparation de la commande #order/%aggregate_id% est terminée\n"
+activity.task.restored: "@%owner% a restauré la tâche #task/%aggregate_id%\n"
+activity.task.scanned: "@%owner% a scanné le code-barres de la tâche #task/%aggregate_id%\n"
+activity.task.incident-reported: "@%owner% a signalé un incident sur la tâche #task/%aggregate_id%%reason%\n"
+incident.reason.PRICE_REVIEW_NEEDED: Prix à vérifier
+incident.reason.REFUND_NEEDED: Remboursement nécessaire
+incident.reason.ADDRESS_REVIEW_NEEDED: Adresse à vérifier
+incident.reason.STORE_UNAVAILABLE: Commerce indisponible
+incident.reason.DELIVERY_DELAYS: Retards de livraison
+transporter.address_review.title: "Adresse à vérifier : %address%"
+transporter.address_review.not_found: "Aucun résultat pour l'adresse « %address% » envoyée par le transporteur."
+transporter.address_review.out_of_range: "L'adresse « %address% » a été localisée à « %found% », en dehors de la zone de l'instance."
+basics.select_all: "Tout sélectionner"
+basics.delete_selected: "Supprimer la sélection"
+delivery.table.heading.owner: "Propriétaire"
+delivery.import.success_message: "Votre fichier a été traité avec succès, %count% livraisons ont été créées"
+form.delivery_import.file.label: "Fichier"
+food_establishment.CAFE_OR_COFFEE_SHOP: "Café ou salon de thé"
+food_establishment.DISTILLERY: "Distillerie"
+food_establishment.FAST_FOOD_RESTAURANT: "Restaurant de restauration rapide"
+food_establishment.ICE_CREAM_SHOP: "Glacier"
+food_establishment.RESTAURANT: "Restaurant"
+store.DEPARTMENT_STORE: "Grand magasin"
+store.HARDWARE_STORE: "Quincaillerie"
+store.LIQUOR_STORE: "Magasin de spiritueux"
+store.MENS_CLOTHING_STORE: "Magasin de vêtements pour hommes"
+store.MOBILE_PHONE_STORE: "Magasin de téléphones mobiles"
+store.MOVIE_RENTAL_STORE: "Magasin de location de films"
+store.OFFICE_EQUIPMENT_STORE: "Magasin de matériel de bureau"
+store.OUTLET_STORE: "Magasin d'usine"
+store.PAWN_SHOP: "Prêteur sur gages"
+store.PET_STORE: "Magasin pour animaux"
+store.SPORTING_GOODS_STORE: "Magasin d'articles de sport"
+store.TIRE_SHOP: "Magasin de pneus"
+store.WHOLESALE_STORE: "Magasin de vente en gros"
+store.PHARMACY: Pharmacie
+form.local_business_type.food_establishment: "Établissement alimentaire"
+form.local_business_type.store: "Magasin"
+form.local_business_type.label: "Type d'entreprise"
+form.local_business_type.help: "Les types utilisent le vocabulaire de <a href=\"https://schema.org/\">schema.org</a> pour les <a href=\"https://schema.org/FoodEstablishment\">établissements alimentaires</a> et les <a href=\"https://schema.org/Store\">magasins</a>"
+users.dispatchers: "Dispatcheurs"
+refund.list.disclaimer.admin: "Lorsque la plateforme est responsable de l'incident, cela signifie que la plateforme doit au commerçant le montant du remboursement, car le commerçant a effectivement remboursé le client."
+promotion_action.percentage_discount: "%percentage% de réduction"
+promotion_action.delivery_percentage_discount: "%percentage% de réduction sur les frais de livraison"
+promotion_action.fixed_discount: "%amount% de réduction"
+form.customize.order_confirm_enabled.label: Afficher un message de confirmation de commande personnalisé
+form.customize.order_confirm.label: "Ce message apparaîtra sur la page de confirmation de commande"
+order.export.heading.promotions: "Promotions"
+form.business_account.businessRestaurantGroup.label: "Groupe de restaurants d'affaires"
+form.business_account.businessRestaurantGroup.placeholder: "Choisissez un groupe de restaurants d'affaires"
+form.business_acount.resend_invitation.confirm: "L'email d'invitation à Coopcycle a été renvoyé"
+form.business_acount.resend_invitation.failed: "Une erreur s'est produite lors de la tentative de renvoi de l'email d'inscription au compte d'affaires"
+adminDashboard.business_restaurant_group_list.title: "Liste des groupes de restaurants d'affaires"
+adminDashboard.business_restaurant_group.title: "Groupe de restaurants d'affaires"
+adminDashboard.business_restaurant_group.createNew: "Créer un nouveau groupe de restaurants d'affaires"
+form.time_slot.preview_title: "Aperçu du créneau horaire"
+form.checkout_address.reusable_packaging_vytal_enabled.label: "Je veux utiliser des conteneurs Vytal"
+vytal.code.disclaimer: "Ouvrez l'application Vytal, générez un jeton de livraison, puis entrez-le ci-dessous. <a href=\"https://www.vytal.org/bestellen\" target=\"_blank\">En savoir plus</a>"
+restaurant.form.section.vytal: "Vytal"
+restaurant.form.vytal_enabled.label: "Activer le système de consigne Vytal"
+form.settings.addresses.title: "Adresses"
+form.settings.autocomplete_provider.label: "Fournisseur de suggestions"
+form.settings.google_api_key_custom.label: "Clé API Google"
+form.settings.geocoding_provider.label: "Fournisseur de géocodage"
+form.settings.geocoding_provider.help: "Utilisé par l'API et lors de l'importation de feuilles de calcul"
+form.vehicle.volume_units.label: "Unités de volume"
+form.vehicle.max_weight.label: "Poids maximum (kg)"
+vehicles.breadcrumb: "Véhicules"
+vehicles.breadcrumb.help: "Définir la flotte de véhicules"
+tasks.mark_as_done.has_previous: "La tâche #%failed_task% n'a pas pu être complétée car elle a une tâche précédente #%previous_task% qui doit être complétée en premier."
+import.errors.at.row: "Erreurs à la ligne %row_number%"
+import.address.geocode.error: "Impossible de géocoder l'adresse %failed_address%"
+import.time.range.error: "La plage horaire \"%value%\" dans %key% n'est pas valide"
+import.columns.missing: "Le fichier n'a pas de colonne %columns%, ajoutez-la et importez à nouveau le fichier"
+import.telephone.error: "%key%: \"%value%\" n'est pas un numéro de téléphone valide"
+import.metadata.error: "%key%: \"%value%\" n'est pas valide, écrivez-le sous la forme clé=valeur, séparés par des espaces"
+import.packages.error: "%key%: \"%value%\" n'est pas valide, écrivez-le sous la forme colis=quantité, séparés par des espaces"
+import.value.too_long: "%key% dépasse %max% caractères"
+import.successful.rows: "Votre fichier a été traité et %count% livraisons ont été créées pour les lignes : %rows%"
+import.delivery.price.error.priceCalculation.row: "Le prix de la livraison n'a pas pu être calculé pour la ligne %row_number%"
+import.column_group.pickup: Enlèvement
+import.column_group.dropoff: Livraison
+import.column_group.delivery: Général
+import.column.pickup.address: Adresse d'enlèvement
+import.column.pickup.address.name: Nom de l'enlèvement
+import.column.pickup.address.description: Complément d'adresse d'enlèvement
+import.column.pickup.address.telephone: Téléphone de l'enlèvement
+import.column.pickup.comments: Commentaires d'enlèvement
+import.column.pickup.timeslot: Créneau d'enlèvement
+import.column.pickup.tags: Étiquettes d'enlèvement
+import.column.pickup.metadata: Métadonnées d'enlèvement
+import.column.dropoff.address: Adresse de livraison
+import.column.dropoff.address.name: Nom de la livraison
+import.column.dropoff.address.description: Complément d'adresse de livraison
+import.column.dropoff.address.telephone: Téléphone de la livraison
+import.column.dropoff.comments: Commentaires de livraison
+import.column.dropoff.timeslot: Créneau de livraison
+import.column.dropoff.packages: Colis
+import.column.dropoff.tags: Étiquettes de livraison
+import.column.dropoff.metadata: Métadonnées de livraison
+import.column.weight: Poids (kg)
+import.column.tour.name: Tournée
+import.column.external_reference: Référence externe
+import.mapping.title: Associez les colonnes de votre fichier
+import.mapping.help: "Indiquez ce que contient chaque colonne de %filename%. Nous avons rempli celles que nous avons reconnues : vérifiez-les et complétez les autres."
+import.mapping.column_in_file: Colonne de votre fichier
+import.mapping.maps_to: Contient
+import.mapping.row: "Ligne %number%"
+import.mapping.ignore: "— ne pas importer cette colonne —"
+import.mapping.column.unnamed: "Colonne %number% (sans en-tête)"
+import.unsuccessful.rows: "Il y a eu des erreurs et les livraisons n'ont pas pu être créées pour les lignes : %rows%"
+adminDashboard.incidents.title: "Incidents"
+adminDashboard.incidents.help: "Gérer les incidents."
+adminDashboard.incidents.createNew: "Créer un nouvel incident"
+registration.confirm.invitation.link.title: "Utilisez le lien ci-dessous pour inviter des collègues à rejoindre"
+form.business_restaurant_group.restaurants_with_menu: "Restaurants avec menu"
+form.business_restaurant_group.restaurant: "Restaurant"
+form.business_restaurant_group.menu: "Menu"
+form.product.business_restaurant_group.price_definition.label: "Définir les prix pour les groupes de restaurants d'affaires"
+form.product.business_restaurant_group.price_definition.placeholder: "Veuillez en sélectionner un"
+business_restaurant_group.label: "Groupe de restaurants d'affaires"
+business_restaurant_group.form.invalid: "Il y a des erreurs ou des informations manquantes, veuillez vérifier toutes les sections de la configuration."
+business_restaurant_group.form.fill_all_pages: "Veuillez remplir les trois pages de paramètres."
+business_account.registration.title: Création de compte entreprise
+business_account.registration.user_with_same_email_exists: "Un compte avec votre email existe déjà. Veuillez vous connecter pour continuer la configuration de votre compte d'affaires."
+registration.business_account.loggin.warning_message: "Connectez-vous pour associer votre compte à l'entreprise %name%."
+registration.email.taken.loggin.warning_message: "Entrez votre mot de passe pour vous connecter."
+business_account.employee.associated: "Votre compte a été associé avec succès à l'entreprise %name%"
+business_account.loggedin_employee.association.text: "Vous êtes connecté avec l'email <strong>%user_email%</strong>. Voulez-vous associer votre compte à l'entreprise <strong>%business_account_name%</strong>?"
+business_account.loggedin_employee.association.title: "Invitation à associer votre compte à un compte d'affaires"
+topbar.action.admin_business_account: "Administrer mon compte d'affaires"
+basics.order_now: "Commander maintenant"
+restaurant.businessAccount.notAvilable: "Ce restaurant n'est pas inclus dans les restaurants de la configuration de votre entreprise. <br> Vous pouvez voir les restaurants disponibles pour votre entreprise <a href=\"%path%\">en cliquant ici</a>.\n"
+business_account.switch.order_with_business: "Commander avec mon entreprise"
+business_account.switch.ordering_with_business: "Commander avec mon entreprise"
+restaurants.edenred.add_restaurants: "Ajouter des restaurants Edenred"
+restaurants.edenred.add_list_title: "Liste des restaurants à envoyer à Edenred"
+restaurants.edenred.added_restaurants: "Restaurants ajoutés"
+restaurants.edenred.already_sent: "Les restaurants qui apparaissent barrés dans la liste sont ceux qui ont déjà été envoyés à Edenred pour incorporation. Veuillez <a href=\"%link%\">cliquer ici</a> pour vérifier leur statut."
+restaurants.edenred.added_list.name: "Nom"
+restaurants.edenred.added_list.merchant_id: "ID du commerçant"
+restaurants.edenred.added_list.tr_card_enabled: "Carte TR activée"
+restaurants.edenred.sending_success: "Les restaurants ont été envoyés avec succès à Edenred."
+restaurants.edenred.sending_failed: "Erreur lors de l'envoi des restaurants à Edenred. Veuillez réessayer plus tard."
+restaurants.edenred.sending_failed.errors: "Il y a des erreurs avec certains restaurants :"
+restaurants.edenred.sending_failed.no_siret: "Le restaurant '%restaurant_name%' n'a pas de Siret défini."
+restaurants.edenred.refresh.no_updates: "Le restaurant '%restaurant_name%' n'a pas encore de mises à jour sur les serveurs d'Edenred."
+restaurants.edenred.refresh.has_updates: "Le restaurant '%restaurant_name%' a eu une mise à jour des serveurs d'Edenred."
+restaurants.edenred.added_list.actions: "Actions"
+form.billing_method.label: "Méthode de facturation"
+form.billing_method.help: "Méthode de facturation utilisée"
+form.billing_method.unit: "Par unité"
+form.billing_method.percentage: "Pourcentage du montant de la commande"
+order.export.heading.billing_method: "Méthode de facturation"
+order.export.heading.applied_billing: "Facturation appliquée"
+deliveries.import_upload_error: "Le fichier n'a pas pu être téléchargé. Veuillez réessayer plus tard."
+form.task_export.colisactiv.label: Exporter au format ColivActiv
+form.task_export.colisactiv_all.label: Exporter au format ColivActiv incluant toutes les tâches non terminées
+form.local_business.iso_code.fr.siret.help: Trouvez le numéro SIRET sur <a href="https://annuaire-entreprises.data.gouv.fr/" target="_blank">l'Annuaire des Entreprises</a>
+form.payment.edenred.refund_amount.help: Les remboursements partiels ne sont pas supportés par Edenred.
+restaurant.meal_vouchers_transactions.emitter: Émetteur
+order.items_total_excluding_tax: Total des produits (hors TVA)
+basics.more: Plus
+adminDashboard.invoicing.title: Facturation
+adminDashboard.invoicing.help: "Préparer les factures"
+adminDashboard.invoicing.line_item.order_number: "Commande #%number%"
+adminDashboard.invoicing.line_item.product.restaurant_order: "Commande restaurant"
+form.settings.on_demand_delivery_product_name.label: "Nom du produit"
+form.settings.on_demand_delivery_product_name.help: "Le nom qui apparaîtra dans le récapitulatif de commande et la facture"
+form.settings.accounting_account.label: "Code comptable"
+form.settings.accounting_account.help: "Le code comptable par défaut pour enregistrer les commandes de livraison à la demande dans le système comptable."
+restaurant.stats.show_only_meal_vouchers: Afficher uniquement les commandes payées en titres-restaurant
+restaurant.stats.show_all: Afficher toutes les commandes
+pricing.variant.pickup_point: Point de retrait
+pricing.variant.dropoff_point: Point de dépôt
+pricing.variant.order_supplement: Supplément de commande
+pricing.rule.humanizer.inside_zone: dans
+pricing.rule.humanizer.outside_zone: 'hors de'
+pricing.rule.humanizer.address_zone_format: 'adresse %task_type% %direction% la zone "%zone_name%"'
+pricing.rule.humanizer.address_source.task: 'de la tâche'
+pricing.rule.humanizer.address_source.pickup: 'du retrait'
+pricing.rule.humanizer.address_source.dropoff: 'du dépôt'
+pricing.rule.humanizer.between: entre %left% et %right%
+pricing.rule.humanizer.less_than: moins de %value%
+pricing.rule.humanizer.more_than: plus de %value%
+pricing.rule.humanizer.kg_unit: '%value% kg'
+pricing.rule.humanizer.km_unit: '%value% km'
+pricing.rule.humanizer.task_type_is: 'taux de %value%'
+pricing.rule.humanizer.time_range_length: 'créneau horaire de %task_type% %operator% %value%'
+pricing.rule.humanizer.diff: 'délai de préavis pour %task_type% %operator% %value%'
+pricing.rule.humanizer.order_items_total: 'total du panier %operator% %value%'
+pricing.rule.humanizer.pickup_rank: 'rang du retrait %operator% %value%'
+pricing.rule.humanizer.dropoff_rank: 'rang du dépôt %operator% %value%'
+pricing.rule.humanizer.packages_volume_units: 'volume du colis %operator% %value%'
+pricing.rule.humanizer.delivery_packages_volume_units: 'volume total de la livraison %operator% %value%'
+pricing.rule.humanizer.packages_contains_at_least_one: 'colis %package_name%'
+pricing.rule.humanizer.price_range: '%unit_price% par %step%'
+pricing.rule.humanizer.price_range_with_threshold: 'au-dessus de %threshold% - %unit_price% par %step%'
+pricing.rule.humanizer.price_range_per: '%price_range%, par %multiplier%'
+pricing.rule.humanizer.multiplier.volume_units: 'unité de volume'
+pricing.rule.humanizer.price_per_package: '%unit_price% par %package_name%'
+adminDashboard.promotions.ongoing: Promotions actives (%count%)
+adminDashboard.promotions.past: Promotions passées (%count%)
+order.download_receipt: Télécharger le reçu
+order.generate_receipt: Générer le reçu
+promotions.feature: Afficher
+promotions.featured: Affiché
+promotions.human_readable.action: "%discount_amount% de réduction"
+promotions.human_readable.delivery_action: "%discount_amount% de réduction sur les frais de livraison"
+promotions.human_readable.rule_items_total_above: "à partir de %amount% dʼachats"
+promotions.human_readable.rule_cart_quantity: "à partir de %count% article(s) acheté(s)"
+promotions.human_readable.coupon: "%description% avec le code %code%"
+promotions.human_readable.text: "%name% : %description%"
+form.offer_delivery.decrease_platform_fee.label: Diminuer les frais de plateforme
+form.offer_delivery.decrease_platform_fee.help: Les frais de plateforme seront diminués pour appliquer cette promotion
+basics.not_available_atm: Indisponible pour l'instant
+basics.more_results: Plus de résultats
+sylius.form.promotion_action.delivery_percentage_discount: 'Remise en pourcentage sur les frais de livraison'
+restaurant_promotion.rules.help: Ajoutez des règles pour définir ce qui déclenche l'application de la promotion
+restaurant_promotion.actions.help: Ajoutez des actions pour définir comment la promotion est appliquée
+restaurants.on_sale: En promo
+customize.homepage: Nouveau ! Personnalisez la page d'accueil
+basics.clone: Cloner
+basics.reverse: Inverser
+basics.use_legacy_version: Utiliser la version obsolète
+form.delivery.clone_disclaimer: Vous êtes en train de cloner la commande %number%
+form.delivery.reverse_disclaimer: Vous êtes en train d'inverser la commande %number%
+form.delivery.errors.not_reversable: Vous pouvez seulement inverser les livraisons avec 1 pickup et 1 dropoff
+form.store.document: Document
+basics.upload: Télécharger
+form.product.options.add: Ajouter une option
+form.day_of_week_address.days_of_week.label: Jours de la semaine
+localBusiness.form.day_of_week_addresses.label: Adresses en fonction du jour de la semaine
+localBusiness.form.day_of_week_addresses.add: Ajouter une adresse
+localBusiness.form.day_of_week_addresses.help: "Utilisez si l'adresse change durant la semaine (ex : foodtrucks)"
+localBusiness.form.day_of_week_delivery_perimeter_expressions.label: Périmètre de livraison en fonction du jour de la semaine
+localBusiness.form.day_of_week_delivery_perimeter_expressions.add: Ajouter un périmètre de livraison
+form.api_app.type.label: Mécanisme d'authentification
+form.api_app.store.placeholder: Choisissez un magasin pour restreindre l'accès
+form.api_app.store.help: Vous pouvez également laisser vide pour autoriser l'accès à toutes les commandes
+form.api_app.scopes.label: Périmètre
+form.api_app.scopes.help: Celà permet de limiter ce à quoi le client d'API est autorisé à accéder
+form.api_app.scope.deliveries: Livraisons
+form.api_app.scope.tasks: Tâches
+form.api_app.scope.orders: Commandes
+form.api_app.scope.orders_all: Toutes les commandes
+form.api_app.scope.tasks_all: Toutes les tâches
+form.order.payment_refund.tooltip: Pour rembourser, créez d'abord un incident
+form.credit_note.deprecated_warning: Créer un avoir commercial pour un problème sur une commande via cette page est obsolète, créez plutôt un incident
+order.create_credit_note: Créer un avoir commercial
+form.product_option_value.product.tooltip: Liez un produit de sorte que quand le produit est désactivé, cette option sera désactivée aussi
+form.product_option_value.product.placeholder: Rechercher un produit…
+form.product_option_value.depends_on.placeholder: Sélectionnez une valeur
+form.product_option_value.depends_on.tooltip: Sélectionnez une autre valeur dont cette valeur dépend
+pagination.items_per_page: Nombre d'éléments par page
+restaurant.form.en_boite_le_plat_platform_fee.label: Le montant de la consigne est collecté par la plateforme
+restaurant.form.zelty_api_key: Clé API Zelty
+restaurant.form.zelty_api_key.help: "Activez l'application CoopCycle sur le <a href=\"https://bo.zelty.fr/marketplace/coopcycle/status\" target=\"_blank\">Marketplace Zelty</a> pour obtenir votre clé API."
+restaurant.form.zelty_delivery_fee_dish: Plat frais de livraison
+restaurant.form.zelty_transaction_method: Moyen de paiement
+restaurant.form.zelty_transaction_method.help: 'Le moyen de paiement Zelty sous lequel le règlement de la commande est enregistré. Par défaut « CB ».'
+restaurant.form.zelty_api_log: Journal des appels API
+restaurant.form.zelty.no_catalog: 'Zelty est connecté. Prochaine étape : importer
+  un catalogue, en le récupérant depuis Zelty ou en demandant au restaurant de le
+  pousser depuis son back-office Zelty.'
+restaurant.form.zelty.catalog_not_active: 'Le catalogue importé depuis Zelty (« %menu%
+  ») n''est pas le menu actuellement affiché aux clients. Tant qu''un autre menu est
+  actif, les commandes ne sont pas envoyées à Zelty.'
+restaurant.form.zelty.go_to_catalogs: Voir les catalogues
+restaurant.form.zelty_delivery_fee_dish.placeholder: 'Aucun (les frais de livraison ne sont pas envoyés à Zelty)'
+
+# Éditeur d'emails
+customize.emails: Personnaliser les emails
+customize.email_editor.email_type.order_created: Commande confirmée (client)
+customize.email_editor.email_type.order_accepted_foodtech_delivery: Commande acceptée – Livraison
+customize.email_editor.email_type.order_accepted_foodtech_collection: Commande acceptée – Collecte
+customize.email_editor.email_type.order_accepted_lastmile: Commande acceptée (Dernier km)
+customize.email_editor.email_type.order_cancelled: Commande annulée
+customize.email_editor.email_type.order_delayed: Commande retardée
+customize.email_editor.email_type.order_payment: Confirmation de paiement
+customize.email_editor.email_type.order_receipt: Reçu de commande
+customize.email_editor.email_type.task_dropoff_completed: Dépôt effectué
+customize.email_editor.email_type.task_pickup_completed: Enlèvement effectué
+customize.email_editor.email_type.task_dropoff_failed: Dépôt échoué
+customize.email_editor.email_type.task_pickup_failed: Enlèvement échoué
+customize.email_editor.email_type.resetting: Réinitialisation du mot de passe
+customize.email_editor.email_type.registration: "Confirmation d'inscription"
+customize.email_editor.save: Enregistrer
+customize.email_editor.reset: Réinitialiser par défaut
+customize.email_editor.status.default: Modèle par défaut — enregistrez pour personnaliser
+customize.email_editor.status.custom: Modèle personnalisé
+customize.email_editor.variables: Variables disponibles
+customize.email_editor.layout: Mise en page
+customize.email_editor.folder.foodtech: Foodtech
+customize.email_editor.folder.lastmile: Dernier kilomètre
+customize.email_editor.folder.account: Compte
+customize.email_editor.send_test: Envoyer un test
+customize.email_editor.send_test_title: Envoyer un e-mail de test
+customize.email_editor.send_test_description: "Entrez une adresse pour recevoir un aperçu de ce modèle avec des données fictives."
+customize.email_editor.send_test_send: Envoyer
+customize.email_editor.send_test_cancel: Annuler
+customize.email_editor.send_test_success: "E-mail de test envoyé !"
+two_factor.title: Authentification à deux facteurs
+two_factor.subtitle: "Un code de vérification a été envoyé à votre adresse e-mail. Veuillez le saisir ci-dessous."
+two_factor.code.label: Code de vérification
+two_factor.submit: Vérifier
+
+rfm.title: Segmentation clients
+rfm.clear_filter: Effacer le filtre
+rfm.no_customers: Aucun client dans ce segment.
+rfm.column.last_order: Dernière commande
+rfm.column.frequency: Commandes
+rfm.column.monetary: Total dépensé
+rfm.segment.champions: Champions
+rfm.segment.champions.description: Achats récents, fréquents et dépenses les plus élevées
+rfm.segment.loyal_customers: Clients fidèles
+rfm.segment.loyal_customers.description: Commandent régulièrement et répondent aux promotions
+rfm.segment.potential_loyalists: Fidèles potentiels
+rfm.segment.potential_loyalists.description: Clients récents avec une fréquence en croissance
+rfm.segment.recent_customers: Clients récents
+rfm.segment.recent_customers.description: Ont commandé récemment mais pas encore souvent
+rfm.segment.promising: Prometteurs
+rfm.segment.promising.description: Clients récents avec une fréquence faible mais croissante
+rfm.segment.at_risk: À risque
+rfm.segment.at_risk.description: Commandaient souvent, mais n'ont plus commandé récemment
+rfm.segment.cant_lose_them: À ne pas perdre
+rfm.segment.cant_lose_them.description: Gros dépensiers qui ne sont plus revenus depuis longtemps
+rfm.segment.hibernating: En hibernation
+rfm.segment.hibernating.description: Dernier achat il y a longtemps avec un faible nombre de commandes
+rfm.segment.lost: Perdus
+rfm.segment.lost.description: Scores de récence et de fréquence les plus bas
+rfm.chart.segment_distribution: Répartition par segment
+rfm.chart.avg_spend: Dépense moyenne par segment
+rfm.chart.bounds_r: "Plages du score de récence (jours depuis la dernière commande)"
+rfm.chart.bounds_f: "Plages du score de fréquence (commandes)"
+rfm.chart.bounds_m: Plages du score monétaire
+rfm.chart.bubble: "Densité des clients par score R×F"
+rfm.info.title: Comment fonctionne la segmentation clients ?
+rfm.info.body: "L'analyse RFM attribue à chaque client un score sur trois dimensions, basé sur son historique de commandes :"
+rfm.info.recency: "Récence (R) : quand le client a-t-il passé sa dernière commande ?"
+rfm.info.frequency: "Fréquence (F) : combien de commandes a-t-il passées au total ?"
+rfm.info.monetary: "Montant (M) : combien a-t-il dépensé au total ?"
+rfm.info.quartiles: "R et F sont notés de 1 à 4 selon des seuils absolus configurables (ex. commande dans les 30 derniers jours = R4, 10 commandes ou plus = F4). M est noté relativement au reste de la base clients. Les clients sont ensuite affectés à un segment nommé selon la combinaison de leurs scores R et F."
+rfm.thresholds.configure: Configurer les seuils
+rfm.thresholds.recency: Récence (R)
+rfm.thresholds.frequency: Fréquence (F)
+rfm.thresholds.saved: Seuils RFM enregistrés avec succès.
+rfm.thresholds.error.r_order: Les seuils de récence doivent être en ordre croissant (Score 4 < Score 3 < Score 2).
+rfm.thresholds.error.f_order: Les seuils de fréquence doivent être en ordre croissant (Score 2 < Score 3 < Score 4).
+rfm.thresholds.rfm_r_score4_max_days: Score 4 — jours max depuis la dernière commande
+rfm.thresholds.rfm_r_score3_max_days: Score 3 — jours max depuis la dernière commande
+rfm.thresholds.rfm_r_score2_max_days: Score 2 — jours max depuis la dernière commande
+rfm.thresholds.rfm_f_score4_min_orders: Score 4 — nombre min de commandes
+rfm.thresholds.rfm_f_score3_min_orders: Score 3 — nombre min de commandes
+rfm.thresholds.rfm_f_score2_min_orders: Score 2 — nombre min de commandes
+customer.badge.guest: Invité
+customer.badge.registered: Inscrit
+customer.insights.total_orders: Commandes livrées
+customer.insights.average_order: Panier moyen
+customer.insights.first_order: Première commande
+customer.insights.last_order: Dernière commande
+customer.insights.favourite_restaurant: Restaurant favori
+customer.order_history.title: Historique des commandes
+customer.order_history.date: Date
+customer.order_history.order: "Commande n°"
+customer.order_history.status: Statut
+customer.order_history.vendor: Vendeur / Boutique
+customer.order_history.method: Mode
+customer.order_history.total: Total
+customer.order_history.calendar: Activité des commandes
+customer.order_history.empty: Ce client n'a pas encore de commandes.
+customer.recommendations.title: Recommandations
+customer.recommendations.restaurants: Restaurants recommandés
+customer.recommendations.products: Produits recommandés
+checkout.recommendations.title: Vous aimerez peut-être aussi...
+checkout.recommendations.how_generated: Comment ces résultats sont-ils générés ?
+checkout.recommendations.dialog.title: Comment générons-nous ces recommandations ?
+checkout.recommendations.dialog.privacy: Vos données ne sont jamais partagées avec un service tiers. Les recommandations sont calculées entièrement sur nos propres serveurs.
+checkout.recommendations.dialog.explanation: Nous analysons quels produits sont fréquemment commandés ensemble par des clients aux goûts similaires — une technique appelée filtrage collaboratif, similaire à celle utilisée par les services de streaming pour suggérer des films. Les nouveaux clients voient à la place les produits les plus populaires de ce restaurant.
+checkout.recommendations.dialog.github: Voir le code source sur GitHub →
+checkout.recommendations.dialog.close: Fermer
+rfm.order_history: Historique des commandes
+form.theme.primary_group.label: Couleurs primaires
+form.theme.primary_group.help: "Utilisé pour les barres de navigation et les boutons"
+form.theme.primary.label: "Couleur d'arrière-plan"
+form.theme.primary-content.label: Couleur de police
+form.theme.secondary_group.label: Couleurs secondaires
+form.theme.secondary_group.help: "Utilisé pour les mises en évidence et les accents"
+form.theme.secondary.label: "Couleur d'arrière-plan"
+form.theme.secondary-content.label: Couleur de police
+customize.emails_alert: Nouveau ! Personnalisez les emails
+hr.tab.title: RH
+hr.contractStartDate: Date de début de contrat
+hr.dateOfBirth: Date de naissance
+hr.address.street: Rue
+hr.address.postalCode: Code postal
+hr.address.locality: Ville
+hr.address.country: Pays
+hr.salaryType: Type de salaire
+hr.salaryType.hourly: Horaire
+hr.salaryType.monthly: Mensuel
+hr.salaryAmount: Montant du salaire brut
+hr.weeklyContractedHours: Heures contractuelles par semaine
+hr.holidaysHistory.title: Historique des congés
+hr.holidaysHistory.empty: Aucune demande de congé pour le moment.
+hr.holidaysHistory.from: Du
+hr.holidaysHistory.to: Au
+hr.holidaysHistory.status: Statut
+hr.holidaysHistory.comment: Commentaire
+delivery.time_slot.invalid: "La tranche horaire sélectionnée n'est pas valide. Merci d'en choisir une autre."
+form.product_option_value.delete.confirm: "Cette valeur ne sera plus disponible, mais elle restera visible sur les commandes précédentes. Voulez-vous continuer ?"
+promotion_rule.is_first_order: Première commande
+referral.title: Programme de parrainage
+referral.program.active_label: Le programme de parrainage est actif
+referral.program.active_help: "Tant que ceci est désactivé, les clients ne peuvent ni voir, ni rejoindre, ni gagner quoi que ce soit via le programme de parrainage, même si la fonctionnalité elle-même est activée."
+referral.program.inactive_warning: "Le programme de parrainage est actuellement inactif. Les clients n'y ont pas accès et aucune récompense ne sera accordée tant que vous ne l'aurez pas activé ci-dessus."
+referral.program.activated: Programme de parrainage activé.
+referral.program.deactivated: Programme de parrainage désactivé.
+referral.stats.total: Parrainages totaux
+referral.stats.pending: En attente
+referral.stats.completed: Terminés
+referral.stats.expired: Expirés
+referral.stats.conversion_rate: Taux de conversion
+referral.levels.configure: Configurer les niveaux
+referral.levels.saved: Niveaux de parrainage enregistrés avec succès.
+referral.levels.info.title: Comment fonctionnent les niveaux de parrainage ?
+referral.levels.info.body: "À mesure qu'un parrain accumule des parrainages réussis (des amis ayant passé une première commande payée), il progresse automatiquement à travers ces niveaux. Chaque niveau a son propre montant ou pourcentage de récompense, sa période de validité de coupon et sa limite d'utilisation, appliqués au coupon que le parrain gagne pour chaque parrainage réussi à ce niveau."
+referral.level.field.minReferralCount: Parrainages réussis minimum
+referral.level.field.minReferralCount.help: Nombre de parrainages réussis (amis ayant passé une première commande payée) nécessaires pour atteindre ce niveau.
+referral.level.field.rewardType: Type de récompense
+referral.level.field.rewardAmount: Montant de la récompense
+referral.level.field.rewardAmount.help: Montant de la réduction. Utilisé uniquement lorsque le type de récompense est « Montant fixe ».
+referral.level.field.rewardPercentage: Pourcentage de la récompense
+referral.level.field.rewardPercentage.help: Pourcentage de la réduction. Utilisé uniquement lorsque le type de récompense est « Pourcentage ».
+referral.level.field.rewardAmount.required_for_fixed: Obligatoire lorsque le type de récompense est « Montant fixe ».
+referral.level.field.rewardPercentage.required_for_percentage: Obligatoire lorsque le type de récompense est « Pourcentage ».
+referral.level.field.couponValidityDays: Validité du coupon (jours)
+referral.level.field.couponValidityDays.help: Nombre de jours pendant lesquels le coupon de récompense reste valide après son émission.
+referral.level.field.usageLimit: Limite d'utilisation du coupon
+referral.level.field.usageLimit.help: Nombre de fois où le coupon généré peut être utilisé (généralement 1).
+referral.reward_type.free_delivery: Livraison gratuite
+referral.reward_type.fixed: Montant fixe
+referral.reward_type.percentage: Pourcentage
+referral.welcome_settings.configure: Configurer le coupon de bienvenue
+referral.welcome_settings.saved: Paramètres du coupon de bienvenue enregistrés avec succès.
+referral.welcome_settings.info.title: Qu'est-ce que le coupon de bienvenue ?
+referral.welcome_settings.info.body: "Lorsqu'une personne s'inscrit via le lien de parrainage d'un ami, elle reçoit immédiatement ce coupon, valable uniquement sur sa première commande. Il s'agit d'une configuration globale unique, distincte des niveaux ci-dessus qui s'appliquent à la récompense du parrain lui-même."
+referral.welcome_settings.field.rewardType: Type de récompense
+referral.welcome_settings.field.rewardAmount: Montant de la récompense
+referral.welcome_settings.field.rewardAmount.help: Montant de la réduction. Utilisé uniquement lorsque le type de récompense est « Montant fixe ».
+referral.welcome_settings.field.rewardPercentage: Pourcentage de la récompense
+referral.welcome_settings.field.rewardPercentage.help: Pourcentage de la réduction. Utilisé uniquement lorsque le type de récompense est « Pourcentage ».
+referral.welcome_settings.field.rewardAmount.required_for_fixed: Obligatoire lorsque le type de récompense est « Montant fixe ».
+referral.welcome_settings.field.rewardPercentage.required_for_percentage: Obligatoire lorsque le type de récompense est « Pourcentage ».
+referral.welcome_settings.field.couponValidityDays: Validité du coupon (jours)
+referral.welcome_settings.field.couponValidityDays.help: Nombre de jours pendant lesquels le coupon de bienvenue reste valide ; il ne peut être utilisé que sur la première commande du client parrainé.
+referral.welcome_settings.field.pendingTtlDays: Expiration des parrainages en attente (jours)
+referral.welcome_settings.field.pendingTtlDays.help: Nombre de jours pendant lesquels un parrainage peut rester en attente avant d'être marqué comme expiré si le client parrainé ne passe jamais de commande.
+referral.column.referrer: Parrain
+referral.column.referred: Client parrainé
+referral.column.status: Statut
+referral.column.created_at: Créé le
+referral.column.completed_at: Terminé le
+referral.status.pending: En attente
+referral.status.completed: Terminé
+referral.status.expired: Expiré
+referral.clear_filter: Effacer le filtre
+referral.filter.all: Tous
+referral.no_referrals: Aucun parrainage pour le moment.
+profile.referrals.share.title: Inviter des amis
+profile.referrals.share.label: Votre lien de parrainage
+profile.referrals.share.copy: Copier le lien
+profile.referrals.share.copied: Copié !
+profile.referrals.intro.free_delivery: "Invitez vos amis à rejoindre %brand_name% ! Dès qu'un ami que vous avez invité passe sa première commande, vous gagnez une livraison gratuite."
+profile.referrals.intro.fixed: "Invitez vos amis à rejoindre %brand_name% ! Dès qu'un ami que vous avez invité passe sa première commande, vous gagnez %amount%."
+profile.referrals.intro.percentage: "Invitez vos amis à rejoindre %brand_name% ! Dès qu'un ami que vous avez invité passe sa première commande, vous gagnez une réduction de %percent%%."
+profile.referrals.intro.generic: "Invitez vos amis à rejoindre %brand_name% et soyez récompensé dès leur première commande !"
+profile.referrals.successful_count: "%count% parrainage(s) réussi(s)"
+profile.referrals.next_level: "Plus que %count% pour atteindre %level%"
+profile.referrals.levels.title: Niveaux
+profile.referrals.levels.current: Actuel
+profile.referrals.levels.threshold: "À partir de %count% parrainage(s) réussi(s)"
+profile.referrals.levels.reward_fixed: "Récompense de %amount%"
+profile.referrals.levels.reward_percentage: "Réduction de %percent%%"
+profile.referrals.column.friend: Ami
+profile.referrals.none_yet: Vous n'avez parrainé personne pour le moment.
+profile.referrals.invite.button: "Inviter un ami à rejoindre %brand_name%"
+profile.referrals.invite.modal_title: "Inviter un ami à rejoindre %brand_name%"
+profile.referrals.invite.modal_help: Saisissez une ou plusieurs adresses e-mail, séparées par des virgules ou des sauts de ligne.
+profile.referrals.invite.placeholder: "ami@example.com"
+profile.referrals.invite.submit: Envoyer l'invitation / les invitations
+profile.referrals.invite.cancel: Annuler
+profile.referrals.invite.sent: "%count% invitation(s) envoyée(s) !"
+profile.referrals.invite.invalid: "%count% adresse(s) e-mail invalide(s) n'ont pas été envoyée(s)."
+profile.referrals.invite.already_registered: "%count% adresse(s) e-mail possède(nt) déjà un compte et n'ont pas été invitée(s)."
+loyalty.title: Programme de fidélité
+loyalty.program.active_label: Le programme de fidélité est actif
+loyalty.program.active_help: Tant que ceci est désactivé, les clients ne cumulent aucun point et ne peuvent ni voir ni utiliser ceux qu'ils possèdent déjà, même si la fonctionnalité elle-même est activée.
+loyalty.program.inactive_warning: Le programme de fidélité est actuellement inactif. Les clients ne cumulent aucun point et ne peuvent pas utiliser ceux qu'ils possèdent tant que vous ne l'aurez pas activé ci-dessus.
+loyalty.program.activated: Le programme de fidélité est maintenant actif.
+loyalty.program.deactivated: Le programme de fidélité est maintenant inactif.
+loyalty.settings.configure: Configurer le cumul des points
+loyalty.settings.info.title: Comment les clients cumulent-ils des points ?
+loyalty.settings.info.body: Les points sont crédités automatiquement dès qu'une commande est payée, sur la base du total de la commande hors frais de livraison. Les points partiels sont arrondis à l'inférieur, afin qu'une commande ne rapporte jamais plus que sa valeur.
+loyalty.settings.saved: Paramètres enregistrés.
+loyalty.settings.field.pointsPerCurrencyUnit: Points cumulés par unité dépensée
+loyalty.settings.field.pointsPerCurrencyUnit.help: Nombre de points cumulés par le client pour chaque unité monétaire dépensée en nourriture, hors frais de livraison.
+loyalty.settings.field.pointsValidityDays: Validité des points (jours)
+loyalty.settings.field.pointsValidityDays.help: Nombre de jours pendant lesquels les points restent utilisables après avoir été cumulés. Utilisez 0 pour que les points n'expirent jamais.
+loyalty.rewards.configure: Configurer les récompenses
+loyalty.rewards.info.title: Qu'est-ce qu'une récompense ?
+loyalty.rewards.info.body: Le catalogue dans lequel les clients dépensent leurs points. Utiliser une récompense déduit son coût du solde du client et lui délivre un coupon, valable pour la durée définie ci-dessous.
+loyalty.rewards.saved: Récompenses enregistrées.
+loyalty.rewards.add: Ajouter une récompense
+loyalty.reward.field.name: Nom
+loyalty.reward.field.name.help: Affiché aux clients dans la liste des récompenses, par exemple « Livraison gratuite » ou « 5 € de réduction ».
+loyalty.reward.field.pointsCost: Coût en points
+loyalty.reward.field.pointsCost.help: Nombre de points dépensés par le client pour obtenir cette récompense.
+loyalty.reward.field.rewardType: Type de récompense
+loyalty.reward.field.rewardAmount: Montant de la récompense
+loyalty.reward.field.rewardAmount.help: Montant de la réduction. Utilisé uniquement lorsque le type de récompense est « Montant fixe ».
+loyalty.reward.field.rewardAmount.required_for_fixed: Un montant est obligatoire lorsque le type de récompense est « Montant fixe ».
+loyalty.reward.field.rewardPercentage: Pourcentage de la récompense
+loyalty.reward.field.rewardPercentage.help: Pourcentage de réduction. Utilisé uniquement lorsque le type de récompense est « Pourcentage ».
+loyalty.reward.field.rewardPercentage.required_for_percentage: Un pourcentage est obligatoire lorsque le type de récompense est « Pourcentage ».
+loyalty.reward.field.couponValidityDays: Validité du coupon (jours)
+loyalty.reward.field.couponValidityDays.help: Nombre de jours pendant lesquels le coupon reste valable après que le client a utilisé cette récompense.
+loyalty.reward.field.enabled: Disponible pour les clients
+loyalty.reward.field.enabled.help: Décochez pour masquer cette récompense sans la supprimer ; les coupons déjà délivrés ne sont pas affectés.
+loyalty.activity.title: Activité
+loyalty.activity.help: Tous les mouvements de points, tous clients confondus, du plus récent au plus ancien.
+loyalty.activity.none: Aucun point n'a encore été gagné ni dépensé.
+loyalty.activity.column.customer: Client
+loyalty.activity.column.description: Description
+loyalty.activity.column.points: Points
+loyalty.activity.column.remaining: Restant
+loyalty.activity.column.expires_at: Expire le
+loyalty.filter.all: Tous
+loyalty.type.credit: Gagnés
+loyalty.type.debit: Dépensés
+loyalty.type.expiry: Expirés
+profile.myLoyalty: Mes points de fidélité
+profile.loyalty.title: Points de fidélité
+profile.loyalty.intro: "Chaque commande passée chez %brand_name% vous rapporte des points. Dépensez-les dans les récompenses ci-dessous."
+profile.loyalty.balance: Votre solde
+profile.loyalty.next_expiry: "%count% point(s) expirent le %date%"
+profile.loyalty.no_expiry: Vos points n'expirent pas.
+profile.loyalty.rewards.title: Récompenses
+profile.loyalty.rewards.none: Aucune récompense n'est disponible pour le moment. Continuez à cumuler des points, ils vous attendront.
+profile.loyalty.rewards.cost: "%count% pts"
+profile.loyalty.rewards.redeem: Utiliser
+profile.loyalty.rewards.points_to_go: "Encore %count% point(s)"
+profile.loyalty.history.title: Historique
+profile.loyalty.history.description: Description
+profile.loyalty.history.points: Points
+profile.loyalty.history.earned: Points cumulés sur une commande
+profile.loyalty.history.spent: Récompense utilisée
+profile.loyalty.history.expired: Points expirés
+profile.loyalty.history.expires_on: "expirent le %date%"
+loyalty.redeem.success: "Récompense utilisée ! Saisissez le code %code% lors de votre prochaine commande pour obtenir « %reward% »."
+loyalty.redeem.insufficient: "Il vous faut %points% point(s) pour cette récompense, et vous en avez %balance%."
+marketing.postmark.field.server_token: Jeton de serveur Postmark
+marketing.postmark.field.server_token.help: Disponible dans l'onglet « API Tokens » de votre serveur Postmark. Utilisé pour envoyer les campagnes et lire la liste des suppressions.
+marketing.postmark.field.broadcast_stream: Flux de diffusion Postmark
+marketing.postmark.field.broadcast_stream.help: L'identifiant du flux Postmark utilisé pour les campagnes. Il doit s'agir d'un flux « Broadcast », afin que les liens de désinscription et les suppressions soient gérés pour vous.
+marketing.postmark.field.webhook_secret: Secret du webhook Postmark
+marketing.postmark.field.webhook_secret.help: "Un secret de votre choix. Postmark ne signe pas ses webhooks : ajoutez-le à l'URL que vous configurez chez eux, soit comme mot de passe dans https://user:secret@votre-hote/webhooks/postmark, soit via ?secret=... à la fin."
+marketing.postmark.title: E-mails marketing (Postmark)
+marketing.postmark.info.body: Utilisé pour envoyer les campagnes aux segments de clients, et pour savoir qui s'est désinscrit ou dont l'adresse rebondit.
+marketing.postmark.field.sender_name: Nom de l'expéditeur marketing
+marketing.postmark.field.sender_name.help: Le nom sous lequel les campagnes apparaissent. Par défaut, le nom de votre marque.
+marketing.postmark.field.sender_email: Adresse d'expéditeur marketing
+marketing.postmark.field.sender_email.help: L'adresse d'envoi des campagnes. Elle doit être une « Sender Signature » vérifiée sur votre compte Postmark, sans quoi Postmark refusera l'envoi.
+marketing.title: Campagnes marketing
+marketing.program.active_label: Les campagnes marketing sont actives
+marketing.program.active_help: Tant que ceci est désactivé, les campagnes programmées ne partent pas et aucune campagne ne peut être envoyée manuellement. Les rebonds et désinscriptions continuent d'être enregistrés.
+marketing.program.inactive_warning: Les campagnes marketing sont actuellement inactives. Rien ne sera envoyé tant que vous ne les aurez pas activées ci-dessus.
+marketing.program.activated: Les campagnes marketing sont maintenant actives.
+marketing.program.deactivated: Les campagnes marketing sont maintenant inactives.
+marketing.not_configured: 'Postmark n''est pas encore configuré : rien ne peut être envoyé. Renseignez votre jeton de serveur et votre adresse d''expéditeur dans les <a href="%url%">Paramètres</a>.'
+marketing.campaign.new: Lancer une campagne
+marketing.campaign.new.help: Choisissez le segment que vous souhaitez toucher. Les segments pour lesquels la plateforme propose une stratégie arrivent avec un objet et un message déjà rédigés, que vous pouvez modifier.
+marketing.campaign.new.has_strategy: Stratégie proposée
+marketing.campaign.none_yet: Aucune campagne pour le moment.
+marketing.campaign.saved: Campagne enregistrée.
+marketing.campaign.deleted: Campagne supprimée.
+marketing.campaign.scheduled_for: "programmée pour le %date%"
+marketing.campaign.column.name: Campagne
+marketing.campaign.column.segment: Segment
+marketing.campaign.column.status: Statut
+marketing.campaign.column.sent: Envoyés
+marketing.campaign.column.date: Quand
+marketing.campaign.status.draft: Brouillon
+marketing.campaign.status.scheduled: Programmée
+marketing.campaign.status.sending: Envoi en cours
+marketing.campaign.status.sent: Envoyée
+marketing.campaign.recipient_status.pending: Reste à envoyer
+marketing.campaign.recipient_status.sent: Envoyés
+marketing.campaign.recipient_status.failed: En échec
+marketing.campaign.recipient_status.suppressed: Désinscrits ou rebonds
+marketing.campaign.recipient_status.skipped: Ignorés
+marketing.campaign.field.name: Nom de la campagne
+marketing.campaign.field.name.help: Pour votre usage interne. Les clients ne le voient jamais.
+marketing.campaign.field.subject: Objet
+marketing.campaign.field.subject.help: L'objet que verront les clients.
+marketing.campaign.field.body: Message
+marketing.campaign.field.promotionCoupon: Coupon
+marketing.campaign.field.promotionCoupon.help: "Facultatif. Saisissez le code d'une promotion existante à mentionner dans le message ; pensez à l'inclure aussi dans le texte. Vous pouvez retrouver les codes dans Promotions."
+marketing.campaign.field.scheduledAt: Programmer pour
+marketing.campaign.field.scheduledAt.help: Laissez vide pour conserver la campagne en brouillon et l'envoyer manuellement.
+marketing.campaign.audience.title: Qui sera touché
+marketing.campaign.audience.of_segment: "sur %total% dans %segment%"
+marketing.campaign.audience.excluded: "Non inclus :"
+marketing.campaign.audience.no_consent: "%count% n'ont pas accepté les e-mails marketing"
+marketing.campaign.audience.suppressed: "%count% se sont désinscrits ou ont rebondi"
+marketing.campaign.audience.recently_emailed: "%count% ont reçu un e-mail ces %days% derniers jours"
+marketing.campaign.audience.no_email: "%count% n'ont pas d'adresse e-mail"
+marketing.campaign.audience.nobody_consented: "Personne dans ce segment n'a accepté les e-mails marketing : il n'y a donc personne à qui écrire. Le consentement marketing est demandé à l'inscription ; les comptes créés avant qu'il ne soit demandé ne sont pas inclus."
+marketing.campaign.audience.after_sending: Ce que cette campagne a réellement touché.
+marketing.campaign.send.now: Envoyer maintenant
+marketing.campaign.send.help: L'audience est recalculée au moment de l'envoi, afin de refléter qui se trouve alors dans le segment.
+marketing.campaign.send.confirm: "Envoyer cette campagne à %count% client(s) ?"
+marketing.campaign.send.queued: "Campagne mise en file pour %count% client(s)."
+marketing.campaign.send.program_inactive: Activez les campagnes marketing avant d'envoyer.
+marketing.campaign.send.already_started: "Cette campagne a déjà été envoyée, ou est en cours d'envoi — elle ne peut pas être envoyée de nouveau."
+marketing.campaign.send.incomplete: Donnez un objet et un message à la campagne avant de l'envoyer.
+marketing.mailer.not_configured.sender_address: "Les e-mails marketing ne sont pas configurés : l'adresse d'expéditeur est manquante. Renseignez-la dans Réglages > E-mails marketing."
+marketing.mailer.not_configured.server_token: "Les e-mails marketing ne sont pas configurés : le jeton de serveur Postmark est manquant. Renseignez-le dans Réglages > E-mails marketing."
+marketing.mailer.not_configured.any: "Les e-mails marketing ne sont pas configurés : le jeton de serveur Postmark ou l'adresse d'expéditeur est manquant. Renseignez-le dans Réglages > E-mails marketing."
+marketing.campaign.delete.confirm: Supprimer cette campagne ?
+marketing.campaign.delete.already_sent: Une campagne déjà envoyée ne peut pas être supprimée, car elle conserve la trace des personnes contactées.
+marketing.campaign.template.champions.name: "Remerciements - %segment%"
+marketing.campaign.template.champions.subject: Merci de compter parmi nos meilleurs clients
+marketing.campaign.template.champions.body: |-
+  Vous commandez chez nous plus que presque personne, et nous le remarquons.
+
+  Merci de soutenir %brand_name% et les coursier·es qui livrent pour nous.
+
+  Si vous souhaitez nous faire connaître à un ami, votre lien de parrainage se trouve sur votre compte — et vous y gagnerez tous les deux.
+marketing.campaign.template.loyal_customers.name: "Nouvelles adresses - %segment%"
+marketing.campaign.template.loyal_customers.subject: Quelques nouvelles adresses qui devraient vous plaire
+marketing.campaign.template.loyal_customers.body: |-
+  Vous commandez régulièrement chez nous : vous êtes donc les premiers informés.
+
+  Voici les derniers restaurants à avoir rejoint %brand_name%.
+
+  Pas de réduction, pas de piège — simplement de nouvelles adresses à essayer.
+marketing.campaign.template.potential_loyalists.name: "Revenez pour une deuxième commande - %segment%"
+marketing.campaign.template.potential_loyalists.subject: Prêt·e pour votre prochaine commande ?
+marketing.campaign.template.potential_loyalists.body: |-
+  Merci d'avoir commandé chez %brand_name%. Nous espérons que tout est bien arrivé.
+
+  Voici un petit geste pour votre prochaine commande, quand l'envie vous prendra.
+marketing.campaign.template.at_risk.name: "Vous nous manquez - %segment%"
+marketing.campaign.template.at_risk.subject: Cela fait un moment
+marketing.campaign.template.at_risk.body: |-
+  Vous commandiez souvent chez nous, et nous ne vous avons pas vu·e depuis un certain temps.
+
+  Si quelque chose n'a pas été à la hauteur, nous aimerions sincèrement le savoir.
+
+  En attendant, voici de quoi vous donner envie de revenir.
+marketing.campaign.template.hibernating.name: "Ce qui a changé - %segment%"
+marketing.campaign.template.hibernating.subject: Quelques changements depuis votre dernière commande
+marketing.campaign.template.hibernating.body: |-
+  Cela fait longtemps que vous n'avez pas commandé chez %brand_name%, et pas mal de choses ont changé.
+
+  De nouveaux restaurants nous ont rejoints, et nous livrons dans davantage de quartiers qu'avant.
+
+  Jetez-y un œil quand vous voulez.
+marketing.campaign.template.lost.name: "Dernière chance - %segment%"
+marketing.campaign.template.lost.subject: Une dernière offre de notre part
+marketing.campaign.template.lost.body: |-
+  Nous ne vous avons pas vu·e chez %brand_name% depuis très longtemps : ce sera donc le dernier e-mail que nous vous enverrons à ce sujet.
+
+  Si vous souhaitez revenir, voici notre meilleure offre.
+
+  Sinon, sans rancune — vous pouvez vous désinscrire en bas de cet e-mail.
+marketing.campaign.send_test.title: Tester cette campagne
+marketing.campaign.send_test.button: Envoyer un e-mail de test
+marketing.campaign.send_test.placeholder: vous@example.com
+marketing.campaign.send_test.help: Envoie le message exactement tel qu'un client le recevra, y compris le pied de page de désinscription. Il n'est pas comptabilisé dans la campagne et n'entre pas dans les limites d'envoi.
+marketing.campaign.send_test.sent: "E-mail de test envoyé à %email%."
+marketing.campaign.send_test.invalid_email: Cela ne ressemble pas à une adresse e-mail.
+marketing.campaign.send_test.incomplete: Renseignez d'abord un objet et un message pour la campagne.
+marketing.campaign.send_test.suppressed: "Rien n'a été envoyé : %email% s'est désinscrit ou a déjà rebondi, Postmark ne lui délivrera donc rien."
+marketing.campaign.send_test.refused: "Postmark a refusé le message : %error%"
+marketing.postmark.info.title: Pourquoi Postmark est-il nécessaire ?
+marketing.postmark.saved: Paramètres Postmark enregistrés.
+marketing.not_configured_here: "Postmark n'est pas encore configuré : rien ne peut être envoyé. Renseignez les paramètres ci-dessus."
+
+# Cartes cadeaux
+gift_card.title: Cartes cadeaux
+gift_card.program.active_label: Les cartes cadeaux sont en vente
+gift_card.program.active_help: >-
+  Les clients peuvent acheter des cartes cadeaux et les utiliser au paiement. Laissez cette
+  option désactivée tant que les montants ci-dessous ne sont pas définis et que la mention
+  légale n'est pas rédigée : l'activer met la page d'achat en ligne.
+gift_card.program.scoping_label: Autoriser les cartes liées à un seul restaurant
+gift_card.program.scoping_help: >-
+  Une carte liée à un restaurant ne peut être utilisée que chez lui. L'argent va toujours à la
+  coopérative, donc le départ d'un restaurant ne rend jamais une carte inutilisable. Demandez
+  conseil à votre comptable : dans certains cas, limiter une carte à un seul vendeur peut
+  changer le moment où la TVA est due.
+gift_card.program.inactive_warning: >-
+  Les cartes cadeaux sont désactivées. Les cartes existantes conservent leur solde et peuvent
+  toujours être remboursées, mais personne ne peut en acheter ni en utiliser.
+gift_card.program.activated: Les cartes cadeaux sont désormais en vente.
+gift_card.program.deactivated: Les cartes cadeaux ne sont plus en vente.
+gift_card.liability.label: Solde en circulation
+gift_card.liability.help: >-
+  Ce que les clients détiennent encore en cartes cadeaux non utilisées. C'est une dette de la
+  coopérative, pas un chiffre d'affaires : une carte cadeau ne devient un revenu qu'une fois
+  dépensée.
+gift_card.settings.configure: Réglages des cartes cadeaux
+gift_card.settings.saved: Réglages des cartes cadeaux enregistrés.
+gift_card.settings.info.title: Comment les cartes cadeaux sont payées et utilisées
+gift_card.settings.info.body: >-
+  L'argent de la vente d'une carte cadeau va à la coopérative, pas à un restaurant. Quand la
+  carte est utilisée, le restaurant reçoit sa part habituelle par virement et la coopérative
+  garde sa commission habituelle : une carte cadeau ne change donc jamais ce que gagne un
+  restaurant sur une commande.
+gift_card.settings.field.minAmount: Montant minimum
+gift_card.settings.field.minAmount.help: La plus petite carte cadeau qu'un client peut acheter.
+gift_card.settings.field.maxAmount: Montant maximum
+gift_card.settings.field.maxAmount.help: >-
+  La plus grande carte cadeau qu'un client peut acheter. Mieux vaut rester raisonnable : une
+  carte volée est une perte que la coopérative assume.
+gift_card.settings.field.denominations: Montants proposés
+gift_card.settings.field.denominations.help: >-
+  Montants proposés sous forme de boutons sur la page d'achat, en euros entiers, séparés par
+  des virgules (par exemple 20, 50, 100). Laissez vide pour que les clients saisissent le
+  montant de leur choix.
+gift_card.settings.field.expiryPolicy: Expiration
+gift_card.settings.field.expiryPolicy.help: >-
+  Si les soldes non utilisés expirent. Par défaut, les cartes expirent au bout d'un an. De
+  nombreux pays encadrent ou interdisent les durées de validité courtes, et certains imposent
+  de reverser les soldes non réclamés à l'État : vérifiez ce qui s'applique chez vous.
+gift_card.settings.expiryPolicy.never: Les cartes n'expirent jamais
+gift_card.settings.expiryPolicy.forfeit: Les cartes expirent et le solde reste à la coopérative
+gift_card.settings.field.validityMonths: Durée de validité (mois)
+gift_card.settings.field.validityMonths.help: >-
+  Durée de vie d'une carte à partir du jour de son achat. Douze mois sauf modification, et sans
+  effet si les cartes n'expirent pas.
+gift_card.settings.field.legalMention: Mention légale sur le reçu
+gift_card.settings.field.legalMention.help: >-
+  Imprimée sur le reçu d'achat. La vente d'une carte cadeau n'est pas une facture de TVA ; en
+  France la mention est « bon à usages multiples, art. 256 ter CGI ». Vérifiez ce qui
+  s'applique là où vous opérez.
+gift_card.list.title: Cartes cadeaux
+gift_card.list.search_placeholder: Code ou e-mail…
+gift_card.list.all_states: Tous les états
+gift_card.list.code: Code
+gift_card.list.state: État
+gift_card.list.initialAmount: Achetée pour
+gift_card.list.balance: Solde
+gift_card.list.recipient: Destinataire
+gift_card.list.scope: Valable chez
+gift_card.list.createdAt: Créée le
+gift_card.list.empty: Aucune carte cadeau pour le moment.
+gift_card.state.pending: En attente de paiement
+gift_card.state.active: Active
+gift_card.state.depleted: Entièrement utilisée
+gift_card.state.expired: Expirée
+gift_card.state.cancelled: Annulée
+gift_card.state.frozen: Bloquée
+gift_card.scope.platform: Partout
+gift_card.funding.funded: Payée
+gift_card.funding.granted: Offerte par la coopérative
+gift_card.granted.label: Offerte
+gift_card.granted.help: Émise par la coopérative, sans paiement en contrepartie.
+gift_card.granted.warning: >-
+  Personne n'a payé cette carte. Quand elle sera utilisée, le restaurant sera tout de même payé
+  en totalité, sur le solde de la coopérative.
+gift_card.detail.funding: Financement
+gift_card.detail.purchaser: Achetée par
+gift_card.detail.expiresAt: Expire le
+gift_card.detail.never_expires: Jamais
+gift_card.detail.purchaseCharge: Paiement Stripe
+gift_card.drift.title: Le solde de cette carte ne correspond pas à son historique
+gift_card.drift.body: >-
+  Le solde enregistré est de %balance% mais les écritures ci-dessous totalisent %ledger%.
+  L'historique fait foi. Merci de signaler ce problème avant que la carte ne soit utilisée.
+gift_card.ledger.title: Historique
+gift_card.ledger.help: >-
+  Tous les mouvements de cette carte. Rien n'y est jamais supprimé ni modifié : les écritures
+  expliquent donc toujours le solde.
+gift_card.ledger.date: Date
+gift_card.ledger.type: Mouvement
+gift_card.ledger.amount: Montant
+gift_card.ledger.order: Commande
+gift_card.ledger.transfer: Virement
+gift_card.ledger.empty: Il ne s'est encore rien passé sur cette carte.
+gift_card.ledger.type.purchase: Achetée
+gift_card.ledger.type.hold: Réservé au paiement
+gift_card.ledger.type.redemption: Dépensé
+gift_card.ledger.type.refund: Recrédité
+gift_card.ledger.type.expiry: Expiré
+gift_card.issue.title: Émettre une carte cadeau
+gift_card.issue.submit: Émettre la carte
+gift_card.issue.created: Carte cadeau %code% émise.
+gift_card.issue.warning.title: Cette action engage l'argent de la coopérative
+gift_card.issue.warning.body: >-
+  Une carte émise ici n'a aucun paiement en contrepartie. Quoi qu'elle achète, le restaurant
+  sera payé en totalité et la coopérative en assumera le coût. À utiliser pour un geste
+  commercial ou une opération marketing, pas pour une vente.
+gift_card.issue.field.amount: Montant
+gift_card.issue.field.recipientEmail: E-mail du destinataire
+gift_card.issue.field.recipientEmail.help: >-
+  Laissez vide pour remettre le code vous-même ; renseignez-le et la carte est envoyée par
+  e-mail immédiatement.
+gift_card.issue.field.recipientName: Nom du destinataire
+gift_card.issue.field.message: Message
+gift_card.issue.field.reason: Motif
+gift_card.issue.field.reason.help: >-
+  Pourquoi la coopérative offre cette carte. Non visible par le client : c'est ce qui rendra
+  cette écriture compréhensible dans un an.
+gift_card.issue.field.restaurant: Restaurant
+gift_card.issue.field.restaurant.help: Laissez vide pour une carte utilisable partout.
+gift_card.issue.field.restaurant.placeholder: Partout
+gift_card.void.action: Annuler cette carte
+gift_card.void.help: Le solde est perdu et le code cesse de fonctionner.
+gift_card.void.confirm: Annuler cette carte cadeau ? Son solde restant sera perdu.
+gift_card.void.done: Carte cadeau %code% annulée.
+gift_card.error.not_found: Ce code de carte cadeau n'existe pas.
+gift_card.error.not_active: Cette carte cadeau ne peut pas être utilisée.
+gift_card.error.expired: Cette carte cadeau a expiré.
+gift_card.error.depleted: Cette carte cadeau a déjà été entièrement utilisée.
+gift_card.error.frozen: Cette carte cadeau est momentanément indisponible.
+gift_card.error.currency_mismatch: Cette carte cadeau est dans une autre devise.
+gift_card.error.livemode_mismatch: Cette carte cadeau ne peut pas être utilisée ici.
+gift_card.error.wrong_restaurant: Cette carte cadeau est utilisable uniquement chez %restaurant%.
+gift_card.error.multi_vendor: Les cartes cadeaux ne peuvent pas être utilisées sur une commande multi-restaurants.
+gift_card.error.meal_voucher: Les cartes cadeaux ne peuvent pas être cumulées avec les titres-restaurant.
+gift_card.error.insufficient_balance: Le solde de cette carte cadeau a changé. Merci de vérifier votre commande.
+gift_card.applied: Carte cadeau appliquée.
+form.checkout.gift_card.label: Carte cadeau
+form.checkout.gift_card.apply: Appliquer
+form.checkout.gift_card.applied: Carte cadeau %code%
+navbar.giftCards: Cartes cadeaux
+gift_card.purchase.title: Offrir une carte cadeau
+gift_card.purchase.intro: >-
+  Offrez un montant à dépenser sur %brand_name%. Il est utilisable dans n'importe quel
+  restaurant, sur autant de commandes que souhaité, jusqu'à épuisement.
+gift_card.purchase.choose_amount: Choisissez un montant
+gift_card.purchase.card: Payer avec
+gift_card.purchase.submit: Acheter cette carte cadeau
+gift_card.purchase.expires: La carte sera valable jusqu'au %date%.
+gift_card.purchase.no_expiry: La carte n'expire pas.
+gift_card.purchase.invalid: Merci de vérifier le formulaire et de réessayer.
+gift_card.purchase.no_payment_method: Merci de saisir vos informations de carte bancaire.
+gift_card.purchase.failed: Le paiement n'a pas abouti. Merci d'essayer avec une autre carte.
+gift_card.purchase.amount.out_of_range: Merci de choisir un montant entre {{ min }} et {{ max }}.
+gift_card.purchase.field.amount: Montant
+gift_card.purchase.field.recipientName: Pour qui ?
+gift_card.purchase.field.recipientEmail: Son e-mail
+gift_card.purchase.field.recipientEmail.help: >-
+  Nous lui enverrons la carte par e-mail. Laissez vide et nous vous l'enverrons à vous, pour
+  que vous la remettiez vous-même.
+gift_card.purchase.field.recipientEmailConfirm: Confirmez son e-mail
+gift_card.purchase.field.message: Un message pour cette personne
+gift_card.purchase.field.purchaserEmail: Votre e-mail
+gift_card.purchase.field.purchaserEmail.help: Pour votre reçu.
+gift_card.purchase.field.restaurant: Restaurant
+gift_card.purchase.field.restaurant.help: >-
+  Choisissez-en un pour que la carte ne soit utilisable que là-bas, ou laissez vide pour une
+  carte utilisable partout.
+gift_card.purchase.field.restaurant.placeholder: N'importe quel restaurant
+gift_card.confirmation.title: Votre carte cadeau est prête
+gift_card.confirmation.sent: Nous l'avons envoyée à %email%.
+gift_card.confirmation.keep: Nous vous l'avons envoyée par e-mail. Voici le code, pour que vous puissiez le transmettre.
+gift_card.confirmation.code: Code
+gift_card.confirmation.how_to_use: Saisissez ce code dans le panier avant de payer.
+gift_card.confirmation.back: Retour aux boutiques
+profile.gift_cards.title: Mes cartes cadeaux
+profile.gift_cards.intro: Les cartes que vous avez achetées et celles qui vous ont été offertes.
+profile.gift_cards.at: utilisable chez %restaurant%
+profile.gift_cards.expires: valable jusqu'au %date%
+profile.gift_cards.of: sur %amount%
+profile.gift_cards.empty: Vous n'avez aucune carte cadeau.
+profile.myGiftCards: Mes cartes cadeaux

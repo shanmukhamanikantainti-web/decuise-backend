@@ -1,0 +1,142 @@
+{% if deliveries|length > 0 %}
+<table class="table table-condensed">
+  <thead>
+    <th>{{ 'delivery.table.heading.order'|trans }}&nbsp;#</th>
+    {% if with_store is defined and with_store %}
+    <th>{{ 'delivery.table.heading.owner'|trans }}</th>
+    {% endif %}
+    <th>{{ 'delivery.table.heading.summary'|trans }}</th>
+    <th>{{ 'order.list.state'|trans }}</th>
+    <th>{{ 'task.type.DROPOFF'|trans }}</th>
+    <th>{{ 'delivery.table.heading.courier'|trans }}</th>
+    <th>{% trans %}basics.price{% endtrans %}</th>
+    <th></th>
+    <th></th>
+    <th></th>
+    {% if show_bookmark_delete is defined and show_bookmark_delete %}
+    <th></th>
+    {% endif %}
+  </thead>
+  <tbody>
+  {% for delivery in deliveries %}
+    <tr data-testid="delivery__list_item" data-href="{{ path(routes.view, { id: delivery.id }) }}" style="cursor: pointer;">
+      <td>
+        {% if is_granted('ROLE_DISPATCHER') %}
+          {% if delivery.order is defined and delivery.order is not empty %}
+            <a href="{{ path('admin_order', { id: delivery.order.id }) }}" data-testid="order_id">
+              {{ delivery.order.number }}
+            </a>
+          {% else %}
+            -
+          {% endif %}
+        {% else %}
+          {% if delivery.order is not null %}
+            {{ delivery.order.number }}
+          {% else %}
+            #{{ delivery.id }}
+          {% endif %}
+        {% endif %}
+      </td>
+      {% if with_store is defined and with_store %}
+      <td width="20%">
+        {% if delivery.owner is not empty %}
+          {% if deliveries.route is defined %}
+            {# A single owner at a time, and back to the first page #}
+            <a href="{{ path(deliveries.route, deliveries.params|filter((value, key) => key not in [ 'store', 'restaurant', 'page' ])|merge({
+              (delivery.owner is instanceof('AppBundle\\Entity\\LocalBusiness') ? 'restaurant' : 'store'): delivery.owner.id })) }}">
+              {{ delivery.owner.name }}
+            </a>
+          {% else %}
+            <span>{{ delivery.owner.name }}</span>
+          {% endif %}
+        {% endif %}
+      </td>
+      {% endif %}
+      <td width="40%">
+        {% include '_partials/delivery/summary.html.twig' with { delivery: delivery } %}
+      </td>
+      {% set deliveryState = delivery.computeState() %}
+      <td>
+        <span title="{{ deliveryState.toLabel()|trans }}" style="color: {{ deliveryState.toColor() }}">
+          <i class="fa fa-lg fa-{{ deliveryState.toFontAwesome() }}"></i>
+      </span>
+      </td>
+      <td width="10%">
+        <small>
+          {% if delivery.dropoff.before|date('Ymd') == 'now'|date('Ymd') %}
+            {{ delivery.dropoff.before|time_diff }}
+          {% else %}
+            {{ delivery.dropoff.before|format_datetime('short', 'short') }}
+          {% endif %}
+        </small>
+      </td>
+      <td width="10%">
+        {% if delivery.pickup.isAssigned() and delivery.dropoff.isAssigned() %}
+          {% if delivery.pickup.assignedCourier == delivery.dropoff.assignedCourier %}
+            <img src="{{ path('user_avatar', { username: delivery.pickup.assignedCourier.username }) }}" width="20" height="20"
+              data-toggle="tooltip" data-placement="top"
+              title="@{{ delivery.pickup.assignedCourier.username }}">
+          {% endif %}
+        {% endif %}
+      </td>
+      <td width="12%">
+        {% if delivery.order is defined and delivery.order is not empty %}
+          <span class="d-flex justify-content-between align-items-center">
+            <span class="text-muted">{% trans %}order.total_excluding_tax{% endtrans %}</span>
+            <span class="text-monospace">{{ (delivery.order.total - delivery.order.taxTotal)|price_format }}</span>
+          </span>
+          <span class="d-flex justify-content-between align-items-center">
+            <span class="text-muted">{% trans %}order.total_including_tax{% endtrans %}</span>
+            <span class="text-monospace">{{ delivery.order.total|price_format }}</span>
+          </span>
+        {% else %}
+          <p>-</p>
+        {% endif %}
+      </td>
+      <td class="text-center" width="10%">
+        <small class="text-muted">{{ delivery.createdAt|time_diff }}</small>
+      </td>
+      <td class="text-center">
+        {% if delivery.hasImages() and store is defined %}
+          <a href="{{ path(routes.download_images, { storeId: store.id, deliveryId: delivery.id }) }}">
+            <i class="fa fa-lg fa-camera"></i>
+          </a>
+        {% endif %}
+      </td>
+      <td class="text-center">
+        <div {{ react_component('BarcodesModal', {
+          deliveryId: delivery.id
+          }) }}>
+          <a title="{{ 'delivery.barcodes.show'|trans }}">
+            <i class="fa fa-barcode fa-lg" aria-hidden="true"></i>
+          </a>
+        </div>
+      </td>
+      {% if show_bookmark_delete is defined and show_bookmark_delete %}
+      <td class="text-center">
+        {% if delivery.order is defined and delivery.order is not empty %}
+        <button type="button"
+          class="btn btn-link text-danger p-0"
+          title="{{ 'stores.deliveries.bookmarks.remove'|trans }}"
+          data-testid="bookmark__delete"
+          data-order-id="{{ delivery.order.id }}"
+          {{ stimulus_controller('order-bookmark-delete', {
+            confirmMessage: 'stores.deliveries.bookmarks.confirm'|trans({ '%number%': delivery.order.number }),
+            errorMessage:   'stores.deliveries.bookmarks.error'|trans,
+            emptyMessage:   'stores.deliveries.bookmarks.empty_message'|trans,
+          }) }}
+          data-action="order-bookmark-delete#delete">
+          <i {{ stimulus_target('order-bookmark-delete', 'icon') }} class="fa fa-trash fa-lg" aria-hidden="true"></i>
+        </button>
+        {% endif %}
+      </td>
+      {% endif %}
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+  <p class="text-muted">
+    {{ empty_message|default('basics.no_entries')|trans }}
+  </p>
+{% endif %}

@@ -1,0 +1,9 @@
+{% set state_label_class = {
+  'new': 'label-primary',
+  'accepted': 'label-warning',
+  'refused': 'label-danger',
+  'fulfilled': 'label-success'
+} %}
+{% set trans_key = 'order.state.' ~ order.state %}
+{% set label_class = order.state in state_label_class|keys ? state_label_class[order.state] : 'label-default' %}
+<span class="label {{ label_class }}">{{ trans_key|trans }}</span>

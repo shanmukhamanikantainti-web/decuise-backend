@@ -1,0 +1,69 @@
+import React from 'react'
+import _ from 'lodash'
+import { useDispatch, useSelector } from 'react-redux'
+import { useTranslation } from 'react-i18next'
+import { Switch } from 'antd'
+
+import {
+  selectCartItemsRelatedErrorMessages,
+  selectHasItems,
+  selectIsFetching,
+  selectReusablePackagingEnabled,
+  selectReusablePackagingFeatureEnabled,
+} from '../../redux/selectors'
+import { toggleReusablePackaging } from '../../redux/actions'
+import Cart from './Cart'
+import CartTotal from './CartTotal'
+import InvitePeopleToOrderButton from './InvitePeopleToOrderButton'
+import CartButton from './CartButton'
+
+function ReusablePackagingSwitch() {
+  const reusablePackagingEnabled = useSelector(selectReusablePackagingEnabled)
+
+  const { t } = useTranslation()
+
+  const dispatch = useDispatch()
+
+  return (<div className="d-flex align-items-center mb-2">
+    <Switch
+      size="small"
+      checked={ reusablePackagingEnabled }
+      onChange={ (checked) => {
+        dispatch(toggleReusablePackaging(checked))
+      } } />
+    <span
+      className="ml-2">
+        { t('CART_ENABLE_ZERO_WASTE') }
+      </span>
+  </div>)
+}
+
+export default function CartWrapper() {
+  const isFetching = useSelector(selectIsFetching)
+  const hasItems = useSelector(selectHasItems)
+  const cartItemsRelatedErrors = useSelector(
+    selectCartItemsRelatedErrorMessages)
+  const reusablePackagingFeatureEnabled = useSelector(
+    selectReusablePackagingFeatureEnabled)
+
+  return (
+    <div className="flex flex-col flex-1 min-h-0">
+      { cartItemsRelatedErrors.length > 0 ? (
+        <div className="alert alert-soft alert-warning">
+          <i className="fa fa-warning"></i>
+          <span>{ _.first(cartItemsRelatedErrors) }</span>
+        </div>) : null }
+      <Cart />
+      { (hasItems || isFetching) ? (<div className="cart__footer">
+        { reusablePackagingFeatureEnabled ? (
+          <ReusablePackagingSwitch />) : null }
+        <CartTotal />
+        <div
+          className="mt-4 flex flex-wrap">
+          <InvitePeopleToOrderButton />
+          <CartButton />
+        </div>
+      </div>) : (<div><InvitePeopleToOrderButton /></div>) }
+    </div>
+  )
+}

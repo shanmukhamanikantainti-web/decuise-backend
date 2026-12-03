@@ -1,0 +1,97 @@
+parameters:
+    # The Zelty webhook endpoints fail closed, so the suite signs its payloads
+    # with this. It has to be set here rather than in .env.test: .env is loaded
+    # first and wins. Keep it non-empty, or every scenario is a 403.
+    zelty_webhook_secret: 'behat_zelty_webhook_secret'
+    tile38_fleet_key: '%database_name%_test:fleet'
+    tile38_doorstep_chan_namespace: '%database_name%_test'
+    typesense_shops_collection_name: "shops_test"
+    typesense_products_collection_name: "products_test"
+
+services:
+
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    Tests\Behat\FeatureContext: ~
+
+    Fidry\AliceDataFixtures\LoaderInterface $fixturesLoader: '@fidry_alice_data_fixtures.loader.doctrine'
+
+    AppBundle\EventListener\CarbonListener:
+        arguments:
+            - '@snc_redis.default'
+        tags:
+            - { name: kernel.event_listener, event: kernel.request, method: onKernelRequest, priority: 512 }
+
+    AppBundle\Fixtures\AliceDataFixtures\SettingsProcessor:
+        arguments:
+          - '@coopcycle.settings_manager'
+        tags:
+            - { name: fidry_alice_data_fixtures.processor }
+
+    AppBundle\Fixtures\AliceDataFixtures\DeliveryOrderProcessor:
+        tags:
+            - { name: fidry_alice_data_fixtures.processor }
+
+    AppBundle\Fixtures\AliceDataFixtures\FoodtechOrderProcessor:
+        tags:
+            - { name: fidry_alice_data_fixtures.processor }
+
+    urbantz_client_mock:
+        class: Symfony\Component\HttpClient\MockHttpClient
+        arguments:
+            $baseUri: 'https://api.urbantz.com/v2/'
+
+    Symfony\Contracts\HttpClient\HttpClientInterface $urbantzClient: '@urbantz_client_mock'
+
+    # The BOL (logist-x) and its Keycloak: the RDC tests answer for them,
+    # see Tests\AppBundle\Integration\Rdc\FakeBol
+    rdc_client_mock:
+        class: Symfony\Component\HttpClient\MockHttpClient
+        public: true
+
+    AppBundle\Integration\Rdc\Api\RdcClientFactory:
+        arguments:
+            $httpClient: '@rdc_client_mock'
+            $rdcConnections: '%rdc_connections%'
+
+    # Push notifications should never actually be sent in the test environment
+    # (no FIREBASE_CREDENTIALS is configured, and it would flood the logs with
+    # Messenger retry errors otherwise; see also the "the async messages are
+    # consumed" Behat step, which runs the real PushNotificationHandler)
+    AppBundle\Service\RemotePushNotificationManager:
+        class: Tests\Behat\Double\NullRemotePushNotificationManager
+
+    AppBundle\CubeJs\TokenFactory:
+        arguments:
+          $databaseName: '%database_name%_test'
+          $baseUrl: '%router.request_context.scheme%://%router.request_context.host%'
+          $appName: '%env(COOPCYCLE_APP_NAME)%'
+
+    # Found by coopcycle:deliveries:import through their tag, as "fake"
+    Tests\AppBundle\Command\Double\FakeDeliveriesImporter: ~
+    Tests\AppBundle\Command\Double\FakeDeliveriesTransformer: ~
+
+    # The transporters of the tests don't come from TRANSPORTERS_CONFIG
+    AppBundle\Transporter\Waybill:
+        arguments:
+          $secret: '%secret%'
+          $transportersConfig: { DBSCHENKER: { waybill: true } }
+
+    AppBundle\Doctrine\EventSubscriber\MockDateSubscriber: ~
+
+    app.map_center:
+        class: League\Geotools\Coordinate\Coordinate
+        arguments:
+            - '48.856613,2.352222'
+
+    AppBundle\Faker\AddressProvider:
+        public: true
+        arguments:
+            $center: '@app.map_center'
+        tags: [ { name: nelmio_alice.faker.provider } ]
+
+    AppBundle\Integration\Zelty\ZeltyTaxesMapper:
+        class: Tests\Integration\Zelty\TestZeltyTaxesMapper
+        public: true

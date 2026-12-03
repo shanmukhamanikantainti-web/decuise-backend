@@ -1,0 +1,92 @@
+services:
+  coopcycle.document_namer:
+    class: AppBundle\Uploader\Naming\DocumentNamer
+    arguments: [ '@request_stack' ]
+    public: true
+
+oneup_uploader:
+    mappings:
+        restaurant:
+            frontend: dropzone
+            storage:
+                type: flysystem
+                filesystem: oneup_flysystem.restaurant_images_filesystem
+            allowed_mimetypes:
+                image/jpg: []
+                image/jpeg: []
+                image/png: []
+        product:
+            frontend: dropzone
+            storage:
+                type: flysystem
+                filesystem: oneup_flysystem.product_images_filesystem
+            allowed_mimetypes:
+                image/jpg: []
+                image/jpeg: []
+                image/png: []
+        logo:
+            frontend: dropzone
+            storage:
+                type: flysystem
+                filesystem: oneup_flysystem.assets_filesystem
+            namer: AppBundle\Utils\LogoNamer
+            allowed_mimetypes:
+                image/png: []
+        tasks:
+            frontend: dropzone
+            storage:
+                type: flysystem
+                filesystem: oneup_flysystem.task_imports_filesystem
+            allowed_mimetypes:
+                application/vnd.oasis.opendocument.spreadsheet: []
+                application/vnd.openxmlformats-officedocument.spreadsheetml.sheet: []
+                application/vnd.ms-excel: []
+                application/octet-stream: []
+                text/csv: []
+                text/plain: []
+        products:
+            frontend: dropzone
+            storage:
+                type: flysystem
+                filesystem: oneup_flysystem.product_imports_filesystem
+            allowed_mimetypes:
+                application/vnd.oasis.opendocument.spreadsheet: []
+                application/vnd.openxmlformats-officedocument.spreadsheetml.sheet: []
+                application/vnd.ms-excel: []
+                application/octet-stream: []
+                text/csv: []
+                text/plain: []
+        banner:
+            frontend: dropzone
+            storage:
+                type: flysystem
+                filesystem: oneup_flysystem.assets_filesystem
+            namer: AppBundle\Utils\BannerNamer
+            allowed_mimetypes:
+                text/html: ['svg']
+                image/svg+xml: ['svg']
+                image/svg: ['svg']
+                image/jpeg: ['jpg', 'jpeg']
+                image/png: ['png']
+        homepage_slider:
+            frontend: dropzone
+            storage:
+                type: flysystem
+                filesystem: oneup_flysystem.homepage_slider_images_filesystem
+            allowed_mimetypes:
+                image/jpg: []
+                image/jpeg: []
+                image/png: []
+        documents:
+            namer: coopcycle.document_namer
+            frontend: dropzone
+            storage:
+                type: flysystem
+                filesystem: oneup_flysystem.documents_filesystem
+            allowed_mimetypes:
+                image/jpg: []
+                image/jpeg: []
+                image/png: []
+                application/pdf: []
+                application/msword: []
+                application/vnd.openxmlformats-officedocument.wordprocessingml.document: []

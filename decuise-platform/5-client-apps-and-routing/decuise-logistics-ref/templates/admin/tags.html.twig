@@ -1,0 +1,47 @@
+{% extends "deliveries.html.twig" %}
+
+{% block prepare_title %}
+  {{ add_title_prefix('adminDashboard.tags.title'|trans) }}
+{% endblock %}
+
+{% block breadcrumb %}
+<li>{% trans %}adminDashboard.tags.title{% endtrans %}</li>
+{% endblock %}
+
+{% block content %}
+<p class="text-right">
+  <a href="{{ path('admin_tag_new') }}" class="btn btn-success">
+    <i class="fa fa-plus"></i> {% trans %}adminDashboard.tags.createNew{% endtrans %}
+  </a>
+</p>
+<table class="table">
+<thead>
+  <th>{% trans %}adminDashboard.tags.name{% endtrans %}</th>
+  <th>{% trans %}adminDashboard.tags.color{% endtrans %}</th>
+  {% if is_granted('ROLE_ADMIN') %}
+  <th></th>
+  {% endif %}
+</thead>
+<tbody>
+{% for tag in tags %}
+<tr>
+  <td><a href="{{ is_granted("ROLE_ADMIN") ? path('admin_tag', { slug: tag.slug }) : '#' }}">{{ tag.name }}</a></td>
+  <td><span class="label label-default" style="background-color: {{ tag.color }};">{{ tag.name }}</span></td>
+  {% if is_granted('ROLE_ADMIN') %}
+  <td>
+  	<form method="POST">
+  	 <input type="hidden" name="tag" value="{{ tag.id }}">
+     <p class="text-right m-0">
+      {# TODO : uniformize with other delete methods in admin, use DeleteButton icon + API endpoint #}
+  	  <button class="btn btn-danger" type="submit" name="delete" onclick="return confirm('{{ 'adminDashboard.tags.confirm_delete'|trans|escape('js') }}')">
+        <i class="fa fa-trash"></i>
+      </button>
+     </p>
+    </form>
+  </td>
+  {% endif %}
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% endblock %}

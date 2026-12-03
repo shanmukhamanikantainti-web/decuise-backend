@@ -1,0 +1,276 @@
+{% extends "order/layout.html.twig" %}
+
+{% form_theme form 'form/order.html.twig' %}
+{% form_theme form_vytal 'form/order.html.twig' %}
+
+{% block banner %}
+{% endblock %}
+
+{% block order_body %}
+<div>
+  <div id="react-root"></div>
+
+  {% if not order.empty %}
+
+    {% set user_with_same_email_exists_code =
+      constant('AppBundle\\Validator\\Constraints\\UserWithSameEmailNotExists::USER_WITH_SAME_EMAIL_EXISTS_ERROR') %}
+
+      {% if form.customer.email is defined and not form.customer.email.vars.valid
+        and form.customer.email.vars.errors.findByCodes(user_with_same_email_exists_code)|length > 0 %}
+        <div class="alert alert-warning" x-data="{ expanded: false }">
+          <div class="mb-3">
+            <i class="fa fa-warning mr-1"></i>
+            <span>{{ 'guest_checkout.user_with_same_email_exists'|trans }}</span>
+          </div>
+          <div class="d-flex justify-content-between">
+            <button type="button" class="btn btn-warning"
+              @click="expanded = ! expanded">{{ 'layout.login'|trans({}, 'NucleosUserBundle') }}</button>
+            <a class="btn btn-transparent" href="#checkout_address_customer_email">{{ 'guest_checkout.use_another_email'|trans }}</a>
+          </div>
+          <div class="mt-4" id="guest-checkout-signin" x-show="expanded" x-collapse>
+            <form action="{{ path("nucleos_user_security_check", { _target_path: path('order') }) }}" method="post">
+              <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}" />
+              <input type="hidden" name="_username" value="{{ form.customer.email.vars.data }}" />
+              <div class="input-group">
+                <input type="password" name="_password"
+                  class="form-control" id="guest-checkout-password"
+                  placeholder="{{ 'security.login.password'|trans({}, 'NucleosUserBundle') }}"
+                  x-bind:required="expanded">
+                <span class="input-group-btn">
+                  <button type="submit" class="btn btn-primary">
+                    {{ 'security.login.submit'|trans({}, 'NucleosUserBundle') }}
+                  </button>
+                </span>
+              </div>
+              <a class="help-block mb-0" href="{{ path('nucleos_user_resetting_request') }}">
+                {% trans from 'messages' %}authentication.forgot_password{% endtrans %}
+              </a>
+            </form>
+          </div>
+        </div>
+      {% endif %}
+
+    {{ form_start(form, { attr: { class: (embed_context.enabled ? 'pt-4' : '') } }) }}
+
+    <div class="row">
+      <div class="col-xs-12 form-content relative">
+
+        <div id="loading-overlay" class="contents"></div>
+
+        {% for suggestion in coopcycle_checkout_suggestions(order) %}
+          {% if suggestion.type == 'CONTINUE_SHOPPING_HUB' %}
+            <div class="alert alert-info p-3 d-flex justify-content-between align-items-center">
+              <div>
+                <i class="fa fa-lg fa-info-circle mr-2"></i>
+                <span>
+                  {% trans with { '%name%': suggestion.hub.name } %}checkout.suggestions.continue_shopping_hub{% endtrans %}
+                </span>
+              </div>
+              <div class="ml-2">
+                <a class="btn btn-sm btn-info h-100 d-flex align-items-center"
+                  href="{{ path('hub', { id: suggestion.hub.id, slug: suggestion.hub.name|slugify }) }}">
+                  {{ 'index.view_all_merchants'|trans }}
+                </a>
+              </div>
+            </div>
+          {% endif %}
+        {% endfor %}
+
+        {% if pre_submit_errors is defined and pre_submit_errors|length > 0 %}
+          {% include 'order/_partials/errors.html.twig' with {
+            errors: pre_submit_errors,
+          } %}
+        {% endif %}
+
+        {{ form_errors(form) }}
+
+        <div class="border-bottom mb-5">
+
+          <h4 class="bg-base-200 p-3 m-0">{{ 'order.cart.title'|trans }}</h4>
+          <div id="items">
+            {% include '_partials/order/items.html.twig' with {
+              with_taxes: false,
+              with_items: false,
+              with_tip_form: form_tip
+            } %}
+            <div class="flex items-center justify-end gap-4 mb-4">
+              <label>{{ 'form.checkout_address.promotion_coupon.label'|trans }}</label>
+              <div class="join">
+                <span class="input input-sm join-item">
+                  <input type="text" id="coupon-code">
+                </span>
+                <button class="btn btn-sm btn-neutral join-item" type="button" id="apply-coupon">{{ 'form.checkout_address.add_promotion.label'|trans }}</button>
+              </div>
+            </div>
+            {% if gift_cards_enabled %}
+            {# Plain inputs here, with the real form rendered hidden below,
+               outside the checkout form -- exactly as the coupon field does
+               it. A <form> nested inside another is dropped by the parser,
+               and its closing tag shuts the checkout form early, leaving the
+               Order button outside any form and doing nothing when clicked. #}
+            <div class="flex items-center justify-end gap-4 mb-4">
+              <label for="gift-card-code">{{ 'form.checkout.gift_card.label'|trans }}</label>
+              <div class="join">
+                <span class="input input-sm join-item">
+                  <input type="text" id="gift-card-code" autocomplete="off" autocapitalize="characters">
+                </span>
+                <button class="btn btn-sm btn-neutral join-item" type="button" id="apply-gift-card">
+                  {{ 'form.checkout.gift_card.apply'|trans }}
+                </button>
+              </div>
+            </div>
+            {% if order.giftCard %}
+            <div class="flex items-center justify-end gap-2 mb-4 text-sm">
+              <span>{{ 'form.checkout.gift_card.applied'|trans({ '%code%': order.giftCard.code }) }}</span>
+              <span class="font-semibold">− {{ order.giftCardTotal|price_format }}</span>
+            </div>
+            {% endif %}
+            {% endif %}
+            {% if form.reusablePackagingEnabled is defined %}
+              {{ form_row(form.reusablePackagingEnabled) }}
+            {% endif %}
+          </div>
+        </div>
+
+        {{ component('ProductRecommendations', { order: order, loading: 'lazy' }) }}
+
+        {% if order.takeaway %}
+        <div class="alert alert-warning">
+          <i class="fa fa-warning mr-2"></i>
+          {{ 'form.checkout_address.takeaway.disclaimer'|trans }}
+          {% if order.restaurant.telephone %}
+            {{ 'form.checkout_address.takeaway.contact'|trans({ '%telephone%': (order.restaurant.telephone|phone_number_format('NATIONAL')) }) }}
+          {% endif %}
+          <span class="text-danger">{{ 'form.checkout_address.takeaway.no_show_disclaimer'|trans }}</span>
+        </div>
+        {% endif %}
+
+        {{ form_row(form.customer) }}
+
+        <div>
+          {% if form.shippingAddress is defined %}
+            {{ form_row(form.shippingAddress.streetAddress) }}
+            {{ form_row(form.shippingAddress.description) }}
+          {% endif %}
+        </div>
+
+        <div>
+          {{ form_row(form.notes) }}
+        </div>
+
+      </div>
+    </div>
+    <div class="divider"></div>
+    <nav class="checkout-nav">
+      <div class="flex flex-row justify-between items-center mb-4 gap-2">
+        <!-- React component will be inserted here -->
+        <div id="order__fulfilment_time_range__container">
+        </div>
+        <div class="flex flex-row items-center">
+          <a class="btn btn-ghost mr-2" href="{{ path((order.isMultiVendor() ? 'hub' : 'restaurant'), {
+              id:   order.vendor.id,
+              slug: order.vendor.name|slugify
+            }) }}" title="{{ 'checkout.previous'|trans }}">
+            <i class="fa fa-arrow-left"></i>
+            <span class="hidden md:inline">{{ 'checkout.previous'|trans }}</span>
+          </a>
+          {% if form.quote is defined %}
+            {{ form_widget(form.quote, { attr: { class: 'btn-lg btn-default mr-2' } }) }}
+          {% endif %}
+          <button class="btn btn-lg btn-primary btn-submit-page" type="submit">
+            <span class="loading loading-spinner hidden"></span>
+            {% trans %}cart.widget.button{% endtrans %}
+          </button>
+        </div>
+      </div>
+    </nav>
+    {{ form_end(form) }}
+
+    <div class="hidden">
+      {{ form_start(form_tip) }}
+        {{ form_widget(form_tip) }}
+      {{ form_end(form_tip) }}
+    </div>
+
+    <div class="hidden">
+      {{ form_start(form_coupon) }}
+        {{ form_widget(form_coupon) }}
+      {{ form_end(form_coupon) }}
+    </div>
+
+    {% if gift_cards_enabled %}
+    {# Submitted natively rather than swapped in over AJAX like the coupon:
+       a refused code has to say *why* -- expired, already spent, meant for
+       another restaurant -- and those reasons arrive as flash messages,
+       which a partial swap would drop on the floor. #}
+    <div class="hidden">
+      {{ form_start(form_gift_card) }}
+        {{ form_widget(form_gift_card) }}
+      {{ form_end(form_gift_card) }}
+    </div>
+    {% endif %}
+
+    <dialog id="modal-loopeat" class="modal">
+      <div class="modal-box">
+        <div class="flex justify-between">
+          <h4 class="text-lg font-bold">{{ 'loopeat.manage_modal.title'|trans({ '%name%': loopeat_context.name }) }}</h4>
+          <button type="button" onclick="document.querySelector('#modal-loopeat').close();">
+            {# https://lucide.dev/icons/x #}
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x-icon lucide-x"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+        <p class="text-muted mb-4">{{ 'loopeat.manage_modal.text'|trans }}</p>
+        <div class="modal-body mb-0 p-0">
+          <div data-widget="loopeat-returns"></div>
+          {{ form_start(form_loopeat_returns) }}
+            {{ form_widget(form_loopeat_returns) }}
+          {{ form_end(form_loopeat_returns) }}
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="modal-vytal">
+      {{ form_start(form_vytal, { attr: { class: 'modal-content' } }) }}
+        <div class="modal-body">
+          <div class="mb-4">{{ 'vytal.code.disclaimer'|trans|raw }}</div>
+          <div class="input-group">
+            <div class="input-group-addon">V - </div>
+            {{ form_widget(form_vytal.code) }}
+          </div>
+        </div>
+        <div class="d-flex justify-content-between p-4 border-top">
+          <button type="button" class="btn btn-default btn-rounded btn-md" onclick="document.querySelector('#modal-vytal').close();">{{ 'basics.close'|trans }}</button>
+          <button type="submit" class="btn btn-primary btn-rounded btn-md">{{ 'basics.continue'|trans }}</button>
+        </div>
+      {{ form_end(form_vytal) }}
+    </dialog>
+
+  {% else %}
+    <div class="alert alert-warning">
+      {% trans from 'validators' %}cart.empty{% endtrans %}
+    </div>
+  {% endif %}
+</div>
+
+<div id="js-order-data"
+     data-order-node-id="{{ order|get_iri_from_item }}"
+     data-order-shipping-time-range="{{ shipping_time_range is not null ? shipping_time_range|json_encode|e('html_attr') }}"
+     data-order-access-token="{{ order_access_token is defined ? order_access_token }}"
+     data-precog-enabled="{{ precog_enabled ? 'true' : 'false' }}"></div>
+
+<div id="optins"
+  data-brand-name={{ coopcycle_setting('brand_name')|json_encode|e('html_attr') }}></div>
+
+{% endblock %}
+
+{% block styles %}
+  {{ encore_entry_link_tags('order-index') }}
+  {{ encore_entry_link_tags('optins') }}
+{% endblock %}
+
+{% block scripts %}
+{% if not order.empty %}
+{{ encore_entry_script_tags('order-index') }}
+{% endif %}
+{{ encore_entry_script_tags('optins') }}
+{% endblock %}

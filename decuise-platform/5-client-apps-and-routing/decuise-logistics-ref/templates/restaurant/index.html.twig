@@ -1,0 +1,288 @@
+{% extends "frontend.html.twig" %}
+
+{% set restaurant_edit_route = is_granted('ROLE_ADMIN') ? 'admin_restaurant' : 'dashboard_restaurant' %}
+{% set restaurant_edit_url = path(restaurant_edit_route, { id: restaurant.id }) %}
+{% set restaurant_id = restaurant.id %}
+
+{% form_theme cart_form 'form/cart.html.twig' %}
+
+{% block structured_data %}
+<script type="application/ld+json">
+{{ restaurant|restaurant_microdata|json_encode(constant('JSON_PRETTY_PRINT') b-or constant('JSON_UNESCAPED_SLASHES'))|raw }}
+</script>
+{% endblock %}
+
+{% block banner %}
+
+  {% set disabled_warning = ( not restaurant.enabled and (is_granted('ROLE_ADMIN') or is_granted('ROLE_RESTAURANT')) ) %}
+  {% set preorder_warning = ( restaurant.isFulfillmentMethodEnabled('delivery') and restaurant.getFulfillmentMethod('delivery').orderingDelayMinutes > 0 ) %}
+
+  {% if disabled_warning or preorder_warning %}
+  <nav class="mx-auto px-4 {% if not embed_context.enabled %}mt-4{% endif %}">
+    <div class="alert alert-warning text-center">
+      {% if disabled_warning %}
+      <p class="mb-0">{{ 'restaurant.disabledWarning'|trans({ '%restaurantEditUrl%': restaurant_edit_url }) | raw }}</p>
+      {% endif %}
+      {% if preorder_warning %}
+      <p class="mb-0">{{ 'restaurant.closedWarningWithDelay'|trans({
+        '%delay%': restaurant.getFulfillmentMethod('delivery').orderingDelayMinutes|delay_for_humans(app.request.locale)
+      }) }}</p>
+      {% endif %}
+    </div>
+  </nav>
+  {% endif %}
+
+  {% if restaurant.hasFeaturedPromotion() %}
+    {% set featured_promotion = restaurant.getFeaturedPromotion() %}
+    {% if featured_promotion|is_promotion_not_expired %}
+    <nav class="mx-auto px-4 mt-4">
+      <div class="alert alert-warning text-center">
+        <i class="fa fa-xl fa-gift mr-2"></i><span>{{ restaurant.getFeaturedPromotion()|humanize_promotion }}</span>
+      </div>
+    </nav>
+    {% endif %}
+  {% endif %}
+
+{% endblock %}
+
+{% block body %}
+  {% set preview_menu = preview_menu|default(null) %}
+  <div id="restaurant-body" class="bg-base-100 text-base-content">
+
+    {% if preview_menu is not null %}
+      {% include 'restaurant/_partials/menu_preview_banner.html.twig' %}
+    {% endif %}
+
+    <header class="mx-auto px-4">
+      {% block restaurant_nav %}
+        {% if not embed_context.enabled %}
+        <div class="text-left py-4">
+          {% if restaurant.belongsToHub() %}
+            <a class="restaurant-show-more" href="{{ path('hub', { id: restaurant.hub.id, slug: restaurant.hub.name|slugify }) }}">
+              <i class="fa fa-arrow-left mr-2"></i>
+              <span>{% trans %}index.view_all_merchants{% endtrans %}</span>
+            </a>
+          {% elseif restaurant.context == 'AppBundle\\Enum\\Store' %}
+            <a class="restaurant-show-more" href="{{ path('stores') }}">
+              <i class="fa fa-arrow-left mr-2"></i>
+              <span>{% trans %}index.view_all_shops{% endtrans %}</span>
+            </a>
+          {% else %}
+            <a class="restaurant-show-more" href="{{ path('restaurants', app.request.query.all()) }}">
+              <i class="fa fa-arrow-left mr-2"></i>
+              <span>{% trans %}index.view_all_restaurants{% endtrans %}</span>
+            </a>
+          {% endif %}
+        </div>
+        {% endif %}
+      {% endblock %}
+
+      {#
+      FIXME
+      Calling restaurant.getNextOpeningDate() may throw Spatie\OpeningHours\Exceptions\MaximumLimitExceeded
+      "No open date/time found in the next 366 days, use $openingHours->setDayLimit() to increase the limit."
+      For example, set holidays for 2 years
+      #}
+
+      {% set cart = cart_provider.getCart() %}
+      {% set openingInformation = business_context.active ? cart.vendorConditions : restaurant %}
+
+      {% if not openingInformation.isOpen %}
+        {% set closingRule = openingInformation.matchClosingRuleFor %}
+        {% if closingRule is not empty %}
+        <div class="alert alert-info alert-soft mb-4">
+          {% trans with { '%date%': closingRule.endDate|format_datetime('full', 'none') } %}
+          restaurant.temporaryClosedWarning
+          {% endtrans %}
+        </div>
+        {% else %}
+        <div class="alert alert-info alert-soft mb-4">
+          <span>
+          {% set next_opening_date = openingInformation.getNextOpeningDate() %}
+          {% if next_opening_date %}
+            {% set isOrderingAvailable = cart.shippingTimeRange is not null or restaurant_timing.firstChoiceKey is not null %}
+            {% if next_opening_date.isToday() %}
+              {% trans with { '%time%': next_opening_date|format_datetime('none','short') } %}
+              restaurant.closedOpensTodayLaterWarning
+              {% endtrans %}
+              {% if isOrderingAvailable %}
+                {% trans %}restaurant.canOrderForLater{% endtrans %}
+              {% endif %}
+            {% elseif next_opening_date.isTomorrow() %}
+              {% trans with { '%time%': next_opening_date|format_datetime('none','short') } %}
+              restaurant.closedOpensTomorrowWarning
+              {% endtrans %}
+              {% if isOrderingAvailable %}
+                {% trans %}restaurant.canOrderForTomorrow{% endtrans %}
+              {% endif %}
+            {% else %}
+              {# after tomorrow #}
+              {% trans with { '%date%': next_opening_date|format_datetime('full','none') } %}
+              restaurant.closedOpensAfterTomorrowWarning
+              {% endtrans %}
+              {% if isOrderingAvailable %}
+                {% trans %}restaurant.canOrderForOtherDay{% endtrans %}
+              {% endif %}
+            {% endif %}
+          {% else %}
+            {% trans %}
+            restaurant.closedNowWarning
+            {% endtrans %}
+          {% endif %}
+          </span>
+        </div>
+        {% endif %}
+      {% endif %}
+
+      {% if restaurant.quotesAllowed %}
+        {% set trans_params = {
+          '%contact_us%': ('mailto:' ~ coopcycle_setting('administrator_email')),
+          '%login%': path('nucleos_user_security_login')
+        } %}
+        {% if app.user %}
+          {% if not app.user.quotesAllowed %}
+            <div class="alert alert-info">
+              <i class="fa fa-info-circle"></i> 
+              {% trans with trans_params %}restaurant.quotes_disclaimer.authenticated{% endtrans %}
+            </div>
+          {% endif %}
+        {% else %}
+          <div class="alert alert-info">
+            <i class="fa fa-info-circle"></i> 
+            {% trans with trans_params %}restaurant.quotes_disclaimer.not_authenticated{% endtrans %}
+          </div>
+        {% endif %}
+      {% endif %}
+
+      {% if business_context.active and available_for_business_account is defined and not available_for_business_account %}
+        <div class="alert alert-info text-center">
+          <i class="fa fa-info-circle"></i> 
+          {{ 'restaurant.businessAccount.notAvilable'|trans({ '%path%': path('homepage') }) | raw }}
+        </div>
+      {% endif %}
+
+      <div class="md:flex md:justify-between md:items-center md:gap-4 mb-4">
+        <section class="restaurant-info md:flex md:items-center md:gap-4 lg:w-3/4">
+          {% include 'restaurant/_partials/restaurant_info.html.twig' with {
+            restaurant_banner: coopcycle_asset(restaurant, 'bannerImageFile', 'restaurant_banner')|placeholder_image(filter='restaurant_banner', obj=restaurant)
+          } %}
+        </section>
+        {# Only visible on large screens #}
+        <div id="restaurant__fulfilment-details__container" class="hidden lg:block lg:w-1/4"></div>
+      </div>
+    </header>
+
+    {% set menu = preview_menu ?? restaurant_menu(restaurant) %}
+    {% set sections = [] %}
+    {% if menu is not null %}
+      {% for child in menu.children %}
+        {% if child.products|length > 0 %}
+          {% set sections = sections|merge([child]) %}
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+
+    {% if sections|length > 0 %}
+      {% include 'restaurant/_partials/menu_nav.html.twig' %}
+    {% endif %}
+
+    <main class="mx-auto px-4">
+      <div class="lg:flex lg:gap-4">
+        {% if menu is not null %}
+          <div class="lg:w-8/12">
+            <div id="menu" class="relative">
+              <div id="loading-overlay" class="contents"></div>
+              {#
+              WARNING
+              We cache the following block for performance
+              Iterating through all products, options… is a lot of database requests
+              #}
+              {% if preview_menu is not null %}
+                {# Never cache a preview: it is not what the public sees #}
+                {% include 'restaurant/_partials/menu_content.html.twig' %}
+              {% else %}
+                {#
+                The locale MUST be part of the key: the cached HTML contains translated strings,
+                and the live components URLs, which are prefixed with the locale (/{_locale}/_components)
+                #}
+                {% set cache_key = restaurant|cache_key(restaurant_menu_cache_annotation ~ '_' ~ app.request.locale ~ (business_context.active ? '_business' : '')) %}
+                {% cache cache_key ttl(300) %}
+                  {% include 'restaurant/_partials/menu_content.html.twig' %}
+                {% endcache %}
+              {% endif %}
+            </div>
+          </div>
+          {#
+          The --restaurant-menu-nav-height CSS variable is the height of the menu sections navbar
+          #}
+          <div class="lg:w-4/12 lg:flex lg:sticky lg:h-[50vh]" style="top: calc(var(--restaurant-menu-nav-height) + calc(var(--spacing) * 4));">
+            {% if restaurant.isFulfillmentMethodEnabled('delivery') or restaurant.isFulfillmentMethodEnabled('collection') %}
+              {{ form_start(cart_form, { attr: { class: 'contents', 'data-cart-url': path('restaurant_cart', { id: restaurant.id }) } }) }}
+              <div id="cart" class="contents"></div>
+              {{ form_end(cart_form) }}
+            {% else %}
+              <div class="alert alert-warning">
+                {% trans from 'validators' %}order.fulfillment_methods.empty{% endtrans %}
+              </div>
+            {% endif %}
+          </div>
+        {% else %}
+          <div class="alert alert-warning">
+            {% trans %}restaurant.noMenuWarning{% endtrans %}
+          </div>
+        {% endif %}
+      </div>
+    </main>
+
+  </div>
+
+  <dialog id="restaurant-opening-hours-modal" class="modal">
+    <div class="modal-box text-base-content">
+      <div class="flex items-center justify-between">
+        <h4>{% trans %}localBusiness.form.openingHours{% endtrans %}</h4>
+        <button type="button" commandfor="restaurant-opening-hours-modal" command="close">
+          <i class="fa fa-close"></i>
+        </button>
+      </div>
+      <div>
+        {% include 'restaurant/_partials/opening_hours.html.twig' with {
+          delivery:   restaurant.isFulfillmentMethodEnabled('delivery')   ? restaurant_opening_hours(restaurant, 'delivery')   : [],
+          collection: restaurant.isFulfillmentMethodEnabled('collection') ? restaurant_opening_hours(restaurant, 'collection') : []
+        } %}
+      </div>
+    </div>
+  </dialog>
+
+{% set restaurant_json = { id: restaurant.id, isOpen: restaurant.isOpen } %}
+{% set cart_json = cart_provider.normalize(cart) %}
+
+<div id="js-restaurant-data"
+  data-restaurant="{{ restaurant_json|json_encode|e('html_attr') }}"
+  data-restaurant-timing="{{ restaurant_timing|json_encode|e('html_attr') }}"
+  data-cart="{{ cart_json|json_encode|e('html_attr') }}"
+  data-cart-timing="{{ cart_timing|json_encode|e('html_attr') }}"
+  data-order-access-token="{{ order_access_token is defined ? order_access_token }}"
+  data-is-player="{{ (is_player is defined ? is_player : false)|json_encode|e('html_attr') }}"
+  data-is-group-orders-enabled="{{ group_orders_enabled|json_encode|e('html_attr') }}"
+  data-precog-enabled="{{ precog_enabled ? 'true' : 'false' }}"></div>
+
+<div id="js-addresses-data"
+  data-addresses="{{ addresses_normalized()|json_encode|e('html_attr') }}"></div>
+
+<div id="js-loopeat"
+  data-context="{{ loopeat_context|json_encode|e('html_attr') }}"></div>
+
+<div id="optins"
+  data-brand-name={{ coopcycle_setting('brand_name')|json_encode|e('html_attr') }}></div>
+
+{% endblock %}
+
+{% block styles %}
+{{ encore_entry_link_tags('restaurant-item') }}
+{{ encore_entry_link_tags('optins') }}
+{% endblock %}
+
+{% block scripts %}
+{{ encore_entry_script_tags('restaurant-item') }}
+{{ encore_entry_script_tags('optins') }}
+{% endblock %}

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd" xmlns:gedmo="http://gediminasm.org/schemas/orm/doctrine-extensions-mapping">
+  <entity name="AppBundle\Entity\Sylius\ProductOptionValue" table="sylius_product_option_value">
+    <field name="metadata" type="json" column="metadata" nullable="true"/>
+    <field name="price" type="integer" column="price"/>
+    <field name="weight" type="integer" column="weight" nullable="true"/>
+    <field name="enabled" column="enabled" type="boolean"/>
+    <field name="deletedAt" type="datetime" column="deleted_at" nullable="true"/>
+    <gedmo:soft-deleteable field-name="deletedAt" time-aware="false" hard-delete="false" />
+    <many-to-one field="pricingRule" target-entity="AppBundle\Entity\Delivery\PricingRule" inversed-by="productOptionValues">
+      <cascade>
+        <cascade-persist/>
+      </cascade>
+      <join-columns>
+        <join-column name="pricing_rule_id" referenced-column-name="id" nullable="true" on-delete="SET NULL"/>
+      </join-columns>
+    </many-to-one>
+    <many-to-one field="product" target-entity="AppBundle\Entity\Sylius\Product">
+      <cascade>
+        <cascade-persist/>
+      </cascade>
+      <join-columns>
+        <join-column name="product_id" referenced-column-name="id" nullable="true" on-delete="SET NULL"/>
+      </join-columns>
+    </many-to-one>
+    <many-to-many field="dependsOn" target-entity="AppBundle\Entity\Sylius\ProductOptionValue">
+      <join-table name="sylius_product_option_value_depends_on">
+        <join-columns>
+          <join-column name="source_product_option_value_id" referenced-column-name="id" />
+        </join-columns>
+        <inverse-join-columns>
+          <join-column name="target_product_option_value_id" referenced-column-name="id" />
+        </inverse-join-columns>
+      </join-table>
+    </many-to-many>
+  </entity>
+</doctrine-mapping>

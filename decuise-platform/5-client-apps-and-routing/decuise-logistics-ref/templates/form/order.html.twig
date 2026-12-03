@@ -1,0 +1,204 @@
+{% extends "@DaisyuiForm/form/daisyui_layout.html.twig" %}
+
+{% block _checkout_address_shippingAddress_streetAddress_row %}
+  {% set address = form.parent.vars.value %}
+  {% if address is empty %}
+    {% set row_attr = row_attr|merge({
+      class: (row_attr.class|default('') ~ ' d-none')
+    }) %}
+  {% endif %}
+  {{ block('form_row') }}
+{% endblock %}
+
+{% block _checkout_address_reusablePackagingEnabled_row %}
+
+  {% set isLoopeat = attr['data-loopeat'] is defined and attr['data-loopeat'] == 'true' %}
+  {% set isVytal   = attr['data-vytal'] is defined and attr['data-vytal'] == 'true' %}
+  {% set isEnBoiteLePlat = attr['data-en-boite-le-plat'] is defined and attr['data-en-boite-le-plat'] == 'true' %}
+  {% set isChecked = form.vars.data %}
+
+  {% if isLoopeat %}
+
+    {% set loopeat_trans_prefix = 'form.checkout_address.reusable_packaging.loopeat' %}
+
+    {% set order = form.parent.vars.data %}
+    {% set missingAmount = (loopeat_context.requiredAmount - loopeat_context.creditsCountCents + order.getReturnsAmountForLoopeat()) %}
+
+    {% if missingAmount < 0 %}
+      {% set missingAmount = 0 %}
+    {% endif %}
+
+    {{ form_widget(form) }}
+
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between my-4">
+      <div>
+        <img src="{{ loopeat_context.logoUrl }}" class="mb-4 w-24">
+      </div>
+      <div class="md:w-3/4 mx-3 mb-4">
+        <div>
+          {% if isChecked %}
+          <div class="mb-3">
+            <ul class="text-sm">
+              <li>{{ (loopeat_trans_prefix ~ '.reusable_quantity.label')|trans({
+                '%count%': order.reusablePackagingQuantity,
+                '%amount%': loopeat_context.requiredAmount|price_format
+              })|raw }}</li>
+              {% if loopeat_context.hasCredentials %}
+              <li>{{ (loopeat_trans_prefix ~ '.available_credits.label')|trans({
+                '%amount%': loopeat_context.creditsCountCents|price_format,
+                '%name%': loopeat_context.name
+              })|raw }}</li>
+              {% if loopeat_context.containersCount > 0 %}
+              <li>{{ (loopeat_trans_prefix ~ '.containers.label')|trans({
+                '%count%': loopeat_context.containersCount|number_format,
+                '%amount%': loopeat_context.containersTotalAmount|price_format
+              })|raw }}</li>
+              {% endif %}
+              {% endif %}
+              {% if order.hasLoopeatReturns() %}
+              <li>{{ (loopeat_trans_prefix ~ '.returns.label')|trans({
+                '%count%': loopeat_context.returnsCount|number_format,
+                '%amount%': loopeat_context.returnsTotalAmount|price_format
+              })|raw }}</li>
+              {% endif %}
+              {% if not loopeat_context.hasCredentials %}
+              <li class="text-info">
+                {% set connect_key = order.restaurant.loopeatMandatory ? '.connect_mandatory' : '.connect' %}
+                {{ (loopeat_trans_prefix ~ connect_key)|trans({ '%name%': loopeat_context.name, '%brand_name%': coopcycle_setting('brand_name') }) }}
+              </li>
+              {% endif %}
+              {% if missingAmount == 0 %}
+              <li class="text-info">
+                {{ (loopeat_trans_prefix ~ '.enough_credits')|trans }}
+              </li>
+              {% endif %}
+              {% if form.vars.valid and loopeat_context.suggestion == 'returns' %}
+              <li class="text-info">
+                {{ (loopeat_trans_prefix ~ '.suggest_returns.label')|trans }}
+              </li>
+              {% endif %}
+              {% if not form.vars.valid %}
+              <li class="text-danger">
+                {{ form.vars.errors|map(e => e.message)|join(' ') }}
+              </li>
+              {% endif %}
+            </ul>
+          </div>
+          {% else %}
+          <div>
+            <div>{{ (loopeat_trans_prefix ~ '.enable_zero_waste')|trans }}</div>
+          </div>
+          {% endif %}
+          <div class="flex justify-between loopeat-links">
+            <a href="#" data-target="#modal-loopeat-howitworks">{{ (loopeat_trans_prefix ~ '.how_it_works')|trans }} ›</a>
+            <a href="{{ loopeat_context.customerAppUrl }}" target="_blank">{{ (loopeat_trans_prefix ~ '.website')|trans({ '%name%': loopeat_context.name }) }} ›</a>
+          </div>
+        </div>
+      </div>
+      <div>
+      {% if isChecked %}
+        {% if loopeat_context.hasCredentials %}
+          <button
+            type="button"
+            class="btn btn-md"
+            data-target="#modal-loopeat"
+            data-customer-containers="{{ loopeat_context.containers|json_encode|e('html_attr') }}"
+            data-formats="{{ loopeat_context.formats|json_encode|e('html_attr') }}"
+            data-formats-to-deliver="{{ order.getFormatsToDeliverForLoopeat()|json_encode|e('html_attr') }}"
+            data-returns="{{ order.getLoopeatReturns()|json_encode|e('html_attr') }}"
+            data-credits-count-cents="{{ loopeat_context.creditsCountCents|json_encode|e('html_attr') }}"
+            data-required-amount="{{ loopeat_context.requiredAmount|json_encode|e('html_attr') }}"
+            data-containers-count="{{ loopeat_context.containersCount|json_encode|e('html_attr') }}"
+            data-oauth-url="{{ loopeat_authorization_url(order, loopeat_context.requiredAmount, true)|e('html_attr') }}"
+          >
+            <i class="fa fa-sliders mr-1"></i>
+            <span class="whitespace-nowrap">{{ (loopeat_trans_prefix ~ '.manage_deposit')|trans }}</span>
+          </button>
+        {% else %}
+          <a class="btn btn-md btn-default" href="{{ loopeat_authorization_url(order, loopeat_context.requiredAmount) }}">{{ (loopeat_trans_prefix ~ '.connect_account')|trans({ '%name%': loopeat_context.name }) }}</a>
+        {% endif %}
+      {% endif %}
+      </div>
+    </div>
+
+    <dialog id="modal-loopeat-howitworks">
+      <div class="modal-content">
+        <div class="modal-header d-flex">
+          <span>{{ 'loopeat.how_it_works.title'|trans({ '%name%': loopeat_context.name }) }}</span>
+          <button type="button" class="close" onclick="document.querySelector('#modal-loopeat-howitworks').close();"><span aria-hidden="true">&times;</span></button>
+        </div>
+        <div class="modal-body mb-0 p-4">
+          <div class="d-flex justify-content-between">
+            {% for loopeat_step in 1..4 %}
+              <div class="text-center w-25">
+                <span class="badge" style="background-color: #e17e3f;">{{ loopeat_step - 1 }}</span>
+                <h5 class="font-weight-bold mb-1" style="color: #e17e3f;">{{ ('loopeat.how_it_works.step_' ~ loopeat_step ~ '.title')|trans({ '%name%': loopeat_context.name }) }}</h5>
+                <p>{{ ('loopeat.how_it_works.step_' ~ loopeat_step ~ '.text')|trans({ '%name%': loopeat_context.name }) }}</p>
+              </div>
+            {% endfor %}
+          </div>
+          <img src="{{ asset('img/loopeat/how_it_works.svg') }}" class="w-100" />`
+        </div>
+      </div>
+    </dialog>
+
+  {% elseif isVytal %}
+    <div>
+      <div class="alert alert-vytal py-0 m-0">
+        {{ form_widget(form) }}
+        <span class="vytal-logo-white my-3"></span>
+      </div>
+    </div>
+  {% elseif isEnBoiteLePlat %}
+    <div>
+      <div class="alert alert-en-boite-le-plat py-0 m-0">
+        {{ form_widget(form) }}
+        <span class="en-boite-le-plat-logo-orange my-3"></span>
+      </div>
+    </div>
+  {% else %}
+    <div>
+      <div class="alert alert-info py-0 m-0">
+        {{ form_widget(form) }}
+      </div>
+    </div>
+  {% endif %}
+{% endblock %}
+
+{% block _checkout_address_customer_row %}
+{% if form|length > 0 %}
+  <div class="border-bottom mb-5">
+    <div class="my-4">
+    {% if form.email is defined or form.phoneNumber is defined %}
+      {% if form.email is defined and form.phoneNumber is defined %}
+      <div class="row">
+        <div class="col-xs-12 col-sm-6">
+          {{ form_row(form.email) }}
+        </div>
+        <div class="col-xs-12 col-sm-6">
+          {{ form_row(form.phoneNumber) }}
+        </div>
+      </div>
+      {% else %}
+        {% if form.email is defined %}
+          {{ form_row(form.email) }}
+        {% endif %}
+        {% if form.phoneNumber is defined %}
+          {{ form_row(form.phoneNumber) }}
+        {% endif %}
+      {% endif %}
+    {% endif %}
+    {% if form.fullName is defined %}
+    <div class="row">
+      <div class="col-xs-12">
+      {{ form_row(form.fullName) }}
+      </div>
+    </div>
+    {% endif %}
+    {% if form.legal is defined %}
+      {{ form_row(form.legal) }}
+    {% endif %}
+    </div>
+  </div>
+{% endif %}
+{% endblock %}

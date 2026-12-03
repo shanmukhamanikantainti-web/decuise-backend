@@ -1,0 +1,2561 @@
+global.changesSaved: Your changes have been saved.
+visitDocumentation.label: Visit documentation
+navbar.login: Login
+navbar.myAccount: My Account
+base.footer.contactUs: Contact us
+base.footer.companyRegister: Become a partner
+base.footer.RegisterMyRestaurant: Register my restaurant
+base.footer.help: Help
+base.footer.legal: Legal notice
+base.footer.suggest: Suggest a business
+base.footer.privacy: Privacy
+base.footer.terms: Terms of service
+button.suggest.submitted.label: Return to home
+adminDashboard.title: Dispatch
+adminDashboard.configuration: Configuration
+adminDashboard.tooltip.orders: Manage restaurants orders
+adminDashboard.tooltip.deliveries: Manage deliveries
+adminDashboard.tooltip.stores: Manage stores
+adminDashboard.tooltip.restaurants: Manage restaurants
+adminDashboard.tooltip.users: Manage user accounts
+adminDashboard.tooltip.shifts: Manage shift planning
+adminDashboard.shifts.title: Shifts
+adminDashboard.tooltip.organizations: Organization management
+adminDashboard.dashboard.title: Dashboard
+adminDashboard.dashboard.import: Import
+adminDashboard.dashboard.export: Export
+adminDashboard.dashboard.importTasks: Import tasks
+adminDashboard.dashboard.exportTasks: Export tasks
+adminDashboard.dashboard.deleteTaskGroup: Delete task group
+adminDashboard.dashboard.displayByGroups: Display by groups
+adminDashboard.dashboard.displayAll: Display all
+adminDashboard.deliveries.title: Deliveries
+adminDashboard.deliveries.type: Type
+adminDashboard.deliveries.dueDate: Due date
+adminDashboard.deliveries.courier: Courier
+adminDashboard.deliveries.address: Address
+adminDashboard.deliveries.delivery: Delivery
+adminDashboard.deliveries.originAddress: Origin address
+adminDashboard.deliveries.deliveryAddress: Delivery address
+adminDashboard.embed.title: Forms
+adminDashboard.package_sets.title: Packages
+adminDashboard.customize.title: Customize
+adminDashboard.organizations.title: Organizations
+adminDashboard.orders.noOrders: No orders at the moment
+embed.delivery.title: Delivery creation form
+embed.delivery.configure_pricing_rule_set: You must first configure a pricing rule
+  to apply
+embed.delivery.iframe_code: Use the HTML code below to embed the form on your website
+embed.breadcrumb.start: Information
+embed.breadcrumb.summary: Summary
+embed.breadcrumb.confirm: Confirmation
+embed.delivery.summary.title: Order summary
+embed.delivery.use_form_below: Use the form below to pay for your order by credit
+  card
+embed.delivery.paid_at: Payment made on %date%
+embed.payment.heading: Pay my order
+embed.delivery.contact_heading: Contact
+embed.delivery.specify_billing_address: Specify a billing address
+embed.delivery.billing_address: Billing address
+adminDashboard.menuCategories.menu: Menu
+adminDashboard.menuCategories.categories: Categories
+adminDashboard.menuCategories.addCategory: Add category
+adminDashboard.stores.title: Stores
+adminDashboard.stores.createNew: Create a new store
+adminDashboard.stores.form.uploadImage: Upload an image
+adminDashboard.orders.title: Orders
+adminDashboard.orders.previousOrders: Previous orders
+adminDashboard.orders.showCanceled: Show cancelled orders
+adminDashboard.shops.title: Shops
+adminDashboard.restaurants.exclusive: Exclusive
+adminDashboard.users.title: Users
+adminDashboard.users.roles: Roles
+adminDashboard.users.editUser: Edit user
+adminDashboard.users.confirmDeleteUser: Are you sure you want to delete user with email %email%?
+adminDashboard.users.userHasBeenDeleted: User has been deleted.
+adminDashboard.users.edit.addStore: Add a store
+adminDashboard.users.edit.addRestaurant: Add a restaurant
+adminDashboard.users.createNew: Add user
+adminDashboard.users.invite: Invite user
+adminDashboard.users.invite.pending: Invitations sent
+adminDashboard.users.invite.pending.empty: No pending invitation.
+adminDashboard.users.invite.grants: Grants
+adminDashboard.users.invite.invited_by: Invited by
+adminDashboard.users.invite.sent_at: Sent
+adminDashboard.users.invite.not_sent: Not sent
+adminDashboard.users.orders_count: Number of orders
+adminDashboard.users.registered_at: Registered
+adminDashboard.users.last_order: Last order
+adminDashboard.users.export.optins.title: Select what you want to export
+adminDashboard.users.export.optins.newsletter: Users who agree to receive the newsletter
+adminDashboard.users.export.optins.marketting: Users who agree to receive promotions
+form.user.quotes_allowed.label: Allow this user to request a quote
+adminDashboard.settings.title: Settings
+adminDashboard.pricing.title: Pricing
+adminDashboard.pricing.docs_path: /en/web/admin/deliveries/pricing/
+adminDashboard.pricing.manage: Manage
+adminDashboard.pricing.settings: Settings
+adminDashboard.pricing.duplicate: Duplicate
+adminDashboard.pricing.copyOf: Copy of %rule_set_name%
+adminDashboard.pricing.noPricings: There are no pricings yet
+adminDashboard.pricing.createNew: Create a new pricing
+adminDashboard.pricing.noRuleFound: No pricing rule found. Pricing rules define how
+  the delivery cost is calculated.
+adminDashboard.tags.title: Tags
+adminDashboard.tags.createNew: Create new tag
+adminDashboard.tags.name: Name
+adminDashboard.tags.color: Color
+adminDashboard.tags.confirm_delete: "Are you sure you want to delete this tag? \n\
+  The tag will be removed from the respective elements using it and won't be grouped\
+  \ by the tag anymore."
+adminDashboard.taxation.title: Taxation
+adminDashboard.taxation.button: Add taxation
+adminDashboard.zones.title: Zones
+adminDashboard.zones.uploadGeoJSON: Upload a GeoJSON file
+adminDashboard.zones.send: Send
+adminDashboard.back.title: Back to website
+adminDashboard.promotions.title: Promotions
+adminDashboard.pledges.title: Suggestions
+adminDashboard.time_slots.title: Time slots
+admin.deliveries.to_be_confirmed.alert: You have deliveries to confirm.
+  Click on the "Delivery" icon in the right column.
+deliveryForm.noPriceWarning: No price could be calculated. Please enter it.
+deliveryForm.noPriceFromPricingWarning: No price could be calculated from the pricing.
+  Please enter it manually or edit the pricing.
+delivery.createNew: Create new delivery
+delivery.tracking_link: Tracking link
+delivery.with_id: 'Delivery #%id%'
+subscription.title: 'Recurrence rule #%id%'
+subscription.generated_order: This order was generated by a recurrence rule
+subscription.view: View recurrence rule
+subscription.deleted.warning: This recurrence rule has been deleted. You can't edit it anymore.
+help.title: Help
+help.home: Home
+restaurants.no_results: We did not find any restaurants matching your search ☹<br>Try
+  with a different address or other filters
+localBusiness.form.orderingDelayMinutes: Additional delay before ordering
+localBusiness.form.orderingDelayMinutes.help: Use this field to add some time before
+  the customer can order. This setting doesn't change the time needed for cooking
+  and cycling.
+localBusiness.form.enabled: Enabled
+localBusiness.form.orderingDelayDays: Day(s)
+localBusiness.form.orderingDelayHours: Hour(s)
+localBusiness.form.name: Name
+localBusiness.form.description: Description
+localBusiness.form.legalName: Legal name
+localBusiness.form.website: Website
+localBusiness.form.telephone: Telephone
+localBusiness.form.openingHours: Opening hours
+localBusiness.form.deliveryPerimeterExpression: Zone or max distance for delivery
+localBusiness.form.shippingOptionsDays: Number of shipping choices (in days)
+localBusiness.form.openingHoursBehavior: Behavior of opening hours
+localBusiness.form.openingHoursBehavior.asap: As soon as possible
+localBusiness.form.openingHoursBehavior.time_slot: Time slot
+localBusiness.form.use_different_business_address.label: Use a different business
+  address
+localBusiness.form.business_address.label: Business address
+restaurant.available: Available
+restaurant.unavailable: Unavailable
+restaurants.pre_order: Pre-order
+restaurant.disabledWarning: "This restaurant is disabled so the site visitors can't\
+  \ see this page. If you want to, you can <a target=\"_blank\" href=\"%restaurantEditUrl%\"\
+  >activate it in the admin</a>.\n"
+restaurant.closedWarningWithDelay: Order now for later. Order at least %delay% in
+  advance.
+restaurant.temporaryClosedWarning: This restaurant is closed and not available until <strong>%date%</strong>.
+restaurant.closedOpensTodayLaterWarning: This restaurant is closed now but opens today at <strong>%time%</strong>.
+restaurant.canOrderForLater: You can still order for later on though!
+restaurant.closedOpensTomorrowWarning: This restaurant is closed for the day but opens tomorrow at <strong>%time%</strong>.
+restaurant.canOrderForTomorrow: You can still order for tomorrow on though!
+restaurant.closedOpensAfterTomorrowWarning: This restaurant is closed until <strong>%date%</strong>.
+restaurant.canOrderForOtherDay: You can still order for that day on though!
+restaurant.closedNowWarning: This restaurant is closed now.
+restaurant.noMenuWarning: "This restaurant has no menu for now\n"
+restaurant.quotes_disclaimer.authenticated: This restaurant also accepts orders on
+  quotation. To create quotes, you must be a referenced customer. <a href="%contact_us%">Contact
+  us</a> for more information.
+restaurant.quotes_disclaimer.not_authenticated: This restaurant also accepts orders
+  on quotation. If you are a referenced customer, <a href="%login%">login</a> to create
+  a quote. <a href="%contact_us%">Contact us</a> for more information.
+restaurant.form.noPricingRule: No pricing rules have been implemented, <a href="%editPricingRule%">click
+  here to create one</a>.
+restaurant.form.enabled.tooltip: "When disabled, a restaurant is not visible on the\
+  \ website. It doesn't show in search results and the restaurant page is not accessible\
+  \ by visitors.\n"
+restaurant.form.allow_stripe_connect.label: Allow the restaurant to manage Stripe
+  account on its own
+restaurant.form.allow_mercadopago_connect.label: Allow the restaurant to manage Mercadopago
+  account on its own
+restaurant.form.temporaryClosingRule: Click here to temporarily disable orders to
+  your restaurant.
+restaurant.form.deposit_refund_enabled.label: Enable deposit-refund system
+restaurant.form.deposit_refund_enabled.docs_path: /en/food-tech/restaurants/general-settings/#deposit-refund
+restaurant.form.auto_accept_orders_enabled.label: Automatically accept orders
+restaurant.form.auto_accept_orders_enabled.docs_path: /en/food-tech/restaurants/general-settings/#auto-accept-orders
+restaurant.form.accessPlanning: Access planning
+restaurant.form.createRestaurant: Create restaurant
+restaurant.form.exclusive.label: This restaurant is exclusive
+restaurant.form.exclusive.docs_path: /en/food-tech/restaurants/general-settings/#exclusive
+restaurant.form.quotes_allowed.label: 'This restaurant also accepts quotes (e.g.: catering)'
+restaurant.form.quotes_allowed.docs_path: /en/food-tech/restaurants/general-settings/#quotes-allowed
+restaurant.form.loopeat_enabled.label: Enable LoopEat deposit-refund system
+restaurant.form.loopeat_mandatory.label: Make %name% mandatory for all orders
+restaurant.form.loopeat_disconnect.label: Disconnect %name%
+restaurant.form.featured.label: This restaurant is featured on homepage
+restaurant.form.featured.docs_path: /en/food-tech/restaurants/general-settings/#featured
+restaurant.form.fulfillment_methods.label: Fulfillment methods
+restaurant.form.section.general: General
+restaurant.form.section.options: Options
+restaurant.form.section.fulfillment: Fulfillment
+restaurant.form.section.payment: Payment
+restaurant.form.section.settlement: Settlement
+restaurant.form.section.taxonomy: Taxonomy
+restaurant.form.cuisines.label: Cuisines
+restaurant.contract.title: Contract
+restaurant.deliveryPerimeterExpression.title: Delivery perimeter
+restaurant.deliveryPerimeterExpression.help: Define the accepted perimeter for deliveries.
+  You can chose a radius (in km) or a zone
+restaurant.ordersRateLimiter.title: Orders limit
+restaurant.ordersRateLimiter.help: The order limit function allows you to control the number of orders you can accept within a given time period. By setting a limit, you can avoid receiving more orders than you can handle. You just need to specify the maximum number of orders and the duration of the time period. Additional orders are automatically rescheduled to the next available time slot. This feature helps you better manage your production capacity and avoid delays and errors.
+restaurant.contract.minimumCartAmount.label: Minimum cart amount
+restaurant.contract.flatDeliveryPrice.label: Amount charged by the platform
+restaurant.contract.flatDeliveryPrice.help: This amount will not be displayed in the
+  cart and will not increase the total amount
+restaurant.contract.variableDeliveryPrice.label: Amount charged by the platform (variable)
+restaurant.contract.variableDeliveryPrice.help: The amount charged will be calculated
+  using the selected pricing rule set
+restaurant.contract.variableDeliveryPrice.placeholder: Please select a pricing rule
+  set
+restaurant.contract.variableDeliveryPriceEnabled.label: Enable variable amount charged
+  by the platform
+restaurant.contract.variableDeliveryPriceEnabled.disclaimer: Amount is calculated
+  dynamically
+restaurant.contract.customerAmount.label: Amount paid by the customer
+restaurant.contract.customerAmount.help: This amount will be displayed in the cart
+  and will increase the total amount
+restaurant.contract.feeRate.label: Platform fee for deliveries
+restaurant.contract.feeRate.help: This percentage will be retained by the platform
+  on the total of the products
+restaurant.contract.restaurantPaysStripeFee.label: Responsible for the cost of the
+  Stripe fees, refunds, and chargebacks
+restaurant.contract.restaurantPaysStripeFee.help: Choose who will be responsible for
+  the cost of the Stripe fees and managing refunds and chargebacks
+restaurant.contract.restaurantPaysStripeFee.restaurant: Restaurant
+restaurant.contract.restaurantPaysStripeFee.cooperative: Cooperative
+restaurant.contract.onlyAdmin: Only an administrator can edit contract details.
+restaurant.contract.noContract: No contract details. Please contact an administrator.
+restaurant.contract.showAdvanced: Show advanced settings
+restaurant.contract.variableCustomerAmount.label: Amount paid by the customer (variable)
+restaurant.contract.variableCustomerAmount.help: The price paid will be calculated
+  using the selected pricing rule set
+restaurant.contract.variableCustomerAmount.placeholder: Please select a pricing rule
+  set
+restaurant.contract.variableCustomerAmountEnabled.label: Enable variable amount paid
+  by the customer
+restaurant.contract.variableCustomerAmountEnabled.disclaimer: Amount is calculated
+  dynamically
+restaurant.contract.calculation_info: You can charge the restaurant a different amount
+  from the amount paid by the customer. <br> For example, you can offer delivery to
+  the customer while charging a fixed amount to the restaurant. <br> You can also
+  configure a dynamic amount (e.g., based on distance).
+restaurant.contract.takeAwayFeeRate.label: Platform fee for take away
+restaurant.contract.takeAwayFeeRate.help: This percentage will be retained by the
+  platform on the total of the products
+restaurant.menus.noMenus: You have not created any menu for the moment.
+restaurant.menus.activate: Activate
+restaurant.menus.preview: Preview
+restaurant.menu_preview.title: 'Preview mode'
+restaurant.menu_preview.help: 'You are viewing the menu « %menu% », which is not the
+  active one. Customers still see the active menu.'
+restaurant.menu_preview.exit: Back to the active menu
+restaurant.menus.activated: The menu « %menu_name% » has been activated. It will now
+  be displayed on the restaurant page
+restaurant.closingForm.title: Add a temporary closure
+restaurant.closingForm.reason.label: Reason
+restaurant.closingForm.dates.label: Closing from/to
+restaurant.list.orders: Orders
+restaurant.list.refunds: Refunds
+restaurant.list.products: Products
+restaurant.list.product_options: Options
+restaurant.list.catalogs: Catalogs
+restaurant.list.active_catalog: Active catalog
+restaurant.list.planning: Holidays
+restaurant.list.settings: Settings
+restaurant.list.norestaurant: There are no restaurants yet
+restaurant.list.preparationTime: Preparation
+restaurant.list.stats: Statistics
+restaurant.list.depositRefund: Deposit-refund
+restaurant.list.promotions: Promotions
+restaurant.product_options.help: "This section allows you to setup additional items\
+  \ for your <strong>products</strong>.\n<br>\nThey allow for example to add supplements,\
+  \ or to choose the elements of a menu (accompaniment, drink…)\n<br>\nFor each option,\
+  \ you can define a list of values\n"
+restaurant.product_options.list.values: Values
+restaurant.form.uploadImage: Upload an image
+restaurant.stats.order_number: Order number
+restaurant.stats.delivered_on: Delivered on
+restaurant.stats.total_products_including_all_taxes: Total products including all
+  taxes
+restaurant.stats.total_products_excluding_taxes: Total products excluding taxes
+restaurant.stats.delivery: Delivery
+profile.addresses.breadcrumb: Addresses
+profile.addresses.empty: No address saved yet!
+profile.orders.empty: No order yet!
+profile.myDeliveries: My deliveries
+profile.myStores: My stores
+profile.myRestaurants: My restaurants
+profile.myRestaurants.noRestaurants: You don't have any restaurants yet
+profile.myAccount: My account
+profile.myTracking: My tracking
+profile.myShifts: My shifts
+profile.myOrders: My orders
+profile.myAddresses: My addresses
+profile.myReferrals: My referrals
+profile.myPersonalInfo: My personal information
+profile.payment: Payment
+profile.task.noTasks: No tasks scheduled
+profile.task.dueDate: Due date
+profile.task.address: Address
+profile.task.complete: Complete
+profile.task.date: Date
+profile.addresses.newAddress: New address
+profile.addresses.add: Add
+profile.editProfile: Edit profile
+profile.payment.title: Payment
+profile.payment.stripeConnected: Your Stripe account is connected
+profile.username: Username
+profile.email: Email
+profile.telephone: Telephone
+profile.familyName: Family name
+profile.givenName: Given name
+profile.fullName: Full name
+profile.managedStores: Stores managed by user
+profile.managedRestaurants: Restaurants managed by user
+profile.accountType: Account type
+profile.businessAccount: Business account
+profile.orders: Orders
+profile.configuration: Configuration
+order.cart.title: Cart
+order.items.products_with_count: Products (%count%)
+order.summary.heading: Order %number%
+order.total_excluding_tax: Total (excl. VAT)
+order.total_including_tax: Total (incl. VAT)
+order.items_total: Total products
+order.items_total_excluding_tax: Total products (excl. VAT)
+order.total_tax: VAT
+order.total_tax_by_rate: VAT %name%
+order.preparation_expected_at: Preparation starting at %date%
+order.preparation_expected_for: Preparation expected for %date%
+order.shipping_date.title: Your shipping date
+order.payer.title: Buyer information
+order.payer.email: E-mail
+order.payer.identificationType: ID type
+order.payer.identificationNumber: Identification number
+order.payment.title: Your payment information
+order.payment.expiration.label: Expiration
+order.payment.month.label: Month
+order.payment.year.label: Year
+order.payment.card_number.label: Card number
+order.payment.total: Pay %total%
+order.payment.cvc: CVC
+order.delivery_time: Delivery %time%
+order.payment.card_number.help: A stripe <a href="https://stripe.com/docs/testing#cards"
+  target="_blank" tabindex="-1">test card number</a> is pre-filled. No account will
+  be debited.
+order.payment.waiting_for_confirmation: Waiting for the confirmation of your bank…
+order.payment.do_not_close: Do not close this page
+order.payment.waiting_success: Your bank has confirmed the payment
+order.payment.waiting_failure: Your bank has declined the payment
+order.state.cart: Cart
+order.state.accepted: Accepted
+order.state.refused: Refused
+order.state.new: New
+order.state.fulfilled: Fulfilled
+order.state.cancelled: Cancelled
+order.state.started: In preparation
+order.state.ready: Ready
+order.reusable_packaging.alert: This order must be packed in reusable packaging
+order.public_link: Shareable link
+order.payments: Payments
+order.notes: Customer notes
+order.net_total_including_tax: Net total (including tax)
+order.stripe_fee: Bank fees
+order.fee: Platform fees
+payment.state.cart: Cart
+payment.state.new: New
+payment.state.authorized: Authorized
+payment.state.completed: Completed
+payment.state.failed: Failed
+payment.state.cancelled: Cancelled
+payment.state.refunded: Refunded
+payment.state.refunded_partially: Partially Refunded
+order.adjustment_type.delivery: Delivery
+order.adjustment_type.platform_fees: CoopCycle fees
+order.adjustment_type.reusable_packaging: Packaging
+order.adjustment_type.tip: Tip
+order.adjustment_type.incident: Incident
+order_item.adjustment_type.reusable_packaging: '%quantity% × « %name% » packaging(s)'
+order.list.total: Total
+order.list.shippedAt: Shipping time
+order.list.type: Type
+order.list.customer: Customer
+order.list.state: State
+order.list.summary: Summary
+order.list.summary.restaurant.text: Delivery at restaurant <a href="%restaurant_url%">%restaurant_name%</a>
+order.list.summary.deleted_restaurant.text: Delivery at restaurant %restaurant_name%
+order.list.summary.delivery.text: Delivery %distance%, %vehicle%
+order.list.receipt: Receipt
+order.list.generate_receipt: Generate
+vehicle.bike: Bike
+vehicle.cargo_bike: Cargo bike
+task.form.create: Create task
+task.form.timeWindow: Time window
+task.form.showHistory: Show history
+task.form.modal.moreOptions: More options
+task.form.edit: Modify task %id%
+task.form.dateRange: Date range
+task.form.finish: Finish task
+task.form.details: Task details
+task.form.finish.DONE.info: The task was successfully completed
+task.form.finish.FAIL.info: The task could not be completed
+task.cancel.order_not_cancellable: "The order %number% cannot be cancelled"
+task.status.done: Success
+task.status.failed: Failure
+task.status.todo: To do
+form.task.address.label: Address
+form.task.courier.label: Courier
+form.task.comments.label: Comments
+form.task.comments.placeholder: Specify any useful details to complete task
+form.task.status.label: Status
+form.task.telephone.label: Telephone
+form.task.recipient.label: Contact
+form.task.recipient.help: Specify the name of the contact person
+form.task.dropoff.doorstep.label: Doorstep dropoff
+form.task_event.notes.placeholder: 'Ex: address not found, no problem…'
+form.task_event.notes.help: You can edit the comment
+form.task_complete.done.label: Complete
+form.task_complete.fail.label: Report problem
+task.type.PICKUP: Pickup
+task.type.DROPOFF: Dropoff
+task.previous_task_not_completed_yet: The previous task is not completed yet
+demo.disclaimer: <i class="fa fa-bullhorn"></i>  Welcome on the demo of the <a target="_blank"
+  href="https://coopcycle.org">CoopCycle</a> platform
+demo.disclaimer.subtitle: <a target="_blank" href="https://coopcycle.org/en/help/how-to-use-the-demo/"><i
+  class="fa fa-info-circle"></i>  How to use this demo?</a>
+maintenance.disclaimer: Maintenance mode is enabled
+cart.widget.title: Your delivery details
+cart.widget.button: Order
+cart.title: Cart
+checkout.breadcrumb.address: Address
+checkout.breadcrumb.payment: Payment
+checkout.breadcrumb.confirm: Confirmation
+checkout.previous: Previous
+form.geojson_upload.file: File
+form.store_type.pricing_rule_set.label: Pricing
+form.store_type.pricing_rule_set.warning: Without pricing,
+  the delivery price cannot be calculated and tracked for invoicing.
+  Also, contribution based on the order amount will not be available.
+form.store_type.pricing_rule_set.warning.list: Pricing is not configured
+form.store_type.prefill_pickup_address.label: Pre-fill automatically pickup address
+form.store_type.create_orders.label: Create orders
+form.delivery.vehicle.VEHICLE_BIKE: Bike
+form.delivery.vehicle.VEHICLE_CARGO_BIKE: Cargo bike
+form.store_type.pricing_rule_set.placeholder: Choose a pricing
+form.store_type.setAsDefault.label: Set as default address
+form.store_type.defaultAddress.label: Default Address
+form.store_type.time_slot.label: Time slot
+form.store_type.time_slot.placeholder: Choose a time slot
+form.store_type.package_set.label: Package set
+form.store_type.package_set.placeholder: Choose a package set
+form.store_type.weight_required.label: Require input of weight
+form.store_type.packages_required.label: Require input of packages
+form.store_type.packages_required.disabled_help: Please configure a package set first
+form.delivery.vehicle.placeholder: Choose a vehicle type
+form.delivery.pickup.label: Collection address
+form.delivery.pickup.address_placeholder: House number and street name, area, postcode,
+  city
+form.delivery.dropoff.label: Delivery address
+form.delivery.dropoff.address_placeholder: House number and street name, area, postcode,
+  city
+form.delivery.weight.label: Weight
+form.delivery.weight.help: Please indicate the weight in grams (1kg = 1000g)
+form.delivery.vehicle.label: Bike or cargo bike?
+form.delivery.pickup.doneBefore.label: Collection date and time
+form.delivery.dropoff.doneBefore.label: Delivery date and time
+form.delivery.distance.label: Distance
+form.delivery.duration.label: Duration
+form.delivery.store.label: Store
+form.delivery.store.placeholder: Search a store…
+form.delivery.price.label: Price
+form.delivery.price.missing: Contact us for more details
+form.delivery.price.missing.incident: 'Order #%number%: The delivery price could not be calculated. Please enter it manually and check the pricing.'
+form.delivery.to_be_confirmed.warning: You must confirm the order
+form.delivery.has_order.info: This delivery is linked to an order
+form.delivery.package.label: Package
+form.delivery.packages.label: Packages
+form.delivery.time_slot.label: Time slot
+form.delivery.view_order: View order
+form.delivery.confirm.label: Confirm
+form.order.accept.label: Accept
+form.order.accept.help: Once you have accepted the order, the customer will be notified
+  by email.
+form.order.refuse.label: Refuse
+form.order.fulfill.label: Fulfill
+form.order.payment_complete.label: Complete
+form.order.payment_refund.label: Refund
+form.order.refund_modal.title: Refund
+form.order.refuse.refund.alert: This order was paid with a payment method that does
+  not manage pre-authorizations. If you refuse it, the payment will be refunded. Are
+  you sure?
+form.payment.state.label: State
+form.payment.amount.label: Amount
+form.payment.refund_amount.label: Refunded Amount
+form.payment.last_update.label: Last update
+form.payment.refund_amount.help: The amount you specify will be refunded to the customer
+form.payment.refund_liable.label: Liable party
+form.payment.refund_liable.help: Which party is liable for the incident?
+form.payment.refund_comment.label: Comments
+form.payment.refund_comment.help: Please describe what happened
+form.payment.refund_application_fee.help: "If you check this box, the commission charged\
+  \ by the platform to the partner will be refunded proportionally\n<br>\n<a href=\"\
+  https://stripe.com/docs/connect/direct-charges#issuing-refunds\">Learn more</a>\n"
+form.address.addressLocality.label: City
+form.address.postalCode.label: Postal code
+form.address.description.label: Instructions
+form.address.description.placeholder: 2nd door on the left…
+form.address.streetAddress.label: Address
+form.address.streetAddress.error.noLatLng: Please select an address in the dropdown
+form.address.name.label: Name
+form.address.name.placeholder: Home, work…
+form.address.company.label: Company
+form.address.company_name.label: Company name
+form.address.company.business_reference.label: Contact person for the company
+form.address.company.function.label: Contact person position
+form.address.company.collaborator_number.label: Number of employees
+form.address.company.meal_estimate.label: Estimated number of meals (per day)
+form.company.make_the_request.label: Send request
+pricing_rule_set.new: New pricing
+form.pricing_rule_set.name.label: Name
+form.pricing_rule_set.rules.label: Rules
+form.pricing_rule_set.rules.docs_path: /en/admin/pricing_rule/
+form.pricing_rule_set.strategy.label: Method of calculation
+form.pricing_rule_set.strategy.docs_path: /en/admin/pricing_method_of_calculation
+form.pricing_rule_set.strategy.help: The rules are evaluated from top to bottom, and 'Rules per point' are evaluated before 'Rules per order'.
+  Depending on the method of calculation selected, either the first rule that matches will decide the price,
+  or the price will be calculated by adding all the matching rules.
+form.pricing_rule_set.strategy.find.label: The first rule that matches
+form.pricing_rule_set.strategy.map.label: All the matching rules
+form.pricing_rule.price.label: Price
+form.pricing_rule_set.options.label: Options
+form.preparation_time_rule.expression.label: Expression
+form.preparation_time_rule.time.label: Time
+form.preparation_time.defaults_warning: "This restaurant does not have any custom\
+  \ preparation time yet. The default rules have been copied below, you can change\
+  \ them.\n"
+form.settings.date_time: Date and time
+form.settings.brand_name.label: Brand name
+form.settings.stripe.title: Stripe Account
+form.settings.stripe.help: 'Stripe is the payment service we use to handle credit
+  cards. To use the e-commerce part of the platform it is necessary to configure this
+  section, as well as Stripe Connect. Stripe takes a fee of 0.25cts + 1.4% per payment
+  (up-to-date pricings <a href="https://stripe.com/fr/pricing">here</a>), to be paid
+  by the shop owner. '
+form.settings.stripe_testmode.help: 'In « test » mode, you will have to use <a href="https://stripe.com/docs/testing">test
+  credit cards</a> numbers to pay on the platform. <strong>No money will be exchanged.</strong> '
+form.settings.stripe_enable_livemode.help: To enable « live » mode, you need to configure
+  « live » keys first.
+form.settings.stripe_publishable_key.label: Stripe publishable key
+form.settings.stripe_publishable_key.help: "Create a Stripe account to obtain your\
+  \ <a href=\"https://stripe.com/docs/dashboard#api-keys\">publishable key</a>\n"
+form.settings.stripe_secret_key.label: Stripe secret key
+form.settings.stripe_secret_key.help: "Create a Stripe account to obtain your <a href=\"\
+  https://stripe.com/docs/dashboard#api-keys\">publishable key</a>\n"
+form.settings.stripe_connect_client_id.label: Stripe Connect identifier
+form.settings.stripe_connect_client_id.help: "Get the identifier on the <a href=\"\
+  https://dashboard.stripe.com/settings/connect/onboarding-options/oauth\">parameters page</a>\n"
+form.settings.latlng.label: Geographical coordinates
+form.settings.latlng.help: "Specify the default latitude and longitude. You can get\
+  \ it on <a href=\"https://www.latlong.net/\">latlong.net</a>\n"
+form.settings.administrator_email.label: Administrator email
+form.settings.administrator_email.help: Notifications will be sent to this email
+form.settings.phone_number.label: Phone number
+form.settings.phone_number.help: This number will be displayed to customers
+form.settings.enable_restaurant_pledges.label: Allow customers to suggest restaurants
+form.settings.company_logo.label: Company logo
+form.settings.company_logo.help: This logo will be used invoices & proofs of delivery
+form.settings.subject_to_vat.label: Subject to VAT
+form.settings.sms_enabled.label: Enable SMS sending
+form.settings.sms.title: SMS
+form.settings.sms_gateway.label: SMS Gateway
+form.settings.sms_gateway_config.mailjet.api_token.label: Mailjet API Token
+form.settings.sms_gateway_config.twilio.sid.label: Twilio SID
+form.settings.sms_gateway_config.twilio.auth_token.label: Twilio Auth Token
+form.settings.sms_gateway_config.twilio.from.label: Twilio phone number
+form.suggest.name.label: Name
+form.suggest.name.help: Please indicate the exact name so that we can find it
+form.suggest.submit.label: Suggest now
+form.suggest.message: "Can't find your favourite restaurant or shop?\n<br>\nTell us\
+  \ its name and address.\n<br>\nThis will allow us to better identify the businesses\
+  \ to be approached and provide them with proof of a real demand.\n"
+form.suggest.thank_you_message: Thank you for suggesting this restaurant!
+restaurant.suggest.message: "Help us convince %restaurant.name% to work with %brand_name%!\n\
+  <br>\nTo see it on the platform, we need you and your voice to support our future\
+  \ request for collaboration with this brand.\n"
+restaurant.suggest.vote: Vote for %name%
+pledge.suggested_by: Suggested by @%username%
+restaurant.suggest.has_voted: You have already voted for this restaurant !
+restaurant.suggest.banner_disclaimer: This restaurant is not available at the moment.
+  Vote for %restaurant.name%!
+pledge.vote_count_equals_two: '%first_user% and %second_user% have voted for this
+  restaurant'
+pledge.vote_count_equals_one: '%username% has voted for this restaurant'
+pledge.accept: Accept
+pledge.reject: Reject
+pledge.vote_count_human: '%number_of_votes% votes: %usernames% and %rest% other(s)'
+suggest.submitted.title: Thank you for suggesting this restaurant!
+form.maintenance.enable.label: Enable maintenance
+form.maintenance.disable.label: Disable maintenance
+form.maintenance.enable.alert: You are going to enable maintenance mode.<br>Only administrators
+  will have access to the site.
+form.maintenance.disable.alert: You are going to disable maintenance mode
+form.maintenance.message.label: Message
+mardown_formatting.help: You can format text using Markdown syntax
+form.banner.enable.label: Enable banner
+form.banner.disable.label: Disable banner
+form.banner.enable.alert: You are going to enable banner
+form.banner.disable.alert: You are going to disable banner
+form.banner.message.label: Message to display in banner
+form.stripe_livemode.enable.label: Use Stripe in « live » mode
+form.stripe_livemode.enable.alert: In « live » mode, credit cards will be charged.
+form.stripe_livemode.disable.label: Use Stripe in « test » mode
+form.stripe_livemode.disable.alert: In « test » mode, credit cards will not be charged.
+form.stripe_livemode.disable_and_enable_maintenance.label: Switch to « test » mode
+  and enable maintenance
+form.stripe_livemode.disable_and_enable_maintenance.alert: You are in « live » mode.<br>If
+  you switch to « test » mode, maintenance will be enabled automatically.
+form.settings.currency_code.label: Currency
+form.delivery_embed.name.label: Name
+form.delivery_embed.name.help: Your name or company name
+form.delivery_embed.telephone.label: Phone number
+form.delivery_embed.vehicle.disclaimer: We deliver by cargo bike items larger than
+  50x40x20cm and/or over 6kg.
+form.registration.username.help: "Your username cannot be longer than 15 characters.\
+  \ A username can only contain alphanumeric characters (letters A-Z, numbers 0-9)\
+  \ with the exception of underscores.\n"
+form.registration.legal.label: I agree with the Terms and Conditions and Privacy Policy
+form.registration.legal.help: By checking this box, you agree to our <a href="%terms_url%">Terms
+  and Conditions</a> and <a href="%privacy_url%">Privacy Policy</a>.
+form.registration.terms.and.conditions.label: I agree with the Terms and Conditions
+form.registration.terms.and.conditions.help: By checking this box, you agree to our <a href="%terms_url%">Terms
+  and Conditions</a>.
+form.registration.privacy.policy.label: I agree with the Privacy Policy
+form.registration.privacy.policy.help: By checking this box, you agree to our <a href="%privacy_url%">Privacy Policy</a>.
+form.registration.optin.newsletter.label: I agree to receive the %brand_name% newsletter.
+form.registration.optin.marketing.label: I agree to receive occasional promotions.
+form.local_business.stripe_account.title: Stripe account
+form.local_business.stripe_account.help: Connect a Stripe account to transfer money
+  to another bank account
+form.local_business.stripe_account.connect_button.text: Connect with Stripe
+form.local_business.stripe_account.not_configured: You can't connect an account yet
+form.local_business.stripe_account.success: Stripe account connected successfully
+form.local_business.stripe_account.need_stripe_account: "You didn't create a Stripe\
+  \ account for this restaurant yet. Stripe is a payment platform which allows us\
+  \ to handle securely card payments and transfers to your bank account.<br>\nTo create\
+  \ a Stripe account for this restaurant please <a href=\"%stripeAuthorizeURL%\">click\
+  \ here</a>.\n"
+form.local_business.stripe_account.link_ok: "This restaurant is linked to a Stripe\
+  \ account and can receive payments from the platform.<br>\nTo manage your Stripe\
+  \ account and the transfers to your account, please use the <a href=\"https://dashboard.stripe.com/\"\
+  \ target=\"_blank\">Stripe dashboard</a>.\n"
+form.settings.mercadopago.title: Mercado Pago
+form.local_business.mercadopago_account.title: MercadoPago Account
+form.local_business.mercadopago_account.success: MercadoPago account successfully
+  connected
+form.local_business.mercadopago.connect_button.text: Connect with Mercado Pago
+form.mercadopago_livemode.enable.label: Use Mercadopago in « live » mode
+form.mercadopago_livemode.enable.alert: In « live » mode, credit cards will be charged.
+form.mercadopago_livemode.disable.label: Use Mercadopago in « test » mode
+form.mercadopago_livemode.disable.alert: In « test » mode, credit cards will not be
+  charged.
+form.mercadopago_livemode.disable_and_enable_maintenance.label: Switch to « test »
+  mode and enable maintenance
+form.mercadopago_livemode.disable_and_enable_maintenance.alert: You are in « live
+  » mode.<br>If you switch to « test » mode, maintenance will be enabled automatically.
+form.settings.mercadopago_testmode.help: 'In « test » mode, you will have to use <a
+  href="%url%">test
+  credit cards</a> numbers to pay on the platform. <strong>No money will be exchanged.</strong> '
+form.settings.mercadopago_enable_livemode.help: To enable « live » mode, you need
+  to configure « live » keys first.
+form.settings.mercadopago.publishable_key.label: Publishable key
+form.settings.mercadopago.publishable_key.help: "Get the <a href=\"https://www.mercadopago.com/developers/panel/credentials\"\
+  \ target=\"_blank\">publishable key</a>"
+form.settings.mercadopago.access_token.label: Access token
+form.settings.mercadopago.access_token.help: "Get the <a href=\"https://www.mercadopago.com/developers/panel/credentials\"\
+  \ target=\"_blank\">access token</a>"
+form.settings.mercadopago.app_id.label: Application ID
+form.settings.mercadopago.app_id.help: You need to <a href="https://www.mercadopago.com/developers/panel/app">create
+  an application</a> to obtain your application ID.
+form.settings.mercadopago.redirect_uri.help: "When configuring your app, use the following\
+  \ redirect URI: <code>%redirect_uri%</code>"
+form.menu_item.name.label: Name
+form.menu_item.price.label: Price
+form.menu_item_modifier.name.label: Name
+form.menu_item_modifier.price.label: Price
+form.menu_item_modifier.calculusStrategy.label: Price calculation
+form.menu_taxon.name.label: Name
+form.menu_taxon.add_child.label: Add category
+form.menu_taxon.child_name.placeholder: "Example: main courses, desserts…\n"
+form.menu_editor.products_panel.title: Products
+form.menu_editor.save.label: Save Changes
+form.menu_editor.zelty.help: 'This menu is imported from Zelty. Sections and products
+  are managed in Zelty, so they cannot be edited here — the next import would overwrite
+  the changes. You can still reorder the sections: that order is only used for the
+  display on CoopCycle.'
+form.menu_editor.help: "Use the editor below to compose the menu items\n<br>\nDrag\
+  \ and drop the products into the sections on the left\n<br>\nIf you want to remove\
+  \ a product from the menu, drop it in the « Products » section on the right\n<br>\n\
+  Do not forget to click on the « Save Changes » button below\n"
+form.menu_editor.products.help: To add products to the list on the right, add them
+  to the <a href="%products_url%">catalog</a> first
+form.menu_editor.taxon_modal.title: Modify a section
+form.menu_editor.name.help: This is only for you to distinguish menus. This is not
+  displayed to the customer.
+form.product.name.label: Name
+form.product.description.label: Description
+form.product.price.label: Price
+form.product.taxCategory.label: Taxes
+form.product.enabled.label: Enabled
+form.product.allergens.label: Allergens
+form.product.allergens.help: Does this product contain the following allergens?
+form.product.restricted_diets.label: Restricted diets
+form.product.restricted_diets.help: Does this product fit for the following diets?
+form.product.confirm.label: Confirm changes
+form.product.confirm.help: "You have changed the product name. If it is a <strong>minor\
+  \ modification</strong> (misspelled, upper case…), click on « Confirm changes ».\n\
+  <br>\nIf not, you must <a href=\"%link%\">create a new product</a>, so that you\
+  \ can distinguish the products you sell and maintain history. "
+form.product.reusable_packaging_enabled.label: Enable reusable packaging for this
+  product
+form.product.reusable_packaging.loopeat_mandatory_warning: This restaurant requires
+  zero waste packaging for orders, but no reusable packaging is configured
+  for this product. If this product is not eligible for zero waste packaging (e.g.
+  a drink), you can ignore this warning.
+form.product.reusable_packaging.label: Type of reusable packaging
+form.product.reusable_packaging_unit.label: Number of units
+form.product_option.name.label: Name
+form.product_option.strategy.label: Price calculation
+form.product_option.add_value.label: Add value
+form.product_option.values.title: Values
+form.product_option.values.help: You must define a list of values for this option
+form.product_option.additional.label: This option is additional
+form.product_option.additional.help: The customer can choose several values, without
+  having to choose at least one
+form.product_option.preview_title: Option preview
+form.product_option_value.value.label: Value
+form.product_option_value.price.label: Price
+form.product_option_value.weight.label: Weight
+form.product_option_value.weight.help: Weight added to the product when this option is chosen (optional)
+form.checkout_address.notes.label: Leave a note for the restaurant
+form.checkout_address.notes.placeholder: "Example: without sauce, without tomatoes…\n"
+form.checkout_address.notes.help: Your note will be forwarded to the restaurant
+form.checkout_address.promotion_coupon.label: Coupon code
+form.checkout_address.telephone.label: Phone number
+form.checkout_address.reusable_packaging_enabled.label: I want reusable packaging
+  (%price%)
+form.checkout_address.reusable_packaging_loopeat_enabled.label: I want to use LoopEat
+  containers
+form.checkout_address.add_promotion.label: Apply
+form.checkout_address.tip_amount.label: Tip
+form.checkout_address.tip_amount.help: Thank you ❤
+form.checkout_address.add_tip.label: Apply
+form.checkout_address.quote.label: Request a quote
+form.checkout_address.takeaway.disclaimer: You have opted for click&collect. You are
+  responsible for collecting your order on the day and time selected.
+form.checkout_address.takeaway.contact: If you have a problem, contact the establishment
+  at %telephone%.
+form.checkout_address.takeaway.no_show_disclaimer: Please note - If you do not collect,
+  you will be charged the full amount for the order.
+form.checkout_payment.method.label: Please choose a payment option
+form.checkout_address.reusable_packaging.loopeat.learn_more: Learn more about LoopEat
+form.checkout_address.reusable_packaging.loopeat.reusable_quantity.label: Your order includes <strong>%count%</strong> dish suitable for zero waste delivery, for a total of <strong>%amount%</strong> deposit|Your order includes <strong>%count%</strong> dishes suitable for zero waste delivery, for a total of <strong>%amount%</strong> deposit
+form.checkout_address.reusable_packaging.loopeat.available_credits.label: You have <strong>%amount%</strong> in your %name% wallet
+form.checkout_address.reusable_packaging.loopeat.available_credits.help: (1 credit = 1 dish in a lunchbox)
+form.checkout_address.reusable_packaging.loopeat.containers.label: You have <strong>%count%</strong> box at home, for a total of <strong>%amount%</strong>|You have <strong>%count%</strong> boxes at home, for a total of <strong>%amount%</strong>
+form.checkout_address.reusable_packaging.loopeat.return_pledge_label: You will return %field% LoopEat lunchbox to the courier
+form.checkout_address.reusable_packaging.loopeat.no_pledge_label: You have no lunchbox to return.
+form.checkout_address.reusable_packaging.loopeat.enough_credits: Everything is good, you can finalize your order!
+form.checkout_address.reusable_packaging.loopeat.confirm: Confirm
+form.checkout_address.reusable_packaging.loopeat.add: Add %missing% credits
+form.checkout_address.reusable_packaging.loopeat.manage_account: Manage my zero waste account
+form.checkout_address.reusable_packaging.loopeat.website: website %name%
+form.checkout_address.reusable_packaging.loopeat.how_it_works: How it works?
+form.checkout_address.reusable_packaging.loopeat.enable_zero_waste: Activate the zero waste option to benefit from a reusable box service for your order
+form.checkout_address.reusable_packaging.loopeat.connect: Please create or connect your %name% account to %brand_name% to settle your deposit, or disable the zero waste option.
+form.checkout_address.reusable_packaging.loopeat.connect_mandatory: Please create or connect your %name% account to %brand_name% to settle your deposit.
+form.checkout_address.reusable_packaging.loopeat.connect_account: Connect to %name%
+form.checkout_address.reusable_packaging.loopeat.add_credits: Add credits to my wallet
+form.checkout_address.reusable_packaging.loopeat.manage_deposit: Manage my deposit
+form.checkout_address.reusable_packaging.loopeat.suggest_returns.label: We suggest you return your boxes during delivery
+form.checkout_address.reusable_packaging.loopeat.returns.label: You will return
+  <strong>%count%</strong> box, for a total of <strong>%amount%</strong>|You will return
+  <strong>%count%</strong> boxes, for a total of <strong>%amount%</strong>
+form.task_export.start.label: Start
+form.task_export.end.label: End
+form.api_app.name.label: App name
+form.api_app.store.label: Store
+form.api_app.client_id.label: Identifier
+form.api_app.client_secret.label: Secret key
+form.credit_note.user_search.help: The promotion will only be usable by this user
+form.credit_note.user_search.label: User
+form.credit_note.type.label: Discount type
+form.credit_note.amount.label: Amount
+form.credit_note.percentage.label: Percentage
+form.credit_note.name.label: Name
+form.credit_note.name.help: The name of the promotion that will be displayed in the
+  cart
+form.credit_note.restaurant.help: The promotion will only be usable when ordering
+  at this restaurant. Leave blank to apply to all restaurants.
+form.resend_confirmation_email.submit.label: Send email again
+form.embed_settings.name.label: Name
+form.embed_settings.name.help: Only visible to administrators, to tell the forms apart
+form.embed_settings.store.label: Store
+form.embed_settings.store.placeholder: No store
+form.embed_settings.store.help: Deliveries ordered through this form will be attached to this store
+form.embed_settings.with_vehicle.label: Add vehicle choice
+form.embed_settings.with_weight.label: Ask for weight of goods
+form.embed_settings.show_home_page.label: Show on Home Page
+form.embed_settings.banner_content.label: Custom message
+form.embed_settings.banner_content.preview: Custom message preview
+form.time_slot.name.label: Name
+form.time_slot.interval.label: Interval
+form.time_slot.working_days_only.label: Allow selecting only working days
+form.time_slot_choice.start_time.label: Start time
+form.time_slot_choice.end_time.label: End time
+form.time_slot.prior_notice_hours.label: Prior notice (hours)
+form.package_set.name.label: Name
+form.package_set.packages.label: Packages
+form.package_set.duplicatePackageNames: Package names must be unique
+form.package.name.label: Name
+form.package.color.label: Color (click to select)
+form.package.enter_details: Show/hide details
+form.package.description.label: Description for the customer
+form.package.maxWeight.help: (Not used elsewhere in the platform yet)
+form.package.average_volume_units.label: Average volume units (VU)
+form.package.max_volume_units.label: Max volume units (VU)
+form.package.average_estimation: Estimated to 75% of max if not set
+form.package.max_volume_units: This value will be used to calculate prices based on volume
+form.package.average_weight.label: Average weight (kg)
+form.package.max_weight.label: Max weight (kg)
+form.package.tags.label: Tags to apply automatically to tasks
+form.package.shortCode.label: 2 letter code
+form.package.shortCode.help: Limited to 2 characters
+form.package.volume_units.label: Volume unit
+form.reusable_packaging.name.label: Name
+form.reusable_packaging.is_tracked.label: Tracking enabled
+form.reusable_packaging.price.label: Price
+form.reusable_packaging.on_hand.label: Stock
+form.deposit_refund_settings.deposit_refund_optin.label: Deposit-refund system is
+  optional
+form.deposit_refund_settings.deposit_refund_optin.help: When the deposit-refund system
+  is optional, will be able to choose whether or not he or she wants the packagings.
+  When it is mandatory, the packagings will be added to the order total automatically.
+form.new_order.variant_name.label: Product name
+form.new_order.variant_name.help: The name that will appear in the order summary and
+  invoice
+form.new_order.variant_price.label: Price including VAT
+form.customize.about_us_enabled.label: Enable about us page
+form.customize.about_us.label: About us page content
+form.customize.motto.label: Motto
+form.customize.motto.help: This will be displayed on the homepage
+form.customize.custom_legal_enabled.label: Enable custom legal notice
+form.customize.custom_legal.label: Custom legal notice page content
+form.customize.custom_terms_enabled.label: Enable custom terms & conditions
+form.customize.custom_terms.label: Custom terms & conditions page content
+form.customize.custom_privacy_enabled.label: Enable custom privacy policy
+form.customize.custom_privacy.label: Custom privacy policy page content
+form.customize.custom_banner.label: Custom banner
+form.customize.custom_banner.help: "Accepted formats: SVG (repeatable pattern), JPG or PNG (full background image)"
+form.customize.banner_background_image.label: Banner background image (JPG/PNG)
+promotion_coupon.used.label: Number of uses
+product_option.strategy.free: Free
+product_option.strategy.option_value: Custom price
+roles.ROLE_ADMIN: Administrator
+roles.ROLE_DISPATCHER: Dispatcher
+roles.ROLE_COURIER: Courier
+roles.ROLE_RESTAURANT: Restaurant
+roles.ROLE_STORE: Store
+roles.ROLE_USER: User
+user.edit.roles.help: Configure the permissions of this user
+user.edit.enabled.label: Enabled
+user.edit.enabled.help: A deactivated user will be logged out and can't login back
+  on the platform.
+user.edit.disabled.label: Disabled
+user.profile.familyName: Family name
+user.profile.givenName: Given name
+roles.ROLE_ADMIN.help: "Administrator: Full access to all features\n"
+roles.ROLE_DISPATCHER.help: "Dispatcher: Full access on tasks\n"
+roles.ROLE_COURIER.help: "Courier: view waiting tasks, modify assigned tasks…\n"
+roles.ROLE_RESTAURANT.help: 'Restaurant owner: manage assigned restaurants, manage
+  orders…'
+roles.ROLE_STORE.help: 'Store owner: manage assigned stores, manage deliveries…'
+stores.manage: Manage
+stores.settings: Settings
+stores.createNewDelivery: Create new delivery
+stores.createNewOrder: Create new order
+stores.users: Users
+stores.pricing_rule_set: Pricing
+stores.api_keys: API keys
+stores.deliveries: Deliveries
+stores.deliveries.heading: 'Delivery %delivery_id% - %delivery_distance%'
+stores.deliveries.heading2: 'Delivery %delivery_id%'
+stores.deliveries.task_unassigned: Unassigned
+stores.deliveries.bookmarks: Saved orders
+stores.deliveries.bookmarks.empty_message: Bookmark orders on the Delivery page to find them easily later
+stores.deliveries.bookmarks.remove: Remove from saved orders
+stores.deliveries.bookmarks.confirm: 'Do you confirm the deletion of %number% from saved orders?'
+stores.deliveries.bookmarks.error: Could not delete the bookmark
+stores.metrics.orders: Orders
+stores.metrics.yesterday: Yesterday
+stores.metrics.last_days: 'Last %count% days'
+stores.metrics.breakdown: Day by day
+stores.metrics.day: Day
+stores.metrics.total: Total
+stores.orders: Orders
+stores.addresses: Addresses
+stores.recurrence_rules: Recurrence rules
+stores.recurrence_rules.empty_message: When a recurring order is created, the recurrence rules will appear here
+recurrence_rules.table.repeat: Repeat
+recurrence_rules.table.generate_orders: Generate tasks/orders
+recurrence_rules.table.created_at: Rule created
+recurrence_rules.from_date: "From %date%"
+recurrence_rules.until_date: "Until %date%"
+recurrence_rules.inactive: Not active today
+recurrence_rule.price.missing: The delivery price could not be calculated. Please check the pricing.
+recurrence_rule.legacy: Use dispatch dashboard to remove this rule
+meta.title: Delivery platform for worker-owned business
+admin.settings.missing_mandatory_settings: "Mandatory settings are missing.\nGo to\
+  \ <a href=\"%settings_url%\">settings page</a> to configure them.\n"
+admin.settings.foodtech: Food Tech
+admin.settings.package_delivery: Package Delivery
+index.map.tip: Use the map below to find restaurants
+index.banner: Delicious meals delivered to your home.
+index.our_restaurants: Our restaurants
+index.view_all_restaurants: View all restaurants
+index.our_shops: Our shops
+index.view_all_shops: View all shops
+adminDashboard.statistics: Statistics
+adminDashboard.activity.title: Activity
+activity.task.created: "@%owner% created task #task/%aggregate_id%\n"
+activity.task.assigned: "@%owner% assigned task #task/%aggregate_id%\n"
+activity.task.unassigned: "@%owner% unassigned task #task/%aggregate_id%\n"
+activity.task.started: "@%owner% started task #task/%aggregate_id%\n"
+activity.task.done: "@%owner% completed task #task/%aggregate_id%\n"
+activity.task.failed: "@%owner% could not complete task #task/%aggregate_id%\n"
+activity.task.cancelled: "@%owner% has cancelled task #task/%aggregate_id%\n"
+activity.order.created: "Order #order/%aggregate_id% has been created by @%owner%\n"
+activity.order.accepted: "Order #order/%aggregate_id% has been accepted\n"
+activity.order.refused: "Order #order/%aggregate_id% has been refused\n"
+activity.order.picked: "@%owner% has picked order #order/%aggregate_id%\n"
+activity.order.dropped: "@%owner% has dropped order #order/%aggregate_id%\n"
+activity.order.fulfilled: "Order #order/#%aggregate_id% is fulfilled\n"
+activity.order.cancelled: "Order #order/#%aggregate_id% is cancelled\n"
+activity.order.delayed: "Order #order/#%aggregate_id% has been delayed\n"
+activity.order.updated: "Order #order/%aggregate_id% has been updated\n"
+activity.task.updated: "@%owner% updated task #task/%aggregate_id%\n"
+activity.order.price_updated: "@%owner% changed the price of order #order/%aggregate_id% from %old_price% to %new_price%\n"
+activity.order.state_changed: "Order #order/%aggregate_id% is now %state%\n"
+activity.order.checkout_failed: "Checkout of order #order/%aggregate_id% has failed\n"
+activity.order.preparation_started: "Preparation of order #order/%aggregate_id% has started\n"
+activity.order.preparation_finished: "Preparation of order #order/%aggregate_id% is finished\n"
+activity.task.restored: "@%owner% has restored task #task/%aggregate_id%\n"
+activity.task.scanned: "@%owner% scanned the barcode of task #task/%aggregate_id%\n"
+activity.task.incident-reported: "@%owner% reported an incident on task #task/%aggregate_id%%reason%\n"
+incident.reason.PRICE_REVIEW_NEEDED: Price needs review
+incident.reason.REFUND_NEEDED: Refund needed
+incident.reason.ADDRESS_REVIEW_NEEDED: Address needs review
+incident.reason.STORE_UNAVAILABLE: Store unavailable
+incident.reason.DELIVERY_DELAYS: Delivery delays
+transporter.address_review.title: "Address to review: %address%"
+transporter.address_review.not_found: "No result for the address \"%address%\" sent by the transporter."
+transporter.address_review.out_of_range: "The address \"%address%\" was located at \"%found%\", outside of the instance area."
+activity.order.restored: "Order #order/%aggregate_id% has been restored"
+embed.delivery.summary: "You have requested a delivery on <strong>%dropoff_date%</strong>\
+  \ at the following address: <strong>%dropoff_address%</strong> <br> We calculated\
+  \ a distance of <strong>%distance% kilometers</strong>. <br> The delivery price\
+  \ is <strong>%total_excluding_tax% (excl. VAT); </strong> %total_including_tax%\
+  \ (incl. VAT). <br><br>If any of the above details are incorrect, please change\
+  \ them by clicking the 'Edit' button. "
+embed.delivery.submit.help: Click to book the delivery.
+embed.delivery.confirm_message: Your delivery order has been placed and you will receive
+  a summary email shortly. We'll check your order and send a confirmation email as
+  soon as possible.
+pagination.previous: Previous
+pagination.next: Next
+basics.view: View
+basics.more: More
+basics.save: Save
+basics.next: Next
+basics.continue: Continue
+basics.powered_by: Powered by <a href="https://coopcycle.org">CoopCycle</a>
+basics.add: Add
+basics.edit: Edit
+basics.editing: Editing
+basics.pause: Pause
+basics.resume: Resume
+basics.delete: Delete
+basics.cancel: Cancel
+basics.clone: Clone
+basics.open: Open
+basics.tomorrow: Tomorrow
+basics.price: Price
+basics.tax_category: VAT
+basics.export: Export
+basics.import: Import
+basics.name: Name
+basics.description: Description
+basics.today: Today
+basics.are_you_sure: Are you sure?
+basics.no_entries: No element yet
+basics.created_at: Created at %date%
+basics.updated_at: Updated at %date%
+basics.last_updated: Last updated %time%
+basics.date_range: From %start% to %end%
+basics.total_including_tax: Total including all taxes
+basics.platform_fees: Platform fees
+basics.net_income: Net income
+basics.send_invitation: Send an invitation
+basics.send_invitation.confirm: Your invitation has been sent! You can now edit the
+  settings of the new user.
+basics.send_invitation.invitated_user_after_password_confirmation: Your account
+  has been created,
+  please check your <a target="_blank" href="%restaurantEditUrl%">personal information</a>
+basics.configure: Configure
+basics.select_all: Select all
+basics.delete_selected: Delete selected
+basics.address: Address
+profile.password.change: Change your password
+authentication.forgot_password: Forgot password?
+authentication.not_registered_yet: Not registered yet?
+authentication.create_account: Create your account
+authentication.already_registered: Already registered?
+authentication.unsubscribe: You can easily unsubscribe at any time via the unsubscribe links in each of our emails
+authentication.sign_in: Sign in
+authentication.choose_password: Choose your password
+maintenance.text: Site under maintenance - We will be back soon
+api_apps.breadcrumb: API clients
+api_apps.created.message: The client has been added. Use the credentials below to
+  authenticate.
+promotions.breadcrumb: Promotions
+promotions.breadcrumb.new_credit_note: New credit note
+promotions.heading.free_delivery: Free delivery
+promotions.heading.free_delivery.help: Create promotion coupons to offer delivery
+promotions.heading.credit_note: Credit notes
+promotions.heading.credit_note.help: Create unique credit notes for customers
+promotions.promotion_coupon.success: Your coupon code %code% has been taken into account
+promotions.add_free_delivery_coupon: Add a promotion coupon « free delivery »
+promotions.create_credit_note_coupon: Add a credit note
+delivery.table.heading.summary: Summary
+delivery.table.heading.courier: Courier
+delivery.table.heading.order: Order
+delivery.table.heading.owner: Owner
+delivery.table.heading.external_reference: External reference
+delivery.barcodes.show: View barcodes
+search.users: Search a user…
+search.orders: Search an order (number, customer email…)
+allergens.CEREALS_CONTAINING_GLUTEN: Cereals containing gluten
+allergens.CRUSTACEANS: Crustaceans
+allergens.EGGS: Eggs
+allergens.FISH: Fish
+allergens.PEANUTS: Peanuts
+allergens.SOYBEANS: Soybeans
+allergens.MILK: Milk
+allergens.NUTS: Tree nuts
+allergens.CELERY: Celery
+allergens.MUSTARD: Mustard
+allergens.SESAME_SEEDS: Sesame seeds
+allergens.SULPHUR_DIOXIDE_SULPHITES: Sulphur dioxide and sulphites
+allergens.LUPIN: Lupin
+allergens.MOLLUSCS: Molluscs
+restricted_diets.DIABETIC_DIET: Diabetic
+restricted_diets.GLUTEN_FREE_DIET: Gluten free
+restricted_diets.HALAL_DIET: Halal
+restricted_diets.HINDU_DIET: Hindu
+restricted_diets.KOSHER_DIET: Kosher
+restricted_diets.LOW_CALORIE_DIET: Low calorie
+restricted_diets.LOW_FAT_DIET: Low fat
+restricted_diets.LOW_LACTOSE_DIET: Low lactose
+restricted_diets.LOW_SALT_DIET: Low salt
+restricted_diets.VEGAN_DIET: Vegan
+restricted_diets.VEGETARIAN_DIET: Vegetarian
+restricted_diets.EGG_FREE_DIET: Egg free
+time_slot.human_readable: '%day% between %start% and %end%'
+time_range: between %start% and %end%
+time_range.same_day: '[Today] [%range%]'
+time_range.next_day: '[Tomorrow] [%range%]'
+time_range.last_day: '[Yesterday] [%range%]'
+time_range.same_else: '[On] LL [%range%]'
+resend_confirmation_email.disclaimer: If you have not received the confirmation email,
+  click on the button.
+sylius.ui.code: Code
+sylius.form.promotion_coupon.per_customer_usage_limit: Per customer usage limit
+deliveries.sort.newest: Newest first
+deliveries.sort.oldest: Oldest first
+deliveries.filter.clear: Show all
+deliveries.section.upcoming: Upcoming
+deliveries.section.past: Past
+deliveries.section.truncated: Only the first %count% are shown, use the filters above to narrow down the list.
+orders.new: New order
+orders.duplicate: Duplicate an order
+basics.copy: Copy
+orders.payment_link.send_by_email: Send payment link by email
+orders.payment_link.sent: Email sent successfully
+orders.payment_refunded: Payment refunded successfully
+form.min_max.lower.label: Min. number
+form.min_max.upper.label: Max. number
+form.min_max.infinity.label: No maximum
+form.local_business.iso_code.fr.siret: SIRET number
+form.local_business.iso_code.fr.vat_number: VAT number
+form.local_business.iso_code.fr.rcs_number: RCS number
+form.local_business.iso_code.ar.cuit: CUIT/CUIL number
+receipt.title: 'Receipt of your order #%number%'
+receipt.line_item.name: Product
+receipt.line_item.unit_price: Unit price
+receipt.line_item.quantity: Quantity
+receipt.line_item.tax_total: VAT
+receipt.line_item.total: Total
+receipt.footer_item.total_products: 'Total products (incl. VAT)'
+receipt.footer_item.total_services: 'Total services (incl. VAT)'
+receipt.footer_item.total_excl_tax: Total (excl. VAT)
+receipt.footer_item.total_incl_tax: Total (incl. VAT)
+receipt.total: Total (incl. VAT)
+receipt.billing_details: Order paid by %payment_method% on %date%
+receipt.emitter_details: Order at restaurant <strong>%restaurant_name%</strong>
+receipt.emitter_details_delivery: Delivery ordered from <strong>%name%</strong>
+receipt.customer.name: 'Name:'
+receipt.customer.email: 'Email:'
+receipt.customer.phone: 'Phone:'
+receipt.customer.payment_method: 'Payment method:'
+delivery.import.success_message: Your file was successfully processed, %count% deliveries
+  have been created
+form.delivery_import.file.label: File
+form.delivery_import.store.label: Store
+basics.view_example: View example
+profile.loopeat.connect: Connect my %name% account
+profile.loopeat.connected: '%name% account connected'
+profile.loopeat.disconnect: Disconnect %name%
+basics.free: free
+task.receipt.greeting: Dear customer,
+task.receipt.message: Hereby we confirm that we have delivered your parcel at <strong>%address%</strong>
+  on <strong>%date%</strong>
+task.receipt.received_by: The parcel was received by <strong>%name%</strong>
+task.receipt.attached_images: Attached images
+task.receipt.reference: 'Reference: <strong>%ref%</strong>'
+pod.title: Waybill
+pod.completed_at: on %date%
+pod.client_file_number: Client file no.
+pod.receipt_number: Receipt no.
+pod.shipper_references: Shipper reference
+pod.consignee_orders: Consignee order no.
+pod.sender: Sender
+pod.shipper: Shipper
+pod.consignee: Consignee
+pod.delivery_instructions: Delivery instructions
+pod.handling_units: Number of UMs
+pod.packages: Number of packages
+pod.returnables: Number of returnables
+pod.gross_weight: Gross weight (kg)
+pod.volume: Volume (m³)
+pod.nature_of_goods: Nature of goods
+pod.dangerous_goods: Dangerous goods (ADR)
+pod.dangerous_goods.class: class %class%
+pod.dangerous_goods.packing_group: PG %group%
+pod.cash_on_delivery: Cash on delivery
+pod.bl_number: B/L no.
+pod.no: No
+pod.reservations: Any reservation for missing or damaged goods must be precise and confirmed within three days by registered letter with acknowledgement of receipt (art. L. 133-3 of the French Commercial Code).
+pod.signatory: 'Signatory: %name%'
+pod.signature: Signature
+pod.no_signature: No signature
+pod.photos: Photos
+pod.photo: Photo
+pod.legal: Reconstituted waybill serving as proof (art. 1366 and 1367 of the French Civil Code)
+basics.hours: '%count% hour|%count% hours'
+basics.days: '%count% day|%count% days'
+basics.weeks: '%count% week|%count% weeks'
+basics.months: '%count% month|%count% months'
+basics.none: None
+basics.yes: Yes
+basics.no: No
+order.export.heading.restaurant_name: Restaurant
+order.export.heading.order_number: Order number
+order.export.heading.fulfillment_method: Fulfillment
+order.export.heading.completed_at: Completed at
+order.export.heading.total_products_excl_tax: Total products (excl. VAT)
+order.export.heading.total_products_incl_tax: Total products (incl. VAT)
+order.export.heading.delivery_fee: Delivery fee
+order.export.heading.packaging_fee: Packaging
+order.export.heading.tip: Tip
+order.export.heading.total_incl_tax: Total (incl. VAT)
+order.export.heading.stripe_fee: Stripe fee
+order.export.heading.platform_fee: Platform fee
+order.export.heading.net_revenue: Net revenue
+order.export.heading.completed_by: Completed by
+order.export.heading.refund_total: Refunds
+order.export.heading.incident_adjustments: Incident adjustments
+order.export.heading.incidents: Incidents
+order.export.heading.payment_gateway: Payment gateway
+order.export.empty: There are no orders to export
+form.order_export.messenger.label: Add column with messenger who completed the order
+basics.show: Show
+basics.hide: Hide
+basics.show_more: '+%count% more'
+basics.show_less: Show less
+food_establishment.BAKERY: Bakery
+food_establishment.BAR_OR_PUB: Bar or pub
+food_establishment.BREWERY: Brewery
+food_establishment.CAFE_OR_COFFEE_SHOP: Café or coffee shop
+food_establishment.DISTILLERY: Distillery
+food_establishment.FAST_FOOD_RESTAURANT: Fast-food restaurant
+food_establishment.ICE_CREAM_SHOP: Ice-cream shop
+food_establishment.RESTAURANT: Restaurant
+food_establishment.WINERY: Winery
+store.AUTO_PARTS_STORE: Auto parts store
+store.BIKE_STORE: Bike store
+store.BOOK_STORE: Book store
+store.CLOTHING_STORE: Clothing store
+store.COMPUTER_STORE: Computer store
+store.CONVENIENCE_STORE: Convenience store
+store.DEPARTMENT_STORE: Department store
+store.ELECTRONIC_STORE: Electronics store
+store.FLORIST: Florist
+store.FURNITURE_STORE: Furniture store
+store.GARDEN_STORE: Garden store
+store.GROCERY_STORE: Grocery store
+store.HARDWARE_STORE: Hardware store
+store.HOBBY_SHOP: Hobby shop
+store.HOME_GOODS_STORE: Home goods store
+store.JEWELRY_STORE: Jewelry store
+store.LIQUOR_STORE: Liquor store
+store.MENS_CLOTHING_STORE: Mens clothing store
+store.MOBILE_PHONE_STORE: Mobile phone store
+store.MOVIE_RENTAL_STORE: Movie rental store
+store.MUSIC_STORE: Music store
+store.OFFICE_EQUIPMENT_STORE: Office equipment store
+store.OUTLET_STORE: Outlet store
+store.PAWN_SHOP: Pawn shop
+store.PET_STORE: Pet store
+store.SHOE_STORE: Shoe store
+store.SPORTING_GOODS_STORE: Sporting goods store
+store.TIRE_SHOP: Tire shop
+store.TOY_STORE: Toy store
+store.WHOLESALE_STORE: Wholesale store
+store.PHARMACY: Pharmacy
+form.local_business_type.food_establishment: Food establishment
+form.local_business_type.store: Store
+form.local_business_type.label: Type of business
+form.local_business_type.help: The types are using the <a href="https://schema.org/">schema.org</a>
+  vocabulary for <a href="https://schema.org/FoodEstablishment">food establishments</a>
+  and <a href="https://schema.org/Store">stores</a>
+restaurant_promotion.disclaimer: Your margin will be diminished by the amount
+  of the delivery fees. This will <strong>not diminish</strong> the fees perceived
+  by the platform.
+form.offer_delivery.coupon_code.error.exists: This code already exists
+form.offer_delivery.coupon_code.help: It is your responsibility to communicate this
+  code to the customer, either personally or via social networks
+users.all: All users
+users.couriers: Couriers
+users.restaurant_owners: Restaurant owners
+users.store_owners: Store owners
+users.administrators: Administrators
+users.dispatchers: Dispatchers
+users.sort.alphabetically: Alphabetically
+users.sort.newest: Registered recently
+sms.simple: |
+  Hello,
+  Our messenger is on its way to %address%.
+sms.with_tracking: |
+  Hello,
+  Our messenger is on its way to %address%.
+  Track it on %link%
+basics.close: Close
+fulfillment_method.delivery: Delivery
+fulfillment_method.collection: Collection
+basics.allow_edit: Allow editing
+form.price_with_tax.tax_excl.label: Price (tax excl.)
+form.price_with_tax.tax_incl.label: Price (tax incl.)
+confirm.deposit_refund_enabled: The deposit-refund system is enabled, you can now
+  <a href="%url%">configure the packagings</a>.
+info.deposit_refund: Each entry in the list below represents a type of packaging (small,
+  large…). Once the packagings have been created, you can configure them for each
+  product.
+form.receipt.billing_address.label: Billing address
+form.receipt.billing_address.help: If you want to use a different address for billing,
+  enter it here
+promotion_rule.is_restaurant: Restaurant is %restaurant%
+promotion_rule.is_customer: Customer is %username%
+order.refund.total_amount: This order was refunded by an amount of %amount%
+spreadsheet.download_example: Download an example spreadsheet
+nav.about_us: About us
+basics.tax_incl: Tax incl.
+basics.tax_excl: Tax excl.
+basics.kilos: Kilos
+form.product_tax_category_choice.placeholder: Choose a tax category
+form.package_with_quantity.package.placeholder: Choose a type of package
+form.time_slot.same_day_cutoff.label: Same day cutoff
+form.time_slot.same_day_cutoff.help: For example of your select 11:00, choices on
+  the same day won't be displayed after 11:00
+form:
+  restaurant:
+    name:
+      label: Restaurant name
+    contact_referent:
+      label: Contact person for the restaurant
+    b2b:
+      label: Would you like to propose special offers for companies?
+refund.list.amount: Refunded amount
+refund.list.liable_party: Liable party
+refund.list.comments: Comments
+refund.list.debit_total: Total amount due by the platform to the business
+refund.list.refunded_at: Refunded at
+refund.list.disclaimer.admin: "When the platform is responsible for the incident,\
+  \ it means the platform owes the merchant the amount of the refund, because the\
+  \ merchant actually refunded the customer."
+form.time_slot.choices.error.empty: The list of choices cannot be empty
+form.attach_to_org.modal.title: Attach to store
+loopeat.oauth_connect.success: '%name% account connected successfully!'
+loopeat.oauth_redirect.warning: You will be redirected to the LoopEat website to login
+  or create your account
+loopeat.how_it_works.title: |
+  Your restaurant is part of the « %name% » network: enjoy takeout or delivery in reusable boxes. You can disable this option at any time in your order basket.
+loopeat.how_it_works.step_1.title: I sign up
+loopeat.how_it_works.step_1.text: Sign up on %name% when finalizing your order.
+loopeat.how_it_works.step_2.title: I pay my first deposit
+loopeat.how_it_works.step_2.text: Credit your wallet to borrow your first reusable boxes.
+loopeat.how_it_works.step_3.title: I order
+loopeat.how_it_works.step_3.text: Get delivered in reusable boxes.
+loopeat.how_it_works.step_4.title: I return my boxes
+loopeat.how_it_works.step_4.text: Return your boxes with your next order and get the deposit back in your wallet.
+loopeat.manage_modal.title: I settle my deposit %name%
+loopeat.manage_modal.text: You can settle the deposit with an amount to be charged to your wallet or by returning your reusable boxes.
+loopeat.task_comments.returns: Attention, you need to collect boxes from the customer
+authentication.register_benefits: Register for a faster checkout experience. You will
+  also be able to find your previous orders history.
+form.checkout_address.telephone.help: To contact you in case of a problem
+guest_checkout.user_with_same_email_exists: An account with the same email already
+  exists. Please log in to continue, or use another email to order without creating
+  an account.
+guest_checkout.use_another_email: Use another email
+restaurant.form.section.embed: Embed
+restaurant.embed.disclaimer: You can embed the checkout directly on your website.
+  Follow the instructions below to get started.
+restaurant.embed.step_1: 'Add the <code>coopcycle.js</code> script to your page'
+restaurant.embed.step_2: 'Add the <code>data-coopcycle-embed="%url%"</code> to a clickable
+  HTML element'
+restaurant.embed.greeting: That's all! Now when visitors click on the button, it opens
+  a window directly on your website.
+form.settings.guest_checkout_enabled.label: Enable guest checkout
+form.settings.new_shop_days.label: New shop window (days)
+form.settings.new_shop_days.help: Number of days after creation during which a shop is considered new
+order.list.reorder: Reorder
+homepage.form.title: Do you need something delivered?
+homepage.form.content: "<strong>%brand_name%</strong> is operating local and non polluting\
+  \ on-demand bike delivery services. Ship a single package, or fulfill recuring shipping\
+  \ for your business."
+promotion_action.percentage_discount: '%percentage% discount'
+promotion_action.delivery_percentage_discount: '%percentage% discount on delivery
+  fees'
+promotion_action.fixed_discount: '%amount% discount'
+order.list.summary.hub.text: Order at hub %name%
+index.view_all_merchants: View all merchants
+form.hub.restaurants.label: List of merchants
+basics.search: Search…
+basics.enabled: Enabled
+form.option_value.value.placeholder: e.g. fries, salad…
+form.customize.order_confirm_enabled.label: Show a custom order confirmation message
+form.customize.order_confirm.label: This message will appear on the order confirmation page
+order.hub.sub_total.disclaimer: This order has been placed with several merchants. The "%column%" column shows the amount that corresponds to your products (%amount%).
+profile.dashboard_suggest: Looking to manage your orders & your deliveries? <a href="%link%">Discover your new dashboard</a> ✨
+form.fulfillment_method.pre_ordering_allowed.label: Allow pre-ordering
+form.fulfillment_method.pre_ordering_allowed.help: If you uncheck this box, customers will only be allowed to place same-day orders.
+form.fulfillment_method.options.range_duration.label: Range duration
+ordering_delay.admin_reminder: You have configured a global pickup delay for foodtech orders
+foodtech.dashboard.title: Dashboard
+notifications.empty: No notifications
+notifications.tap_to_open: Tap to open
+notifications.delivery_created: A delivery to be picked up %date% has been created
+notifications.deliveries_created: '%count% deliveries to be picked up %date% have been created'
+notifications.deliveries_created.no_date: '%count% deliveries have been created'
+notifications.delivery_updated: 'The delivery to be picked up %date% has been modified by %store%'
+notifications.delivery_cancelled: 'The delivery to be picked up %date% has been cancelled by %store%'
+notifications.delivery_changed.order: 'Order %number%'
+notifications.tasks_changed: Tasks for %date% changed!
+notifications.tasks_changed_today: Your tasks for today have been updated
+notifications.shifts.assigned: You have been assigned a shift on %date%
+notifications.shifts.week_assigned: Your shifts for the week of %date% have been published
+notifications.shifts.waitlist_promoted: A spot opened up — you are now assigned to a shift on %date%
+notifications.shifts.schedule_published: Your schedule for the week of %date% has been published
+shifts.calendar.break: 'Break: %minutes% min'
+payroll.export.username: Username
+payroll.export.name: Name
+payroll.export.planned_hours: Planned hours
+payroll.export.worked_hours: Worked hours
+payroll.export.overtime_hours: Overtime hours
+payroll.export.holiday_days: Holiday days
+notifications.holiday_request.approved: Your holiday request from %start% to %end% has been approved
+notifications.holiday_request.rejected: Your holiday request from %start% to %end% has been rejected
+notifications.restaurant.new_order: New order to accept
+notifications.restaurant.accepted_order: New order
+notifications.messenger_approaching: Hey %customer%! Our messenger %messenger% is
+  nearly with you. Get ready!
+form.settings.notifications.title: Notifications
+form.settings.notifications.order.created: Order created
+form.settings.notifications.order.updated: Order updated
+form.settings.notifications.order.accepted: Order accepted
+form.settings.notifications.order.refused: Order refused
+form.settings.notifications.order.delayed: Order deyaled
+form.settings.notifications.order.cancelled: Order cancelled
+form.settings.notifications.order.picked: Order picked
+form.settings.notifications.order.dropped: Order dropped
+form.settings.notifications.order.fulfilled: Order fulfilled
+form.settings.notifications.task.created: Task created
+form.settings.notifications.task.updated: Task updated
+form.settings.notifications.task.assigned: Task assigned
+form.settings.notifications.task.unassigned: Task unassigned
+form.settings.notifications.task.started: Task started
+form.settings.notifications.task.done: Task done
+form.settings.notifications.task.failed: Task failed
+form.settings.notifications.task.cancelled: Task cancelled
+form.settings.notifications.task.rescheduled: Task rescheduled
+form.settings.notifications.help: When disabling notifications for events below, administrators won't receive emails, nor top bar notifications.
+profile.edenred.connected: Edenred account connected
+profile.edenred.connect: Connect my Edenred account
+edenred.oauth_connect.success: Edenred account connected successfully!
+form.payment.method.name.label: Payment method
+order.export.heading.promotions: Promotions
+stores.address_book: Address book
+store.form.section.settings: Settings
+adminDashboard.hubs.title: Hubs
+adminDashboard.hubs.createNew: Create a new hub
+adminDashboard.hubs.help: Hubs allow to group together shops sharing the same pickup address, like a market for example.
+adminDashboard.business_accounts.title: Business accounts
+adminDashboard.business_accounts.createNew: Create a new business account
+form.business_account.businessRestaurantGroup.label: Business restaurant group
+form.business_account.businessRestaurantGroup.placeholder: Choose a business restaurant group
+form.business_account.employees.label: List of employees
+form.business_account.restaurants.add: Add a restaurant
+form.business_account.employees.add: Add an employee
+form.business_account.manager.email.label: Account manager email
+form.business_account.manager.email.help: An invitation email to Coopcycle will be sent
+form.business_account.manager.email_sent.help: Invitation email to Coopcycle has been sent. <a href="#">Click here</a> to resend the email.
+form.business_account.save_and_send_invitation.label: Save and send invitation
+form.business_acount.send_invitation.confirm: Invitation email to Coopcycle has been sent
+form.business_acount.resend_invitation.confirm: Invitation email to Coopcycle has been resent
+form.business_acount.resend_invitation.failed: There has been an error trying to resend the Business Account registration email
+form.business_account.hub.label: Hub
+form.business_account.hub.placeholder: Choose a hub
+adminDashboard.business_restaurant_group_list.title: Business restaurant group list
+adminDashboard.business_restaurant_group.title: Business restaurant group
+adminDashboard.business_restaurant_group.createNew: Create a new business restaurant group
+restaurant.form.edenred_merchant_id.label: Edenred Merchant ID
+restaurant.form.edenred_merchant_id.help: Leave empty to disable Edenred
+restaurants.mode.list: View as list
+restaurants.mode.map: View as map
+order.number: 'Your order has number <strong><span class="text-monospace">%number%</span></strong>'
+adminDashboard.stores.help: Create customer accounts
+adminDashboard.pricing.help: Define rules to calculate the price of a delivery
+adminDashboard.embed.help: Create forms to order deliveries
+adminDashboard.time_slots.help: Set up time slots
+adminDashboard.package_sets.help: Configure the types of goods to transport
+adminDashboard.zones.help: Define geographical areas
+adminDashboard.tags.help: Assign tags and colors to tasks
+form.time_slot.preview_title: Time slot preview
+adminDashboard.api.title: API
+adminDashboard.api.help: Allow to create deliveries programmatically
+checkout.suggestions.continue_shopping_hub: You can continue shopping in other shops of <strong>%name%</strong>
+hub.disclaimer: Order from multiple shops, and we'll deliver everything at once!
+form.adress_book.remember_address: Remember this address
+restaurant.list.tags.zerowaste: Zero waste
+homepage.zerowaste: Discover our zero waste restaurants!
+restaurant.stats.view_simple: Simple view
+restaurant.stats.view_detailed: Detailed view
+form.items_total_promotion.items_total.label: Above items total
+form.items_total_promotion.fixed_discount_amount.label: Apply a discount of
+adminDashboard.metrics.title: Metrics
+restaurants.meal_vouchers_transactions.disclaimer: This page lists all the orders paid with meal vouchers, in part or in full.
+  For these orders, all the money has been collected by the restaurant.
+  You must therefore send an invoice to each restaurant, to claim the commissions due.
+restaurants.meal_vouchers_transactions.amount: Amount paid with Edenred
+restaurants.meal_vouchers_transactions.title: Meal vouchers transactions
+form.product.alcohol.label: This product is an alcoholic beverage
+form.product.alcohol.help: Check this box only if this product is an alcoholic beverage, like a bottle of wine.
+form.product.weight.label: Weight
+form.product.weight.help: Optional. Used to calculate the delivery price when the pricing rules are based on weight.
+form.checkout_address.reusable_packaging_vytal_enabled.label: I want to use Vytal containers
+vytal.code.disclaimer: Open the Vytal app, generate a delivery token, then enter it below. <a href="https://www.vytal.org/bestellen" target="_blank">Learn more</a>
+restaurant.form.section.vytal: Vytal
+restaurant.form.vytal_enabled.label: Enable Vytal deposit-refund system
+form.settings.addresses.title: Addresses
+form.settings.autocomplete_provider.label: Suggestions provider
+form.settings.google_api_key_custom.label: Google API Key
+form.settings.geocoding_provider.label: Geocoding provider
+form.settings.geocoding_provider.help: Used by the API and when importing spreadsheets
+products.on_demand_delivery.name: On demand delivery
+index.view_all: View all
+order.adjustment_type.reusable_packaging.loopeat: LoopEat processing fee
+order.adjustment_type.reusable_packaging.loopeat.help: This fee covers washing, restaurant restocking and the purchase of reusable cloth bags
+promotion_rule.is_items_total_above: The items total is above %amount%
+form.store_type.multi_drop_enabled.label: Enable multiple dropoffs
+form.store_type.multi_drop_enabled.help: Allow users to add additional dropoffs when creating a delivery
+api_apps.regenerate_secret: Renew secret key
+api_apps.regenerate_secret_warning: Any apps using this API endpoint with the previous secret will stop working.
+restaurant.form.cash_on_delivery_enabled.label: Enable cash on delivery
+restaurant.form.cash_on_delivery_enabled.help: This will allow customers to pay with cash on delivery. Use with caution.
+restaurant.form.tags.label: Tags to apply automatically to tasks
+restaurant.form.tags.help: These tags are added to the tasks of the orders of this restaurant.
+store.form.cash_on_delivery_enabled.label: Enable cash on delivery
+store.form.cash_on_delivery_enabled.help: This will allow customers to pay with cash on delivery. Use with caution.
+form.api_app.type.label: API authentication mechanism
+form.api_app.type.oauth.label: OAuth - for WordPress
+form.api_app.type.api_key.label: API Key - for Urbantz
+form.settings.mercadopago.client_secret.label: Client Secret
+localBusiness.form.business_address.help: This address will be used in receipts
+form.local_business.mercadopago.connected: Connected
+restaurant.form.section.en_boite_le_plat: En Boîte Le Plat
+restaurant.form.en_boite_le_plat_enabled.label: Enable En Boîte Le Plat deposit-refund system
+restaurant.form.zelty_api_key: Zelty API key
+restaurant.form.zelty_api_key.help: 'Activate the CoopCycle app on the <a href="https://bo.zelty.fr/marketplace/coopcycle/status" target="_blank">Zelty Marketplace</a> to obtain your API key.'
+restaurant.form.zelty_delivery_fee_dish: Delivery fee dish
+restaurant.form.zelty_transaction_method: Payment method
+restaurant.form.zelty_transaction_method.help: 'The Zelty transaction method the order''s payment is recorded under. Defaults to "CB".'
+restaurant.form.zelty_api_log: API log
+restaurant.form.zelty.no_catalog: 'Zelty is connected. Next step: import a catalog,
+  either by pulling one from Zelty or by asking the restaurant to push it from their
+  Zelty back-office.'
+restaurant.form.zelty.catalog_not_active: 'The catalog imported from Zelty (« %menu%
+  ») is not the menu currently shown to customers. As long as another menu is active,
+  orders are not sent to Zelty.'
+restaurant.form.zelty.go_to_catalogs: Go to catalogs
+restaurant.form.zelty_delivery_fee_dish.placeholder: 'None (delivery fee not sent to Zelty)'
+form.checkout_address.reusable_packaging_en_boite_le_plat_enabled.label: 'I want <a href="%url%" target="_blank">En Boîte Le Plat</a> reusable containers.'
+order.cart.donation: Donation
+order.cart.donation.disclaimer: We offer you to donate %percentage% of the revenue from your order to one of our partner associations. You will not pay more.
+form.delivery.arbitrary_price.label: Define the price manually
+form.delivery.bookmark.label: Add to Saved orders
+form.store_type.time_slots.label: Time slots
+form.store_type.time_slots.set_as_default: Set as default time slot
+form.store_type.defaultCourier.label: Default courier
+form.store_type.defaultCourier.placeholder: None
+form.store_type.defaultCourier.help: Orders placed for this store will be automatically assigned to this courier
+homepage.featured: Featured
+homepage.exclusive: Exclusives
+homepage.shops.new: New shops
+homepage.edenred: Edenred
+users.disabled: Disabled
+shops.filters.clear_all: Clear all
+shops.filters.title.types: Types
+shops.filters.title.categories: Categories
+shops.filters.title.cuisines: Cuisines
+shops.filters.title: Filters
+form.local_business.mercadopago.remove.connection: Remove connection with Mercadopago
+form.local_business.mercadopago.remove.connection.success: Mercadopago connection removed successfully
+form.vehicle.volume_units.label: Volume units
+form.vehicle.max_weight.label: Maximum weight (kg)
+vehicles.breadcrumb: Vehicles
+vehicles.breadcrumb.help: Define fleet of vehicles
+warehouses.breadcrumb: Warehouses
+warehouses.breadcrumb.help: Define warehouses
+form.task_export.dv4cul.label: Export using DV4CUL format
+adminDashboard.integrations.title: Integrations
+adminDashboard.integrations.help: Allow to configure the constraints of an integration
+integrations.breadcrumb: Integrations
+form.integration.name.label: Integration name
+form.integration.store.label: Store
+form.integration.zone.label: Zona
+form.integration.maxWeight.label: Maximum weight allowed (kg)
+form.integration.maxHeight.label: Maximum height allowed (cm)
+form.integration.maxWidth.label: Maximum width allowed (cm)
+form.integration.maxLength.label: Maximum length allowed (cm)
+form.integration.productTypes.label: Product types allowed
+form.integration.woopitStoreId.label: Woopit store identifier
+integration.created.message: The integration has been created.
+form.task_export.colisactiv.label: Export using ColivActiv format
+form.task_export.colisactiv_all.label: Export using ColivActiv format including all unfinished tasks
+form.task_export.format.label: Export format
+tasks.mark_as_done.has_previous: 'Task #%failed_task% could not be completed because it has a previous task #%previous_task% which must be completed first.'
+import.errors.at.row: Errors at row %row_number%
+import.address.geocode.error: Could not geocode address %failed_address%
+import.time.range.error: Time range "%value%" in %key% is not valid
+import.columns.missing: "The file has no %columns% column, add it and import the file again"
+import.telephone.error: "%key%: \"%value%\" is not a valid phone number"
+import.metadata.error: "%key%: \"%value%\" is not valid, write it as key=value, separated by spaces"
+import.packages.error: "%key%: \"%value%\" is not valid, write it as package=quantity, separated by spaces"
+import.value.too_long: "%key% is longer than %max% characters"
+import.successful.rows: 'Your file was processed and %count% deliveries were created for rows: %rows%'
+import.delivery.price.error.priceCalculation.row: The delivery price could not be calculated for row %row_number%
+import.column_group.pickup: Pickup
+import.column_group.dropoff: Dropoff
+import.column_group.delivery: Delivery
+import.column.pickup.address: Pickup address
+import.column.pickup.address.name: Pickup name
+import.column.pickup.address.description: Pickup address details
+import.column.pickup.address.telephone: Pickup phone number
+import.column.pickup.comments: Pickup comments
+import.column.pickup.timeslot: Pickup time slot
+import.column.pickup.tags: Pickup tags
+import.column.pickup.metadata: Pickup metadata
+import.column.dropoff.address: Dropoff address
+import.column.dropoff.address.name: Dropoff name
+import.column.dropoff.address.description: Dropoff address details
+import.column.dropoff.address.telephone: Dropoff phone number
+import.column.dropoff.comments: Dropoff comments
+import.column.dropoff.timeslot: Dropoff time slot
+import.column.dropoff.packages: Packages
+import.column.dropoff.tags: Dropoff tags
+import.column.dropoff.metadata: Dropoff metadata
+import.column.weight: Weight (kg)
+import.column.tour.name: Tour
+import.column.external_reference: External reference
+import.mapping.title: Match the columns of your file
+import.mapping.help: "Tell us what each column of %filename% holds. We have filled in the ones we recognised, so check them over and set the rest."
+import.mapping.column_in_file: Column in your file
+import.mapping.maps_to: Holds
+import.mapping.row: "Row %number%"
+import.mapping.ignore: "— do not import this column —"
+import.mapping.column.unnamed: "Column %number% (no header)"
+import.unsuccessful.rows: "There were errors and deliveries could not be created for rows: %rows%."
+security.login.remember_me: Remember me
+stores.filters.input.placeholder: "Search by address, name or #id"
+basics.filter: "Filter"
+stores.search.results_for: 'Search results for <mark>%query%</mark>'
+activity.task.rescheduled: "@%owner% has rescheduled task #task/%aggregate_id%\n"
+delivery.failure_reason:
+  default:
+    damaged: "Damaged"
+    lost: "Lost"
+    late: "Late Delivery"
+    incorrect_address: "Incorrect Address"
+    customer_refused: "Customer Refused Delivery"
+    item_missing: "Item Missing"
+    incorrect_item: "Incorrect Item Delivered"
+    bad_weather: "Bad Weather Conditions"
+    vehicle_breakdown: "Vehicle Breakdown"
+    traffic_delays: "Traffic Delays"
+    routing_problems: "Routing Problems"
+    customs_issues: "Customs Clearance Issues"
+    inventory_shortage: "Inventory Shortage"
+    address_unreachable: "Address Unreachable"
+    insufficient_funds: "Insufficient Funds"
+    data_entry_error: "Data Entry Error"
+    packaging_problems: "Packaging Problems"
+    holiday_closure: "Holiday Closure"
+    closed_store: "Closed Store"
+    address_review_needed: "Address Review Needed"
+    not_at_home: "Customer not at home"
+    price_review_needed: "Price Review Needed"
+  transporter:
+    state:
+      aar: "À quai"
+      raq: "Restant à quai"
+      mlv: "En cours de livraison"
+      liv: "Livré"
+      ren: "Refusé"
+      rst: "Destinataire non livré"
+    reason:
+      cfm: "Conforme"
+      ava: "Avarie"
+      mqp: "Réserves pour colis manquant(s)"
+      mqt: "Colis manquant total"
+      ouv: "Colis ouvert"
+      pve: "Poids visiblement erroné"
+      rca: "Réserves pour avaries caractérisées"
+      avi: "Destinataire avisé"
+      cad: "Complément adresse"
+      daf: "Destinatire fermé ou absent"
+      fhb: "Fermeture hebdomadaire"
+      rma: "Réserves pour manquant et avarie"
+      div: "Réserves diverses"
+      nju: "Non justifié"
+      snc: "Refusé non commandé"
+      tar: "Refusé livraison trop tardive"
+      dem: "Destinataire démenagé"
+      dia: "Destinaitaire inconnu à l'adresse"
+      lna: "Livrer à une nouvelle adresse"
+      spd: "Souffrance: Refusé port dû"
+      srb: "Souffrance: Refusé remboursement"
+      pvi: "Prendre rendez-vous"
+adminDashboard.failureSet.title: "Failure Reasons"
+adminDashboard.failureSet.help: "Set the reasons for which your deliveries can fail."
+adminDashboard.failureSet.nofailureSet: "No failure reasons"
+adminDashboard.failureSet.createNew: "Create a new reason"
+adminDashboard.failureSet.settings: "Settings"
+adminDashboard.failureSet.cant_delete_failure_reason_used: "This reason cannot be deleted as it is used in stores."
+form.failure_reason_set.name.label: Name
+form.failure_reason.code.label: Code
+form.failure_reason.description.label: Description
+basics.manage: Manage
+basics.settings: Settings
+form.store_type.failure_reason_set.label: "Failure Reasons"
+form.store_type.failure_reason_set.help: 'Select a list of <a href="%failure_reason_set%">failure reasons</a> to be used in this %entity%.'
+adminDashboard.incidents.title: Incidents
+adminDashboard.incidents.help: "Manage incidents."
+adminDashboard.incidents.docs_path: /en/admin/Incidents/
+adminDashboard.incidents.createNew: Create a new incident
+adminDashboard.incidents.incident.title: 'Incident #%id%'
+adminDashboard.invoicing.title: Invoicing
+adminDashboard.invoicing.docs_path: /en/web/admin/deliveries/invoicing/
+adminDashboard.invoicing.help: "Prepare invoices"
+adminDashboard.invoicing.line_item.order_number: "Order #%number%"
+adminDashboard.invoicing.line_item.product.restaurant_order: "Restaurant order"
+profile.delete_my_account: "Delete my account"
+profile.type_username_to_confirm: "Type your username to confirm the account deletion"
+tags.featured: Featured
+tags.exclusive: Exclusives
+tags.shops.new: New shops
+tags.zero_waste: Zero waste
+delivery.state:
+  pending: 'Pending, To be picked up'
+  in_delivery: 'Picked up, in delivery'
+  delivered: 'Delivered'
+  failed: 'Failed'
+  cancelled: 'Cancelled'
+order.export.heading.payment_method: Payment method
+payment_method:
+  card: Credit card
+  edenred: Edenred
+  edenred+card: Edenred
+  cash_on_delivery: Cash on delivery
+  conecs: Conecs
+  swile: Swile
+  restoflash: Restoflash
+  apple_pay: Apple Pay
+  google_pay: Google Pay
+registration.navigation.title: "Personal account creation"
+registration.info.title: "What is %brandName%?"
+registration.info.text: "On %brandName%, you can order food provided by restaurants near you and delivered by your local cooperative. We are proud to be an ethical alternative to the uberization of our society!"
+registration.info.business.account.attachment: "You will be attached to the business account %businessAccountName%, but you can also command under your name."
+registration.alert.text: "You have been invited to create an account on %brandName% by %invitedBy%."
+registration.alert.business.account.text: "Welcome in CoopCycle - %brandName% ! Please create your business account before making your first order."
+registration.form.title: "Your information"
+registration.step.personal: "Personal information"
+registration.step.company: "Company information"
+registration.step.invitation: "Invite your colleagues"
+registration.flow.next: "Next"
+registration.flow.back: "Back"
+registration.flow.finish: "Finish my registration"
+registration.company.address: "Address"
+registration.company.address.different.for.billing: "Different address for billing"
+registration.company.billing.address: "Billing address"
+registration.step.company.name: "Name of the company"
+registration.step.company.legal_name: "Legal name of the company"
+registration.step.company.vat_number: "VAT number"
+registration.step.invitation.copy.link: "Copy the link below and send it to your colleagues"
+registration.step.invitation.copy.button: "Copy the link"
+registration.step.invitation.link.copied: "Copied"
+registration.confirm.invitation.link.title: "Use this link below to invite colleagues to join"
+error.404: Page not found.
+error.502: The server is over capacity. Please try again later.
+error.504: The server took too much time to respond.
+error.return_to_homepage: Return to homepage
+deliveries.imports: Imported files
+deliveries.importing: The file %filename% is being imported.
+deliveries.imports.created_at: Created at
+deliveries.imports.progress: Progress
+deliveries.imports.cancel: Cancel
+deliveries.imports.cancel_deliveries: "Cancel the deliveries"
+deliveries.imports.see_file: See file
+deliveries.imports.continue_mapping: Match the columns
+deliveries.imports.drop_file: Drop this file
+deliveries.imports.mapping_cancelled: "The import of %filename% was dropped, nothing was imported."
+deliveries.imports.unreadable: "That file could not be read. Please check it and import it again."
+deliveries.imports.error.abandoned: "The import was dropped because the columns of the file were never matched to the fields they hold. Nothing was imported, please import the file again."
+deliveries.imports.see_errored_file: To errors details
+deliveries.imports.error.interrupted: "The import was interrupted by an unexpected error, and no delivery was imported. Please import the file again."
+deliveries.imports.error.stalled: "The import was stopped because it had not made any progress for an unusually long time, most likely because the worker handling it went away. No delivery was imported, please import the file again."
+deliveries.imports.error.rolled_back: "Saving the deliveries failed on this line, and none were imported. Please import the file again."
+business.account.settings.link: Link with my account
+form.business_restaurant_group.restaurants_with_menu: Restaurants with menu
+form.business_restaurant_group.restaurant: Restaurant
+form.business_restaurant_group.menu: Menu
+form.product.business_restaurant_group.price_definition.label: Define prices for Business Restaurant Groups
+form.product.business_restaurant_group.price_definition.placeholder: Please select one
+business_restaurant_group.label: Business restaurant group
+adminDashboard.business_restaurant_groups.title: Business restaurant groups
+navbar.switch_to_business: '%name% account'
+navbar.switch_to_personal: Personal account
+form.settings.company_legal_name.label: "Legal name of the company"
+form.settings.company_legal_name.help: "Please enter the full legal name of the company as it appears on its official documents."
+form.settings.company_legal_id.label: "Company registration number or EIN"
+form.settings.company_legal_id.help: "This number is usually available on the company's official documents, such as invoices or contracts."
+form.settings.on_demand_delivery_product_name.label: "Product name"
+form.settings.on_demand_delivery_product_name.help: "The name that will appear in the order summary and invoice"
+form.settings.accounting_account.label: "Account code"
+form.settings.accounting_account.help: "The default account code to record on demand delivery orders in the accounting system."
+business_restaurant_group.form.invalid: "There are errors or missing information, please check all the sections of the configuration."
+restaurants.edenred.add_restaurants: Add Edenred restaurants
+restaurants.edenred.add_list_title: List of restaurants to send to Edenred
+restaurants.edenred.added_restaurants: Added restaurants
+restaurants.edenred.already_sent: "The restaurants that appear crossed out in the list are because\
+  \ they have already been sent to Edenred for incorporation.\
+  \ Please <a href=\"%link%\">click here</a> to check their status."
+restaurants.edenred.added_list.name: Name
+restaurants.edenred.added_list.merchant_id: Merchant ID
+restaurants.edenred.added_list.tr_card_enabled: TR card enabled
+restaurants.edenred.sending_success: "The restaurants has been successfully sent to Edenred."
+restaurants.edenred.sending_failed: "Error trying to send restaurants to Edenred. Please try again later."
+restaurants.edenred.sending_failed.errors: "There are errors with some restaurants:"
+restaurants.edenred.sending_failed.no_siret: "The restaurant '%restaurant_name%' has not a Siret defined."
+restaurant.form.edenred_enabled.label: Enable Edenred
+restaurants.edenred.refresh.no_updates: "The restaurant '%restaurant_name%' does not have any updates on Edenred servers so far."
+restaurants.edenred.refresh.has_updates: "The restaurant '%restaurant_name%' has had an update from Edenred servers."
+restaurants.edenred.added_list.actions: Actions
+business_restaurant_group.form.fill_all_pages: "Please, fill out all three settings pages."
+business_account.registration.title: Business account creation
+business_account.registration.user_with_same_email_exists: An account with the your email already
+  exists. Please log in to continue with your business account configuration.
+registration.email.taken.use.another: You can use an other email if you want to.
+registration.link.to.login: Please, click here to login.
+registration.email.taken: This email is already taken, do you want to login with it?
+registration.business_account.loggin.warning_message: Login to associate your account with the company %name%.
+registration.email.taken.loggin.warning_message: Enter your password to login.
+business_account.employee.associated: Your account has been associated successfully with the company %name%
+business_account.loggedin_employee.association.text: You are logged in with the email <strong>%user_email%</strong>. Do you want to associate your account with the company <strong>%business_account_name%</strong>?
+business_account.loggedin_employee.association.title: Invitation to associate your account with a Business Acccount
+topbar.action.admin_business_account: Administrate my Business Account
+basics.order_now: Order now
+restaurant.businessAccount.notAvilable: "This restaurant is not included in the restaurants of your company configuration.\
+  \ <br> You can see the available restaurants for your company <a href=\"%path%\"\
+  >clicking here</a>.\n"
+business_account.switch.order_with_business: Order with my company
+business_account.switch.ordering_with_business: Ordering with my company
+form.settings.paygreen.title: Paygreen configuration
+form.settings.paygreen_public_key.label: Paygreen public key
+form.settings.paygreen_secret_key.label: Paygreen secret key
+form.settings.paygreen_shop_id.label: Paygreen Shop ID
+restaurant.form.paygreen_shop_id.label: Paygreen Shop ID
+form.local_business.paygreen_account.title: Paygreen account
+form.billing_method.label: Billing method
+form.billing_method.help: Billing method used
+form.billing_method.unit: Per unit
+form.billing_method.percentage: Percentage of order amount
+order.export.heading.billing_method: Billing method
+order.export.heading.applied_billing: Applied billing
+deliveries.import_upload_error: The file couldn't be uploaded. Please try again later.
+organizations.breadcrumb: Organizations
+organizations.new: New organization
+loopeat.incident.unexpected_returns: Unexpected number of zero waste returns
+form.local_business.iso_code.fr.siret.help: Find the SIRET number on <a href="https://annuaire-entreprises.data.gouv.fr/" target="_blank">l'Annuaire des Entreprises</a>
+form.store.urbantz_hub_id: Urbantz Hub Id
+form.store.cyke_user_email: Cyke user email
+form.store.cyke_user_token: Cyke API token
+form.store.cyke_webhook_url.label: Cyke webhook URL
+form.store.cyke_webhook_url.help: The URL to use when creating the webhook in your Cyke account (Account > Manage my company > Webhooks)
+form.store.cyke_webhook_secret.label: Cyke webhook secret
+form.store.cyke_webhook_secret.help: Automatically generated. Copy it and paste it as the secret when creating the webhook above in your Cyke account
+form.store.cyke_package_type_id.label: Package type
+form.store.cyke_package_type_id.help: The package type sent to Cyke for every delivery created from this store
+form.store.cyke_package_type_id.placeholder: Select a package type
+form.store.cyke_time_slot.label: Delivery opening hours
+form.store.cyke_time_slot.help: 'The opening hours used to schedule deliveries sent to Cyke, in schema.org format (e.g. "Mo-Fr 09:00-18:00, Sa 09:00-16:00"). They must match the opening hours configured in your Cyke account, so deliveries are never scheduled outside them.'
+form.store.cyke_time_slot.placeholder: 'Mo-Fr 09:00-18:00, Sa 09:00-16:00'
+form.store.cyke_time_slot.invalid: 'This value should match the schema.org opening hours format, e.g. "Mo-Fr 09:00-18:00, Sa 09:00-16:00"'
+store.form.section.cyke: Cyke
+form.payment.edenred.refund_amount.help: Edenred does not support partial refunds.
+restaurant.form.use_paygreen.label: Use Paygreen for this shop (meal vouchers; credit cards are processed by Stripe when available)
+restaurant.meal_vouchers_transactions.emitter: Emitter
+form.settings.version: Version
+restaurant.stats.show_only_meal_vouchers: Show only orders paid with meal vouchers
+restaurant.stats.show_all: Show all orders
+restaurant.copy_products.not_empty: The target restaurant already has products
+restaurant.copy_products.copying: Copying the products, please refresh this page in a few minutes
+form.store_type.multi_pickup_enabled.label: Enable multiple pickups
+form.store_type.multi_pickup_enabled.help: Allow users to add additional pickups when creating a delivery
+pricing.variant.pickup_point: Pickup point
+pricing.variant.dropoff_point: Dropoff point
+pricing.variant.order_supplement: Order supplement
+pricing.rule.humanizer.inside_zone: inside
+pricing.rule.humanizer.outside_zone: outside
+pricing.rule.humanizer.address_zone_format: '%task_type% address %direction% zone "%zone_name%"'
+pricing.rule.humanizer.address_source.task: point
+pricing.rule.humanizer.address_source.pickup: pickup
+pricing.rule.humanizer.address_source.dropoff: dropoff
+pricing.rule.humanizer.between: between %left% and %right%
+pricing.rule.humanizer.less_than: less than %value%
+pricing.rule.humanizer.more_than: more than %value%
+pricing.rule.humanizer.kg_unit: '%value% kg'
+pricing.rule.humanizer.km_unit: '%value% km'
+pricing.rule.humanizer.volume_unit: '%value% vu'
+pricing.rule.humanizer.task_type_is: '%value% point'
+pricing.rule.humanizer.time_range_length: '%task_type% time window %operator% %value%'
+pricing.rule.humanizer.diff: '%task_type% prior notice %operator% %value%'
+pricing.rule.humanizer.order_items_total: cart total %operator% %value%
+pricing.rule.humanizer.pickup_rank: 'pickup rank %operator% %value%'
+pricing.rule.humanizer.dropoff_rank: 'dropoff rank %operator% %value%'
+pricing.rule.humanizer.packages_volume_units: package volume %operator% %value%
+pricing.rule.humanizer.delivery_packages_volume_units: total volume of the delivery %operator% %value%
+pricing.rule.humanizer.packages_contains_at_least_one: packages %package_name%
+pricing.rule.humanizer.price_range: '%unit_price% per %step%'
+pricing.rule.humanizer.price_range_with_threshold: 'above %threshold% - %unit_price% per %step%'
+pricing.rule.humanizer.price_range_per: '%price_range%, per %multiplier%'
+pricing.rule.humanizer.multiplier.volume_units: volume unit
+pricing.rule.humanizer.price_per_package: '%unit_price% per %package_name%'
+adminDashboard.promotions.ongoing: Ongoing promotions (%count%)
+adminDashboard.promotions.past: Past promotions (%count%)
+order.download_receipt: Download receipt
+order.generate_receipt: Generate receipt
+form.settings.pawapay_api_key.label: Pawapay API key
+form.settings.pawapay.title: Pawapay configuration
+pawapay.payment_not_completed: The payment could not be processed
+promotions.feature: Display
+promotions.featured: Displayed
+promotions.human_readable.action: "%discount_amount% discount"
+promotions.human_readable.delivery_action: "%discount_amount% discount on delivery"
+promotions.human_readable.rule_items_total_above: "above %amount%"
+promotions.human_readable.rule_cart_quantity: "above %count% bought item(s)"
+promotions.human_readable.coupon: "%description% with coupon %code%"
+promotions.human_readable.text: "%name%: %description%"
+form.offer_delivery.decrease_platform_fee.label: Decrease platform fees
+form.offer_delivery.decrease_platform_fee.help: If checked, platform fees will be decreased to apply the promotion
+restaurant.form.pawapay_enabled.label: Enable pawaPay for this shop
+basics.not_available_atm: Not available at the moment
+basics.more_results: More results
+sylius.form.promotion_action.delivery_percentage_discount: 'Delivery percentage discount'
+restaurant_promotion.rules.help: Add rules to define what triggers the promotion
+restaurant_promotion.actions.help: Add actions to define how the promotion is applied
+restaurants.on_sale: On sale
+customize.homepage: New! Customize homepage
+basics.reverse: Reverse
+basics.use_legacy_version: Use the legacy version
+form.delivery.clone_disclaimer: You are currently cloning the order %number%
+form.delivery.reverse_disclaimer: You are currently reversing the order %number%
+form.delivery.errors.not_reversable: You can only reverse deliveries with 1 pickup & 1 dropoff
+form.store.document: Document
+basics.upload: Upload
+form.product.options.add: Add an option
+form.day_of_week_address.days_of_week.label: Days of the week
+localBusiness.form.day_of_week_addresses.label: Addresses depending on the day of the week
+localBusiness.form.day_of_week_addresses.add: Add address
+localBusiness.form.day_of_week_addresses.help: Use this if the address changes during the week (i.e foodtrucks)
+localBusiness.form.day_of_week_delivery_perimeter_expressions.label: Delivery perimeter depending on the day of the week
+localBusiness.form.day_of_week_delivery_perimeter_expressions.add: Add delivery perimeter
+form.api_app.store.placeholder: Choose a store to restrict access
+form.api_app.store.help: You can also leave empty if you want to allow access to all orders
+form.api_app.scopes.label: Scopes
+form.api_app.scopes.help: This allows to limit what the API client is authorized to access
+form.api_app.scope.deliveries: Deliveries
+form.api_app.scope.tasks: Tasks
+form.api_app.scope.orders: Orders
+form.api_app.scope.orders_all: All orders
+form.api_app.scope.tasks_all: All tasks
+form.order.payment_refund.tooltip: To refund, create an incident first
+form.credit_note.deprecated_warning: Creating credit notes via this page is deprecated, create an incident
+order.create_credit_note: Create a credit note
+form.product_option_value.product.tooltip: Link a product so that when the product is disabled, this option value will be disabled as well
+form.product_option_value.product.placeholder: Search a product…
+form.product_option_value.depends_on.placeholder: Select a value
+form.product_option_value.depends_on.tooltip: Select another value which this value depends on
+form.customize.theme.label: Theme
+form.theme.primary_group.label: Primary colors
+form.theme.primary_group.help: "Used for navbars and buttons"
+form.theme.primary.label: Background color
+form.theme.primary-content.label: Font color
+form.theme.secondary_group.label: Secondary colors
+form.theme.secondary_group.help: "Used for highlights and accents"
+form.theme.secondary.label: Background color
+form.theme.secondary-content.label: Font color
+pagination.items_per_page: Items per page
+restaurant.form.en_boite_le_plat_platform_fee.label: The deposit should be collected by the platform
+
+# Email editor
+customize.emails: Customize emails
+customize.email_editor.email_type.order_created: Order Confirmed (Customer)
+customize.email_editor.email_type.order_accepted_foodtech_delivery: Order Accepted – Delivery
+customize.email_editor.email_type.order_accepted_foodtech_collection: Order Accepted – Collection
+customize.email_editor.email_type.order_accepted_lastmile: Order Accepted (Last Mile)
+customize.email_editor.email_type.order_cancelled: Order Cancelled
+customize.email_editor.email_type.order_delayed: Order Delayed
+customize.email_editor.email_type.order_payment: Payment Confirmation
+customize.email_editor.email_type.order_receipt: Order Receipt
+customize.email_editor.email_type.task_dropoff_completed: Dropoff Completed
+customize.email_editor.email_type.task_pickup_completed: Pickup Completed
+customize.email_editor.email_type.task_dropoff_failed: Dropoff Failed
+customize.email_editor.email_type.task_pickup_failed: Pickup Failed
+customize.email_editor.email_type.resetting: Password Reset
+customize.email_editor.email_type.registration: Registration Confirmation
+customize.email_editor.save: Save
+customize.email_editor.reset: Reset to default
+customize.email_editor.status.default: Showing default template — save to customise
+customize.email_editor.status.custom: Showing custom template
+customize.email_editor.variables: Available variables
+customize.email_editor.layout: Layout
+customize.email_editor.folder.foodtech: Foodtech
+customize.email_editor.folder.lastmile: Last Mile
+customize.email_editor.folder.account: Account
+customize.email_editor.send_test: Send test
+customize.email_editor.send_test_title: Send test email
+customize.email_editor.send_test_description: "Enter an address to receive a preview of this template with sample data."
+customize.email_editor.send_test_send: Send
+customize.email_editor.send_test_cancel: Cancel
+customize.email_editor.send_test_success: Test email sent!
+two_factor.title: Two-factor authentication
+two_factor.subtitle: "A verification code has been sent to your email address. Please enter it below."
+two_factor.code.label: Verification code
+two_factor.submit: Verify
+
+rfm.title: Customer Segmentation
+rfm.clear_filter: Clear filter
+rfm.no_customers: No customers in this segment.
+rfm.column.last_order: Last order
+rfm.column.frequency: Orders
+rfm.column.monetary: Total spent
+rfm.segment.champions: Champions
+rfm.segment.champions.description: Bought recently, buy often, and spend the most
+rfm.segment.loyal_customers: Loyal Customers
+rfm.segment.loyal_customers.description: Order regularly and respond to promotions
+rfm.segment.potential_loyalists: Potential Loyalists
+rfm.segment.potential_loyalists.description: Recent customers with growing frequency
+rfm.segment.recent_customers: Recent Customers
+rfm.segment.recent_customers.description: Bought most recently but not often yet
+rfm.segment.promising: Promising
+rfm.segment.promising.description: Recent shoppers with low but growing frequency
+rfm.segment.at_risk: At Risk
+rfm.segment.at_risk.description: Used to be frequent, but haven't ordered recently
+rfm.segment.cant_lose_them: Can't Lose Them
+rfm.segment.cant_lose_them.description: Big spenders who haven't returned in a long time
+rfm.segment.hibernating: Hibernating
+rfm.segment.hibernating.description: Last purchase was long ago with low order count
+rfm.segment.lost: Lost
+rfm.segment.lost.description: Lowest recency and frequency scores
+rfm.chart.segment_distribution: Segment distribution
+rfm.chart.avg_spend: Average spend per segment
+rfm.chart.bounds_r: Recency score ranges (days since last order)
+rfm.chart.bounds_f: Frequency score ranges (orders)
+rfm.chart.bounds_m: Monetary score ranges
+rfm.chart.bubble: Customer density by R×F score
+rfm.info.title: How does customer segmentation work?
+rfm.info.body: "RFM analysis scores every customer on three dimensions based on their order history:"
+rfm.info.recency: "Recency (R): how recently did the customer last order?"
+rfm.info.frequency: "Frequency (F): how many orders have they placed in total?"
+rfm.info.monetary: "Monetary (M): how much have they spent in total?"
+rfm.info.quartiles: "R and F are scored 1–4 using configurable absolute thresholds (e.g. ordered within 30 days = R4, 10+ orders = F4). M is scored relative to the rest of the customer base. Customers are assigned to a named segment based on the combination of their R and F scores."
+rfm.thresholds.configure: Configure thresholds
+rfm.thresholds.recency: Recency (R)
+rfm.thresholds.frequency: Frequency (F)
+rfm.thresholds.saved: RFM thresholds saved successfully.
+rfm.thresholds.error.r_order: Recency thresholds must be in ascending order (Score 4 < Score 3 < Score 2).
+rfm.thresholds.error.f_order: Frequency thresholds must be in ascending order (Score 2 < Score 3 < Score 4).
+promotion_rule.is_first_order: Is first order
+referral.title: Referral Program
+referral.program.active_label: Referral program is active
+referral.program.active_help: Customers can't see, join, or earn anything from the referral program while this is off, even when the feature itself is enabled.
+referral.program.inactive_warning: The referral program is currently inactive. Customers cannot access it, and no rewards will be granted, until you turn it on above.
+referral.program.activated: Referral program activated.
+referral.program.deactivated: Referral program deactivated.
+referral.stats.total: Total referrals
+referral.stats.pending: Pending
+referral.stats.completed: Completed
+referral.stats.expired: Expired
+referral.stats.conversion_rate: Conversion rate
+referral.levels.configure: Configure levels
+referral.levels.saved: Referral levels saved successfully.
+referral.levels.info.title: How do referral levels work?
+referral.levels.info.body: As a referrer accumulates successful referrals (friends who placed a paid first order), they automatically move up through these tiers. Each level has its own reward amount or percentage, coupon validity period, and usage limit, applied to the coupon the referrer earns for each successful referral at that level.
+referral.level.field.minReferralCount: Minimum successful referrals
+referral.level.field.minReferralCount.help: Number of successful referrals (friends who placed a paid first order) needed to reach this level.
+referral.level.field.rewardType: Reward type
+referral.level.field.rewardAmount: Reward amount
+referral.level.field.rewardAmount.help: Discount amount. Only used when the reward type is "Fixed amount".
+referral.level.field.rewardPercentage: Reward percentage
+referral.level.field.rewardPercentage.help: Discount percentage. Only used when the reward type is "Percentage".
+referral.level.field.rewardAmount.required_for_fixed: Required when the reward type is "Fixed amount".
+referral.level.field.rewardPercentage.required_for_percentage: Required when the reward type is "Percentage".
+referral.level.field.couponValidityDays: Coupon validity (days)
+referral.level.field.couponValidityDays.help: Number of days the reward coupon stays valid after being issued.
+referral.level.field.usageLimit: Coupon usage limit
+referral.level.field.usageLimit.help: How many times the generated coupon can be used (usually 1).
+referral.reward_type.free_delivery: Free delivery
+referral.reward_type.fixed: Fixed amount
+referral.reward_type.percentage: Percentage
+referral.welcome_settings.configure: Configure welcome coupon
+referral.welcome_settings.saved: Welcome coupon settings saved successfully.
+referral.welcome_settings.info.title: What is the welcome coupon?
+referral.welcome_settings.info.body: When someone signs up using a friend's referral link, they immediately receive this coupon, valid on their first order only. It's a single global configuration, separate from the levels above, which apply to the referrer's own reward.
+referral.welcome_settings.field.rewardType: Reward type
+referral.welcome_settings.field.rewardAmount: Reward amount
+referral.welcome_settings.field.rewardAmount.help: Discount amount. Only used when the reward type is "Fixed amount".
+referral.welcome_settings.field.rewardPercentage: Reward percentage
+referral.welcome_settings.field.rewardPercentage.help: Discount percentage. Only used when the reward type is "Percentage".
+referral.welcome_settings.field.rewardAmount.required_for_fixed: Required when the reward type is "Fixed amount".
+referral.welcome_settings.field.rewardPercentage.required_for_percentage: Required when the reward type is "Percentage".
+referral.welcome_settings.field.couponValidityDays: Coupon validity (days)
+referral.welcome_settings.field.couponValidityDays.help: Number of days the welcome coupon stays valid; it can only be used on the referred customer's first order.
+referral.welcome_settings.field.pendingTtlDays: Pending referral expiry (days)
+referral.welcome_settings.field.pendingTtlDays.help: Number of days a referral can stay pending before being marked as expired if the referred customer never places an order.
+referral.column.referrer: Referrer
+referral.column.referred: Referred customer
+referral.column.status: Status
+referral.column.created_at: Created
+referral.column.completed_at: Completed
+referral.status.pending: Pending
+referral.status.completed: Completed
+referral.status.expired: Expired
+referral.clear_filter: Clear filter
+referral.filter.all: All
+referral.no_referrals: No referrals yet.
+profile.referrals.share.title: Invite friends
+profile.referrals.share.label: Your referral link
+profile.referrals.share.copy: Copy link
+profile.referrals.share.copied: Copied!
+profile.referrals.intro.free_delivery: "Invite your friends to join %brand_name%! Once a friend you invited places their first order, you'll earn a free delivery."
+profile.referrals.intro.fixed: "Invite your friends to join %brand_name%! Once a friend you invited places their first order, you'll earn %amount%."
+profile.referrals.intro.percentage: "Invite your friends to join %brand_name%! Once a friend you invited places their first order, you'll earn a %percent%% discount."
+profile.referrals.intro.generic: "Invite your friends to join %brand_name%, and get rewarded once they place their first order!"
+profile.referrals.successful_count: "%count% successful referral(s)"
+profile.referrals.next_level: "%count% more to reach %level%"
+profile.referrals.levels.title: Levels
+profile.referrals.levels.current: Current
+profile.referrals.levels.threshold: "From %count% successful referral(s)"
+profile.referrals.levels.reward_fixed: "%amount% reward"
+profile.referrals.levels.reward_percentage: "%percent%% discount"
+profile.referrals.column.friend: Friend
+profile.referrals.none_yet: You haven't referred anyone yet.
+profile.referrals.invite.button: "Invite a friend to join %brand_name%"
+profile.referrals.invite.modal_title: "Invite a friend to join %brand_name%"
+profile.referrals.invite.modal_help: Enter one or more email addresses, separated by commas or new lines.
+profile.referrals.invite.placeholder: "friend@example.com"
+profile.referrals.invite.submit: Send invitation(s)
+profile.referrals.invite.cancel: Cancel
+profile.referrals.invite.sent: "%count% invitation(s) sent!"
+profile.referrals.invite.invalid: "%count% email address(es) were invalid and were not sent."
+profile.referrals.invite.already_registered: "%count% email address(es) already have an account and were not invited."
+rfm.thresholds.rfm_r_score4_max_days: Score 4 — max days since last order
+rfm.thresholds.rfm_r_score3_max_days: Score 3 — max days since last order
+rfm.thresholds.rfm_r_score2_max_days: Score 2 — max days since last order
+rfm.thresholds.rfm_f_score4_min_orders: Score 4 — min number of orders
+rfm.thresholds.rfm_f_score3_min_orders: Score 3 — min number of orders
+rfm.thresholds.rfm_f_score2_min_orders: Score 2 — min number of orders
+customer.badge.guest: Guest
+customer.badge.registered: Registered
+customer.insights.total_orders: Fulfilled orders
+customer.insights.average_order: Avg. order value
+customer.insights.first_order: First order
+customer.insights.last_order: Last order
+customer.insights.favourite_restaurant: Favourite restaurant
+customer.order_history.title: Order history
+customer.order_history.date: Date
+customer.order_history.order: "Order #"
+customer.order_history.status: Status
+customer.order_history.vendor: Vendor / Store
+customer.order_history.method: Method
+customer.order_history.total: Total
+customer.order_history.calendar: Order activity
+customer.order_history.empty: This customer has no orders yet.
+customer.recommendations.title: Recommendations
+customer.recommendations.restaurants: Recommended restaurants
+customer.recommendations.products: Recommended products
+checkout.recommendations.title: You might also like...
+checkout.recommendations.how_generated: How are these results generated?
+checkout.recommendations.dialog.title: How do we generate recommendations?
+checkout.recommendations.dialog.privacy: Your data is never shared with any third-party service. Recommendations are calculated entirely on our own servers.
+checkout.recommendations.dialog.explanation: We analyse which products are frequently ordered together by customers with similar tastes — a technique called collaborative filtering, similar to how streaming services suggest films. Customers who have never ordered here before see the most popular items at this restaurant instead.
+checkout.recommendations.dialog.github: See the source code on GitHub →
+checkout.recommendations.dialog.close: Close
+rfm.order_history: Order history
+customize.email_alert: New! Customize emails
+hr.tab.title: HR
+hr.contractStartDate: Contract start date
+hr.dateOfBirth: Date of birth
+hr.address.street: Street
+hr.address.postalCode: Postal code
+hr.address.locality: City
+hr.address.country: Country
+hr.salaryType: Salary type
+hr.salaryType.hourly: Hourly
+hr.salaryType.monthly: Monthly
+hr.salaryAmount: Gross salary amount
+hr.weeklyContractedHours: Weekly contracted hours
+hr.holidaysHistory.title: Holiday history
+hr.holidaysHistory.empty: No holiday requests yet.
+hr.holidaysHistory.from: From
+hr.holidaysHistory.to: To
+hr.holidaysHistory.status: Status
+hr.holidaysHistory.comment: Comment
+delivery.time_slot.invalid: 'The selected time slot is not valid. Please choose another one.'
+form.product_option_value.delete.confirm: 'This value will no longer be available, but it will remain visible on previous orders. Do you want to continue?'
+loyalty.title: Loyalty program
+loyalty.program.active_label: Loyalty program is active
+loyalty.program.active_help: While this is off, customers earn no points and can't see or spend the ones they already have, even when the feature itself is enabled.
+loyalty.program.inactive_warning: The loyalty program is currently inactive. Customers earn no points, and cannot spend the ones they have, until you turn it on above.
+loyalty.program.activated: The loyalty program is now active.
+loyalty.program.deactivated: The loyalty program is now inactive.
+loyalty.settings.configure: Configure how points are earned
+loyalty.settings.info.title: How do customers earn points?
+loyalty.settings.info.body: Points are credited automatically once an order is paid for, based on the order total excluding the delivery fee. Partial points are rounded down, so an order never earns more than it was worth.
+loyalty.settings.saved: Settings saved.
+loyalty.settings.field.pointsPerCurrencyUnit: Points earned per unit spent
+loyalty.settings.field.pointsPerCurrencyUnit.help: How many points a customer earns for each unit of currency spent on food, excluding the delivery fee.
+loyalty.settings.field.pointsValidityDays: Points validity (days)
+loyalty.settings.field.pointsValidityDays.help: Number of days points stay spendable after being earned. Use 0 to let points never expire.
+loyalty.rewards.configure: Configure rewards
+loyalty.rewards.info.title: What are rewards?
+loyalty.rewards.info.body: The catalogue customers spend their points on. Redeeming one deducts its cost from the customer's balance and issues them a coupon, valid for the period set below.
+loyalty.rewards.saved: Rewards saved.
+loyalty.rewards.add: Add a reward
+loyalty.reward.field.name: Name
+loyalty.reward.field.name.help: Shown to customers in the rewards list, e.g. "Free delivery" or "5 € off".
+loyalty.reward.field.pointsCost: Points cost
+loyalty.reward.field.pointsCost.help: How many points a customer spends to redeem this reward.
+loyalty.reward.field.rewardType: Reward type
+loyalty.reward.field.rewardAmount: Reward amount
+loyalty.reward.field.rewardAmount.help: Discount amount. Only used when the reward type is "Fixed amount".
+loyalty.reward.field.rewardAmount.required_for_fixed: An amount is required when the reward type is "Fixed amount".
+loyalty.reward.field.rewardPercentage: Reward percentage
+loyalty.reward.field.rewardPercentage.help: Discount percentage. Only used when the reward type is "Percentage".
+loyalty.reward.field.rewardPercentage.required_for_percentage: A percentage is required when the reward type is "Percentage".
+loyalty.reward.field.couponValidityDays: Coupon validity (days)
+loyalty.reward.field.couponValidityDays.help: Number of days the coupon stays valid after the customer redeems this reward.
+loyalty.reward.field.enabled: Available to customers
+loyalty.reward.field.enabled.help: Uncheck to hide this reward without deleting it, leaving already-issued coupons untouched.
+loyalty.activity.title: Activity
+loyalty.activity.help: Every movement of points across all customers, newest first.
+loyalty.activity.none: No points have been earned or spent yet.
+loyalty.activity.column.customer: Customer
+loyalty.activity.column.description: Description
+loyalty.activity.column.points: Points
+loyalty.activity.column.remaining: Remaining
+loyalty.activity.column.expires_at: Expires on
+loyalty.filter.all: All
+loyalty.type.credit: Earned
+loyalty.type.debit: Spent
+loyalty.type.expiry: Expired
+profile.myLoyalty: My loyalty points
+profile.loyalty.title: Loyalty points
+profile.loyalty.intro: "Every order you place at %brand_name% earns you points. Spend them on the rewards below."
+profile.loyalty.balance: Your balance
+profile.loyalty.next_expiry: "%count% point(s) expire on %date%"
+profile.loyalty.no_expiry: Your points don't expire.
+profile.loyalty.rewards.title: Rewards
+profile.loyalty.rewards.none: There are no rewards available right now. Keep earning points -- they'll be waiting for you.
+profile.loyalty.rewards.cost: "%count% pts"
+profile.loyalty.rewards.redeem: Redeem
+profile.loyalty.rewards.points_to_go: "%count% more point(s) to go"
+profile.loyalty.history.title: History
+profile.loyalty.history.description: Description
+profile.loyalty.history.points: Points
+profile.loyalty.history.earned: Points earned on an order
+profile.loyalty.history.spent: Reward redeemed
+profile.loyalty.history.expired: Points expired
+profile.loyalty.history.expires_on: "expires on %date%"
+loyalty.redeem.success: "Reward redeemed! Use the code %code% on your next order to get \"%reward%\"."
+loyalty.redeem.insufficient: "You need %points% point(s) for this reward, and you have %balance%."
+marketing.postmark.field.server_token: Postmark server token
+marketing.postmark.field.server_token.help: Found under your Postmark server's API Tokens tab. Used to send campaigns and to read the suppression list.
+marketing.postmark.field.broadcast_stream: Postmark broadcast stream
+marketing.postmark.field.broadcast_stream.help: The ID of the Postmark message stream campaigns are sent on. Must be a Broadcast stream, so that unsubscribe links and suppressions are handled for you.
+marketing.postmark.field.webhook_secret: Postmark webhook secret
+marketing.postmark.field.webhook_secret.help: A secret of your choosing. Postmark does not sign its webhooks, so add it to the webhook URL you configure there, either as the password in https://user:secret@your-host/webhooks/postmark or as ?secret=... at the end.
+marketing.postmark.title: Marketing emails (Postmark)
+marketing.postmark.info.body: Used to send campaigns to customer segments, and to keep track of who has unsubscribed or bounced.
+marketing.postmark.field.sender_name: Marketing sender name
+marketing.postmark.field.sender_name.help: The name campaigns appear to come from. Defaults to your brand name.
+marketing.postmark.field.sender_email: Marketing sender address
+marketing.postmark.field.sender_email.help: The address campaigns are sent from. Must be a verified Sender Signature on your Postmark account, or Postmark will refuse the send.
+marketing.title: Marketing campaigns
+marketing.program.active_label: Marketing campaigns are active
+marketing.program.active_help: While this is off, scheduled campaigns are not sent and campaigns cannot be sent by hand. Bounces and unsubscribes are still recorded.
+marketing.program.inactive_warning: Marketing campaigns are currently inactive. Nothing will be sent until you turn them on above.
+marketing.program.activated: Marketing campaigns are now active.
+marketing.program.deactivated: Marketing campaigns are now inactive.
+marketing.not_configured: 'Postmark is not configured yet, so nothing can be sent. Add your server token and sender address under <a href="%url%">Settings</a>.'
+marketing.campaign.new: Start a campaign
+marketing.campaign.new.help: Pick the segment you want to reach. Segments with a suggested strategy come with a subject and a message already written, which you can edit.
+marketing.campaign.new.has_strategy: Suggested strategy
+marketing.campaign.none_yet: No campaigns yet.
+marketing.campaign.saved: Campaign saved.
+marketing.campaign.deleted: Campaign deleted.
+marketing.campaign.scheduled_for: "scheduled for %date%"
+marketing.campaign.column.name: Campaign
+marketing.campaign.column.segment: Segment
+marketing.campaign.column.status: Status
+marketing.campaign.column.sent: Sent
+marketing.campaign.column.date: When
+marketing.campaign.status.draft: Draft
+marketing.campaign.status.scheduled: Scheduled
+marketing.campaign.status.sending: Sending
+marketing.campaign.status.sent: Sent
+marketing.campaign.recipient_status.pending: Still to send
+marketing.campaign.recipient_status.sent: Sent
+marketing.campaign.recipient_status.failed: Failed
+marketing.campaign.recipient_status.suppressed: Unsubscribed or bounced
+marketing.campaign.recipient_status.skipped: Skipped
+marketing.campaign.field.name: Campaign name
+marketing.campaign.field.name.help: For your own reference. Customers never see this.
+marketing.campaign.field.subject: Subject
+marketing.campaign.field.subject.help: The subject line customers will see.
+marketing.campaign.field.body: Message
+marketing.campaign.field.promotionCoupon: Coupon
+marketing.campaign.field.promotionCoupon.help: "Optional. Type the code of an existing promotion to mention in the message; remember to include it in the text too. You can look codes up under Promotions."
+marketing.campaign.field.scheduledAt: Schedule for
+marketing.campaign.field.scheduledAt.help: Leave empty to keep the campaign as a draft and send it by hand.
+marketing.campaign.audience.title: Who this reaches
+marketing.campaign.audience.of_segment: "of %total% in %segment%"
+marketing.campaign.audience.excluded: "Not included:"
+marketing.campaign.audience.no_consent: "%count% have not opted in to marketing emails"
+marketing.campaign.audience.suppressed: "%count% unsubscribed or bounced"
+marketing.campaign.audience.recently_emailed: "%count% were emailed in the last %days% days"
+marketing.campaign.audience.no_email: "%count% have no email address"
+marketing.campaign.audience.nobody_consented: Nobody in this segment has opted in to marketing emails, so there is no one to send to. Marketing consent is asked for at registration; accounts created before it was asked are not included.
+marketing.campaign.audience.after_sending: What this campaign actually reached.
+marketing.campaign.send.now: Send now
+marketing.campaign.send.help: The audience is worked out again at the moment of sending, so it reflects who is in the segment then.
+marketing.campaign.send.confirm: "Send this campaign to %count% customer(s)?"
+marketing.campaign.send.queued: "Campaign queued for %count% customer(s)."
+marketing.campaign.send.program_inactive: Turn marketing campaigns on before sending.
+marketing.campaign.send.already_started: "This campaign has already been sent, or is being sent — it cannot be sent again."
+marketing.campaign.send.incomplete: Give the campaign a subject and a message before sending it.
+marketing.mailer.not_configured.sender_address: "Marketing email is not configured: the sender address is missing. Set it under Settings > Marketing emails."
+marketing.mailer.not_configured.server_token: "Marketing email is not configured: the Postmark server token is missing. Set it under Settings > Marketing emails."
+marketing.mailer.not_configured.any: "Marketing email is not configured: the Postmark server token or sender address is missing. Set it under Settings > Marketing emails."
+marketing.campaign.delete.confirm: Delete this campaign?
+marketing.campaign.delete.already_sent: A campaign that has been sent cannot be deleted, because it records who was emailed.
+marketing.campaign.template.champions.name: "Thank you - %segment%"
+marketing.campaign.template.champions.subject: Thank you for being one of our best customers
+marketing.campaign.template.champions.body: |-
+  You order from us more than almost anyone, and we notice.
+
+  Thank you for supporting %brand_name% and the couriers who deliver for us.
+
+  If you would like to share us with a friend, your referral link is on your account page -- and you will both get something out of it.
+marketing.campaign.template.loyal_customers.name: "New places to try - %segment%"
+marketing.campaign.template.loyal_customers.subject: Some new places we think you will like
+marketing.campaign.template.loyal_customers.body: |-
+  You order with us regularly, so you get to hear about this first.
+
+  Here are the newest restaurants to join %brand_name%.
+
+  No discount, no catch -- just somewhere new to try.
+marketing.campaign.template.potential_loyalists.name: "Come back for a second order - %segment%"
+marketing.campaign.template.potential_loyalists.subject: Ready for your next order?
+marketing.campaign.template.potential_loyalists.body: |-
+  Thanks for ordering with %brand_name%. We hope it arrived just right.
+
+  Here is something towards your next one, whenever you fancy it.
+marketing.campaign.template.at_risk.name: "We miss you - %segment%"
+marketing.campaign.template.at_risk.subject: It has been a while
+marketing.campaign.template.at_risk.body: |-
+  You used to order with us often, and we have not seen you in a while.
+
+  If there was something we got wrong, we would genuinely like to know.
+
+  In the meantime, here is something to tempt you back.
+marketing.campaign.template.hibernating.name: "What is new - %segment%"
+marketing.campaign.template.hibernating.subject: A few things have changed since your last order
+marketing.campaign.template.hibernating.body: |-
+  It has been a long time since your last order with %brand_name%, and a fair bit has changed.
+
+  There are new restaurants, and we are delivering to more neighbourhoods than we were.
+
+  Have another look whenever you like.
+marketing.campaign.template.lost.name: "Last chance - %segment%"
+marketing.campaign.template.lost.subject: One last offer from us
+marketing.campaign.template.lost.body: |-
+  We have not seen you at %brand_name% for a very long time, so this will be the last email we send you about it.
+
+  If you would like to come back, here is our best offer.
+
+  If not, no hard feelings -- you can unsubscribe at the bottom of this email.
+marketing.campaign.send_test.title: Test this campaign
+marketing.campaign.send_test.button: Send test email
+marketing.campaign.send_test.placeholder: you@example.com
+marketing.campaign.send_test.help: Sends the message exactly as a customer would receive it, including the unsubscribe footer. It is not recorded against the campaign and does not count towards the sending limits.
+marketing.campaign.send_test.sent: "Test email sent to %email%."
+marketing.campaign.send_test.invalid_email: That does not look like an email address.
+marketing.campaign.send_test.incomplete: Give the campaign a subject and a message first.
+marketing.campaign.send_test.suppressed: "Nothing sent: %email% has unsubscribed or previously bounced, so Postmark will not deliver to it."
+marketing.campaign.send_test.refused: "Postmark refused the message: %error%"
+marketing.postmark.info.title: Why does this need Postmark?
+marketing.postmark.saved: Postmark settings saved.
+marketing.not_configured_here: Postmark is not configured yet, so nothing can be sent. Fill in the settings above.
+
+# Gift cards
+gift_card.title: Gift cards
+gift_card.program.active_label: Gift cards are on sale
+gift_card.program.active_help: >-
+  Customers can buy gift cards and spend them at checkout. Leave this off until the amounts
+  below are set and the legal mention is written: turning it on puts the purchase page live.
+gift_card.program.scoping_label: Allow cards tied to one restaurant
+gift_card.program.scoping_help: >-
+  A restaurant-scoped card can only be spent at that restaurant. The money still goes to the
+  co-op, so a restaurant leaving the platform never strands a card. Check with your accountant
+  first: in a narrow case, restricting a card to one vendor can change when VAT falls due.
+gift_card.program.inactive_warning: >-
+  Gift cards are turned off. Existing cards keep their balance and can still be refunded, but
+  nobody can buy or spend one.
+gift_card.program.activated: Gift cards are now on sale.
+gift_card.program.deactivated: Gift cards are no longer on sale.
+gift_card.liability.label: Outstanding balance
+gift_card.liability.help: >-
+  What customers still hold in unspent gift cards. This is money the co-op owes, not revenue —
+  a gift card only becomes turnover when it is spent.
+gift_card.settings.configure: Gift card settings
+gift_card.settings.saved: Gift card settings saved.
+gift_card.settings.info.title: How gift cards are paid for and spent
+gift_card.settings.info.body: >-
+  The money from a gift card sale goes to the co-op, not to a restaurant. When the card is
+  spent, the restaurant is paid its usual share by transfer and the co-op keeps its usual
+  commission — so a gift card never changes what a restaurant earns on an order.
+gift_card.settings.field.minAmount: Minimum amount
+gift_card.settings.field.minAmount.help: The smallest gift card a customer can buy.
+gift_card.settings.field.maxAmount: Maximum amount
+gift_card.settings.field.maxAmount.help: >-
+  The largest gift card a customer can buy. Worth keeping sensible: a stolen card is a loss
+  the co-op carries.
+gift_card.settings.field.denominations: Suggested amounts
+gift_card.settings.field.denominations.help: >-
+  Amounts offered as buttons on the purchase page, in whole euros, separated by commas (for
+  example 20, 50, 100). Leave empty to let customers type any amount.
+gift_card.settings.field.expiryPolicy: Expiry
+gift_card.settings.field.expiryPolicy.help: >-
+  Whether unspent balances lapse. Cards expire after a year by default. Many countries restrict
+  or forbid short expiry periods, and some require unclaimed balances to be handed to the state
+  rather than kept — check what applies where you operate.
+gift_card.settings.expiryPolicy.never: Cards never expire
+gift_card.settings.expiryPolicy.forfeit: Cards expire and the balance is kept by the co-op
+gift_card.settings.field.validityMonths: Valid for (months)
+gift_card.settings.field.validityMonths.help: >-
+  How long a card lasts from the day it is bought. Twelve months unless you change it, and
+  ignored entirely when cards never expire.
+gift_card.settings.field.legalMention: Legal mention on the receipt
+gift_card.settings.field.legalMention.help: >-
+  Printed on the purchase receipt. A gift card sale is not a VAT invoice; in France the
+  mention is "bon à usages multiples, art. 256 ter CGI". Check what applies where you operate.
+gift_card.list.title: Gift cards
+gift_card.list.search_placeholder: Code or email…
+gift_card.list.all_states: All states
+gift_card.list.code: Code
+gift_card.list.state: State
+gift_card.list.initialAmount: Bought for
+gift_card.list.balance: Balance
+gift_card.list.recipient: Recipient
+gift_card.list.scope: Valid at
+gift_card.list.createdAt: Created
+gift_card.list.empty: No gift cards yet.
+gift_card.state.pending: Awaiting payment
+gift_card.state.active: Active
+gift_card.state.depleted: Fully spent
+gift_card.state.expired: Expired
+gift_card.state.cancelled: Cancelled
+gift_card.state.frozen: Frozen
+gift_card.scope.platform: Anywhere
+gift_card.funding.funded: Paid for
+gift_card.funding.granted: Issued by the co-op
+gift_card.granted.label: Granted
+gift_card.granted.help: Issued by the co-op, with no payment behind it.
+gift_card.granted.warning: >-
+  Nobody paid for this card. When it is spent, the restaurant is still paid in full — out of
+  the co-op's own balance.
+gift_card.detail.funding: Funding
+gift_card.detail.purchaser: Bought by
+gift_card.detail.expiresAt: Expires
+gift_card.detail.never_expires: Never
+gift_card.detail.purchaseCharge: Stripe charge
+gift_card.drift.title: This card's balance does not match its history
+gift_card.drift.body: >-
+  The stored balance is %balance% but the entries below add up to %ledger%. The history is
+  the source of truth. Please report this before anyone spends the card.
+gift_card.ledger.title: History
+gift_card.ledger.help: >-
+  Every movement on this card. Nothing here is ever deleted or edited, so the entries always
+  explain the balance.
+gift_card.ledger.date: Date
+gift_card.ledger.type: Movement
+gift_card.ledger.amount: Amount
+gift_card.ledger.order: Order
+gift_card.ledger.transfer: Transfer
+gift_card.ledger.empty: Nothing has happened to this card yet.
+gift_card.ledger.type.purchase: Bought
+gift_card.ledger.type.hold: Reserved at checkout
+gift_card.ledger.type.redemption: Spent
+gift_card.ledger.type.refund: Returned
+gift_card.ledger.type.expiry: Expired
+gift_card.issue.title: Issue a gift card
+gift_card.issue.submit: Issue the card
+gift_card.issue.created: Gift card %code% issued.
+gift_card.issue.warning.title: This hands out the co-op's own money
+gift_card.issue.warning.body: >-
+  A card issued here has no payment behind it. Whatever it buys, the restaurant is still paid
+  in full, and the co-op covers it. Use it for compensation or a giveaway, not for a sale.
+gift_card.issue.field.amount: Amount
+gift_card.issue.field.recipientEmail: Recipient's email
+gift_card.issue.field.recipientEmail.help: >-
+  Leave empty to hand the code over yourself; fill it in and the card is emailed straight away.
+gift_card.issue.field.recipientName: Recipient's name
+gift_card.issue.field.message: Message
+gift_card.issue.field.reason: Reason
+gift_card.issue.field.reason.help: >-
+  Why the co-op is handing this out. Not shown to the customer — it is what will make sense of
+  this entry in a year's time.
+gift_card.issue.field.restaurant: Restaurant
+gift_card.issue.field.restaurant.help: Leave empty for a card that works anywhere.
+gift_card.issue.field.restaurant.placeholder: Anywhere
+gift_card.void.action: Cancel this card
+gift_card.void.help: The balance is forfeited and the code stops working.
+gift_card.void.confirm: Cancel this gift card? Its remaining balance will be lost.
+gift_card.void.done: Gift card %code% cancelled.
+gift_card.error.not_found: We don't recognise that gift card code.
+gift_card.error.not_active: This gift card can't be used.
+gift_card.error.expired: This gift card has expired.
+gift_card.error.depleted: This gift card has already been spent.
+gift_card.error.frozen: This gift card is temporarily unavailable.
+gift_card.error.currency_mismatch: This gift card is in a different currency.
+gift_card.error.livemode_mismatch: This gift card can't be used here.
+gift_card.error.wrong_restaurant: This gift card can only be used at %restaurant%.
+gift_card.error.multi_vendor: Gift cards can't be used on orders from several restaurants.
+gift_card.error.meal_voucher: Gift cards can't be combined with meal vouchers.
+gift_card.error.insufficient_balance: This gift card's balance has changed. Please check your order again.
+payment_method.gift_card: Gift card
+navbar.giftCards: Gift cards
+gift_card.purchase.title: Buy a gift card
+gift_card.purchase.intro: >-
+  Give someone an amount to spend on %brand_name%. They can use it at any restaurant, over as
+  many orders as they like, until it runs out.
+gift_card.purchase.choose_amount: Choose an amount
+gift_card.purchase.card: Pay with
+gift_card.purchase.submit: Buy this gift card
+gift_card.purchase.expires: The card will be valid until %date%.
+gift_card.purchase.no_expiry: The card does not expire.
+gift_card.purchase.invalid: Please check the form and try again.
+gift_card.purchase.no_payment_method: Please enter your card details.
+gift_card.purchase.failed: We couldn't take the payment. Please try another card.
+gift_card.purchase.amount.out_of_range: Please choose an amount between {{ min }} and {{ max }}.
+gift_card.purchase.field.amount: Amount
+gift_card.purchase.field.recipientName: Who is it for?
+gift_card.purchase.field.recipientEmail: Their email
+gift_card.purchase.field.recipientEmail.help: >-
+  We'll email them the card. Leave it empty and we'll send it to you instead, so you can hand
+  it over yourself.
+gift_card.purchase.field.recipientEmailConfirm: Confirm their email
+gift_card.purchase.field.message: A message for them
+gift_card.purchase.field.purchaserEmail: Your email
+gift_card.purchase.field.purchaserEmail.help: For your receipt.
+gift_card.purchase.field.restaurant: Restaurant
+gift_card.purchase.field.restaurant.help: >-
+  Choose one to make the card usable only there, or leave it empty for a card that works
+  anywhere.
+gift_card.purchase.field.restaurant.placeholder: Any restaurant
+gift_card.confirmation.title: Your gift card is ready
+gift_card.confirmation.sent: We've emailed it to %email%.
+gift_card.confirmation.keep: We've emailed it to you. Here's the code, so you can pass it on.
+gift_card.confirmation.code: Code
+gift_card.confirmation.how_to_use: Enter this code in the basket before paying.
+gift_card.confirmation.back: Back to the shops
+form.checkout.gift_card.label: Gift card
+form.checkout.gift_card.apply: Apply
+form.checkout.gift_card.applied: Gift card %code%
+gift_card.applied: Gift card applied.
+profile.gift_cards.title: My gift cards
+profile.gift_cards.intro: Cards you've bought, and cards other people have sent you.
+profile.gift_cards.at: usable at %restaurant%
+profile.gift_cards.expires: valid until %date%
+profile.gift_cards.of: of %amount%
+profile.gift_cards.empty: You don't have any gift cards.
+profile.myGiftCards: My gift cards

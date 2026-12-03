@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd" xmlns:gedmo="http://gediminasm.org/schemas/orm/doctrine-extensions-mapping">
+  <entity name="AppBundle\Entity\Store" table="store" repository-class="AppBundle\Entity\StoreRepository">
+    <id name="id" type="integer" column="id">
+      <generator strategy="IDENTITY"/>
+    </id>
+    <field name="name" type="string" column="name" nullable="true"/>
+    <field name="deletedAt" type="datetime" column="deleted_at" nullable="true"/>
+    <gedmo:soft-deleteable field-name="deletedAt" time-aware="false" hard-delete="false" />
+    <field name="enabled" type="boolean" column="enabled">
+      <options>
+        <option name="default">0</option>
+      </options>
+    </field>
+    <field name="imageName" type="string" column="image_name" precision="0" nullable="true"/>
+    <field name="website" type="string" column="website" nullable="true"/>
+    <field name="telephone" type="phone_number" column="telephone" nullable="true"/>
+    <field name="createdAt" type="datetime" column="created_at">
+      <gedmo:timestampable on="create"/>
+    </field>
+    <field name="updatedAt" type="datetime" column="updated_at">
+      <gedmo:timestampable on="update"/>
+    </field>
+    <field name="legalName" type="string" column="legal_name" nullable="true"/>
+    <field name="vatID" type="string" column="vat_id" nullable="true"/>
+    <field name="additionalProperties" type="json" column="additional_properties" nullable="true"/>
+    <field name="prefillPickupAddress" type="boolean" column="prefill_pickup_address"/>
+    <field name="checkExpression" type="string" column="check_expression" nullable="true"/>
+    <field name="weightRequired" type="boolean" column="weight_required"/>
+    <field name="packagesRequired" type="boolean" column="packages_required"/>
+    <field name="multiDropEnabled" type="boolean" column="multi_drop_enabled"/>
+    <field name="multiPickupEnabled" type="boolean" column="multi_pickup_enabled"/>
+    <field name="transporter" type="string" column="transporter" nullable="true" unique="true" />
+    <field name="rdcConnectionId" type="string" column="rdc_connection_id" nullable="true" />
+    <field name="billingMethod" type="string" column="billing_method" nullable="false">
+      <options>
+        <option name="default">unit</option>
+      </options>
+    </field>
+    <field name="cashOnDeliveryEnabled" type="boolean" column="cash_on_delivery_enabled">
+      <options>
+        <option name="default">0</option>
+      </options>
+    </field>
+    <field name="document" type="text" column="document" nullable="true"/>
+    <field name="cykeUserEmail" type="string" column="cyke_user_email" nullable="true"/>
+    <field name="cykeUserToken" type="string" column="cyke_user_token" nullable="true"/>
+    <field name="cykeWebhookSecret" type="string" column="cyke_webhook_secret" nullable="true"/>
+    <field name="cykePackageTypeId" type="string" column="cyke_package_type_id" nullable="true"/>
+    <field name="cykeTimeSlot" type="string" column="cyke_time_slot" nullable="true"/>
+    <one-to-many field="deliveries" target-entity="AppBundle\Entity\Delivery" mapped-by="store">
+      <cascade>
+        <cascade-persist/>
+      </cascade>
+    </one-to-many>
+    <many-to-one field="address" target-entity="AppBundle\Entity\Address">
+      <cascade>
+        <cascade-all/>
+      </cascade>
+      <join-columns>
+        <join-column name="default_address_id" referenced-column-name="id"/>
+      </join-columns>
+    </many-to-one>
+    <many-to-one field="stripeAccount" target-entity="AppBundle\Entity\StripeAccount">
+      <join-columns>
+        <join-column name="stripe_account_id" referenced-column-name="id"/>
+      </join-columns>
+    </many-to-one>
+    <many-to-one field="pricingRuleSet" target-entity="AppBundle\Entity\Delivery\PricingRuleSet">
+      <cascade>
+        <cascade-persist/>
+      </cascade>
+      <join-columns>
+        <join-column name="pricing_rule_set_id" referenced-column-name="id"/>
+      </join-columns>
+    </many-to-one>
+    <many-to-one field="failureReasonSet" target-entity="AppBundle\Entity\Delivery\FailureReasonSet">
+      <cascade>
+        <cascade-persist/>
+      </cascade>
+      <join-columns>
+        <join-column name="failure_reason_set_id" referenced-column-name="id"/>
+      </join-columns>
+    </many-to-one>
+    <many-to-one field="timeSlot" target-entity="AppBundle\Entity\TimeSlot">
+      <cascade>
+        <cascade-persist/>
+      </cascade>
+      <join-columns>
+        <join-column name="time_slot_id" referenced-column-name="id"/>
+      </join-columns>
+    </many-to-one>
+    <one-to-many field="timeSlots" target-entity="AppBundle\Entity\StoreTimeSlot" mapped-by="store" orphan-removal="true">
+      <order-by>
+        <order-by-field name="position" direction="ASC" />
+      </order-by>
+      <cascade>
+        <cascade-all/>
+      </cascade>
+    </one-to-many>
+    <many-to-one field="packageSet" target-entity="AppBundle\Entity\PackageSet">
+      <join-columns>
+        <join-column name="package_set_id" referenced-column-name="id"/>
+      </join-columns>
+    </many-to-one>
+    <many-to-many field="owners" target-entity="AppBundle\Entity\User" mapped-by="stores"/>
+    <many-to-many field="addresses" target-entity="AppBundle\Entity\Address">
+      <cascade>
+        <cascade-persist/>
+      </cascade>
+      <join-table name="store_address">
+        <join-columns>
+          <join-column name="store_id" referenced-column-name="id" on-delete="CASCADE"/>
+        </join-columns>
+        <inverse-join-columns>
+          <join-column name="address_id" referenced-column-name="id"/>
+        </inverse-join-columns>
+      </join-table>
+    </many-to-many>
+    <many-to-one field="organization" target-entity="AppBundle\Entity\Organization">
+      <join-columns>
+        <join-column name="organization_id" referenced-column-name="id" nullable="false"/>
+      </join-columns>
+    </many-to-one>
+    <one-to-many field="rrules" target-entity="AppBundle\Entity\Task\RecurrenceRule" mapped-by="store" />
+    <many-to-one field="defaultCourier" target-entity="AppBundle\Entity\User">
+    </many-to-one>
+  </entity>
+</doctrine-mapping>

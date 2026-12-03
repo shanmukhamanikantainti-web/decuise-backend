@@ -1,0 +1,84 @@
+<nav class="navbar navbar-default">
+  <div class="container-fluid">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed"
+        data-toggle="collapse" data-target="#order-navbar-collapse" aria-expanded="false">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <span class="navbar-brand" data-testid="order-title">
+        {% if is_granted('ROLE_ADMIN') and order.hasVendor() %}
+        {% if order.isMultiVendor() %}
+        <span>{{ order.vendor.name }}</span>
+        {% else %}
+        <a href="{{ path('admin_restaurant', { id: order.restaurant.id  }) }}">{{ order.restaurant.name }}</a>
+        {% endif %}
+        <span class="mx-1">›</span>
+        {% endif %}
+        <span>{{ 'order.summary.heading'|trans({ '%number%': order.number }) }}</span>
+      </span>
+    </div>
+    <div class="collapse navbar-collapse" id="order-navbar-collapse">
+      <ul class="nav navbar-nav">
+        <li><a>{% include '_partials/order/state.html.twig' %}</a></li>
+        <li><a>{{ 'basics.updated_at'|trans({ '%date%': order.updatedAt|format_datetime('medium', 'short') }) }}</a></li>
+      </ul>
+      <div class="nav navbar-nav navbar-right">
+        {% if is_granted('ROLE_DISPATCHER') and order.isDeliveryForStore() %}
+          <li>
+            <a href="{{ path('admin_order_edit', { id: order.id }) }}" data-testid="order-edit">
+              <i class="fa fa-pencil"></i>  {% trans %}basics.edit{% endtrans %}
+            </a>
+          </li>
+          <li>
+            <a href="{{ path('admin_store_delivery_new', { id: order.delivery.store.id, from: order|get_iri_from_item, action: 'clone' }) }}" data-testid="order_clone">
+              <i class="fa fa-clone"></i>  {% trans %}basics.clone{% endtrans %}
+            </a>
+          </li>
+          <li>
+            <a href="{{ path('admin_store_delivery_new', { id: order.delivery.store.id, from: order|get_iri_from_item, action: 'reverse' }) }}" data-testid="order_reverse">
+              <i class="fa fa-refresh"></i>  {% trans %}basics.reverse{% endtrans %}
+            </a>
+          </li>
+        {% endif %}
+        {% if is_granted('ROLE_DISPATCHER') %}
+        <li>
+          {% if order.hasReceipt() %}
+            <a target="_blank" href="{{ path('admin_order_receipt', { orderNumber: order.number }) }}">
+              <i class="fa fa-file-pdf-o mr-2" aria-hidden="true"></i><span>{{ 'order.download_receipt'|trans }}</span>
+            </a>
+          {% elseif order.hasVendor() and order.state == 'fulfilled' %}
+            <a href="#"
+              data-receipt-action="{{ path('admin_order_receipt_generate', { orderNumber: order.number }) }}">
+              <i class="fa fa-file-pdf-o mr-2" aria-hidden="true"></i><span>{{ 'order.generate_receipt'|trans }}</span>
+            </a>
+          {% endif %}
+        {% endif %}
+        </li>
+        {% set show_more = order.delivery is not empty or (order.hasVendor() and order.state == 'fulfilled') %}
+        {% if is_granted('ROLE_DISPATCHER') and show_more %}
+          <li class="dropdown">
+            <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button"
+               aria-haspopup="true" aria-expanded="false">{{ 'basics.more'|trans }} <span
+                class="caret"></span></a>
+            <ul class="dropdown-menu">
+              {% if order.delivery is not empty %}
+              <li id="report-incident" {{ react_component('admin/orders/[id]/ReportIncidentModal', {
+                items: order.delivery.items|serialize('jsonld', {groups: ['task', 'task_collection', 'address']})
+              }) }}>
+              {% endif %}
+              {% if order.hasVendor() and order.state == 'fulfilled' %}
+              <li>
+                <a href="{{ path('admin_new_promotion_coupon_from_template', { template: 'credit_note', order: order.id }) }}">{{ 'order.create_credit_note'|trans }}</a>
+              </li>
+              {% endif %}
+            </ul>
+          </li>
+        {% endif %}
+        {% include '_partials/delivery/create_new_button.html.twig' with { navbar: true } %}
+      </div>
+    </div>
+  </div>
+</nav>

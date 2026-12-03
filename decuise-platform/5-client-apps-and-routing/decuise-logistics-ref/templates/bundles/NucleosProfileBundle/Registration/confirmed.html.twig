@@ -1,0 +1,59 @@
+{% extends "frontend.html.twig" %}
+
+{% trans_default_domain 'NucleosProfileBundle' %}
+
+{% block body %}
+  <div class="mx-auto px-4">
+    <div class="py-4 mb-4">
+      <div class="navbar bg-base-100 mb-4 shadow-sm">
+        <h5 class="px-4">{{ 'registration.navigation.title'|trans({}, 'messages') }}</h5>
+      </div>
+      {% block nucleos_user_content %}
+        <div class="flex justify-center">
+          <div class="flex flex-col items-center justify-center">
+            <img src="{{ asset('img/registration-congrats.svg') }}">
+            <h5>{{ 'registration.congratulations'|trans }}</h5>
+            <strong>{% trans with { '%username%': user.username } %}registration.confirmed{% endtrans %}</strong>
+            {% set businessAccountManager = is_granted('ROLE_BUSINESS_ACCOUNT') and user.businessAccount is not null %}
+            {% set cart = cart_provider.getCart() %}
+            {% if businessAccountManager %}
+              <div class="text-center">
+                <a href="{{ path('profile_business_account') }}" class="btn btn-md btn-primary mt-3">
+                  <i class="fa fa-gear mr-1" aria-hidden="true"></i>
+                  {{ 'topbar.action.admin_business_account'|trans({}, 'messages') }}
+                </a>
+              </div>
+            {% elseif cart is not empty and cart.restaurant is not empty and cart.state == 'cart' %}
+              <div class="text-center">
+                <a href="{{ path('order') }}" class="btn btn-md bg-primary mt-3">
+                  {{ 'registration.after_confirmation_continue_order'|trans }}
+                  <i class="fa fa-angle-right ml-2" aria-hidden="true"></i>
+                </a>
+              </div>
+            {% elseif targetUrl %}
+              <p class="text-center mt-2">
+                <a href="{{ targetUrl }}">
+                  {{ 'registration.back'|trans }}
+                </a>
+              </p>
+            {% else %}
+              <p class="mt-2">{{ 'registration.after_confirmation_redirect_to_dashboard'|trans }}</p>
+              <a href="{{ is_granted('DASHBOARD_VIEW') ? path('dashboard') : path('profile_edit') }}" class="btn btn-md btn-primary mt-3">
+                {{ 'registration.go_to_dashboard'|trans }}
+              </a>
+            {% endif %}
+          </div>
+        </div>
+        {% if businessAccountManager %}
+          <div class="flex justify-end">
+            <div class="info-section rounded mt-0 mr-0">
+              {% include '_partials/profile/invitation_link.html.twig' with {
+                'title': 'registration.confirm.invitation.link.title'
+              } %}
+            </div>
+          </div>
+        {% endif %}
+      {% endblock nucleos_user_content %}
+    </div>
+  </div>
+{% endblock body %}

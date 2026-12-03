@@ -1,0 +1,377 @@
+services:
+
+  postgres:
+    restart: always
+    image: ${POSTGRES_IMAGE:-postgis/postgis:16-3.4-alpine}
+    environment:
+      - POSTGRES_DB=${COOPCYCLE_DB_NAME}
+      - POSTGRES_USER=${COOPCYCLE_DB_USER}
+      - POSTGRES_PASSWORD=${COOPCYCLE_DB_PASSWORD}
+    ports:
+      - '5432:5432'
+    volumes:
+      - 'pg_data:/var/lib/postgresql/data'
+
+  redis:
+    restart: always
+    image: redis:5-alpine
+    ports:
+      - '6379:6379'
+
+  webpack:
+    build:
+      dockerfile: './docker/webpack/Dockerfile'
+      context: '.'
+    image: coopcycle/webpack
+    depends_on:
+      php:
+        condition: service_healthy
+        restart: true
+    ports:
+      - '8080:8080'
+    volumes:
+      # https://stackoverflow.com/questions/29181032/add-a-volume-to-docker-but-exclude-a-sub-folder
+      - '.:/srv/coopcycle'
+      - 'webpack_php_cache:/srv/coopcycle/var/cache'
+
+  osrm:
+    image: ${OSRM_IMAGE:-ghcr.io/project-osrm/osrm-backend:26.7-debian}
+    ports:
+      - '5000:5000'
+    volumes:
+      - './var/osrm:/data'
+    environment:
+      - OSRM_FILENAME=data.osrm
+    command: sh -c "if [ -f \"/data/$$OSRM_FILENAME.mldgr\" ]; then osrm-routed --algorithm mld \"/data/$$OSRM_FILENAME\"; else echo \"Missing /data/$$OSRM_FILENAME.mldgr. Run 'make osrm'.\"; fi"
+
+  valhalla:
+    image: ghcr.io/valhalla/valhalla-scripted:latest
+    profiles: ['valhalla']
+    ports:
+      - '8002:8002'
+    volumes:
+      - './var/valhalla:/custom_files'
+    environment:
+      # The valhalla-scripted image downloads the OSM PBF on first boot,
+      # builds the tile set, then starts the routing service on :8002.
+      - tile_urls=https://coopcycle-assets.sfo2.digitaloceanspaces.com/osm/paris-france.osm.pbf
+    restart: unless-stopped
+
+  php:
+    build:
+      dockerfile: './docker/php/Dockerfile'
+      context: '.'
+    image: coopcycle/php:${PHP_VERSION:-8.5}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      - postgres
+      - redis
+      - osrm
+      - stripe_mock
+    links:
+      - osrm
+      - stripe_mock
+      - browserless
+    environment:
+      # Make sure "base_url" has a trailing slash
+      # https://github.com/FriendsOfBehat/SymfonyExtension/issues/124
+      - 'BEHAT_PARAMS={"extensions":{"Behat\\MinkExtension":{"base_url": "http://nginx_test:80/"}}}'
+      - GOOGLE_API_KEY
+      - STRIPE_PUBLISHABLE_KEY
+      - STRIPE_SECRET_KEY
+      - STRIPE_CONNECT_CLIENT_ID
+      - GEOCODE_EARTH_API_KEY
+    volumes:
+      - './:/var/www/html:cached'
+      - 'php_logs:/var/www/html/var/logs'
+      - 'php_cache:/var/www/html/var/cache'
+      - 'php_profiles:/var/www/html/var/profiles'
+      - 'php_public_images:/var/www/html/web/images'
+    cap_add:
+      - SYS_ADMIN
+
+  php_worker:
+    build:
+      dockerfile: './docker/php_worker/Dockerfile'
+      context: '.'
+      args:
+        PHP_VERSION: ${PHP_VERSION:-8.5}
+    image: coopcycle/php_worker:${PHP_VERSION:-8.5}
+    depends_on:
+      - php
+    restart: always
+    environment:
+      - APP_ENV
+      - GOOGLE_API_KEY
+      - STRIPE_PUBLISHABLE_KEY
+      - STRIPE_SECRET_KEY
+    volumes:
+      - './:/var/www/html:cached'
+      - 'php_logs:/var/www/html/var/logs'
+      - 'php_cache:/var/www/html/var/cache'
+      - 'php_public_images:/var/www/html/web/images'
+
+  nginx:
+    image: 'nginx:1.25-alpine'
+    depends_on:
+      - php
+      - centrifugo
+    ports:
+      - '80:80'
+    volumes:
+      - './docker/nginx/conf.d:/etc/nginx/conf.d:ro'
+      - './web:/var/www/html/web:ro'
+      - './vendor:/var/www/html/vendor:ro'
+      - 'php_public_images:/var/www/html/web/images:ro'
+
+  nginx_test:
+    image: 'nginx:1.25-alpine'
+    depends_on:
+      - php
+    ports:
+      - '9080:80'
+    volumes:
+      - './docker/nginx_test/conf.d:/etc/nginx/conf.d:ro'
+      - './web:/var/www/html/web:ro'
+      - './vendor:/var/www/html/vendor:ro'
+      - 'php_public_images:/var/www/html/web/images:ro'
+
+  smtp:
+    image: namshi/smtp
+    ports:
+      - 25:25
+
+  stripe_mock:
+    image: stripe/stripe-mock:v0.205.0
+    ports:
+      - '12111:12111'
+
+  browserless:
+    image: browserless/chrome
+    environment:
+      - DEBUG=browserless/chrome*
+
+  mjml:
+    image: adrianrudnik/mjml-server:2.4.0
+    ports:
+      - 8889:80
+    environment:
+      - CORS=*
+      - MJML_KEEP_COMMENTS=true
+      - MJML_VALIDATION_LEVEL=strict
+      - MJML_MINIFY=false
+
+  # https://docs.rustfs.com/en/installation/container/docker
+  # Console is available at http://localhost:9001/rustfs/console/
+  rustfs:
+    image: rustfs/rustfs:1.0.0
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - rustfs_data:/data
+    environment:
+      - RUSTFS_VOLUMES=/data
+      - RUSTFS_ADDRESS=0.0.0.0:9000
+      - RUSTFS_CONSOLE_ADDRESS=0.0.0.0:9001
+      - RUSTFS_CONSOLE_ENABLE=true
+      - RUSTFS_ACCESS_KEY=${S3_CREDENTIALS_KEY}
+      - RUSTFS_SECRET_KEY=${S3_CREDENTIALS_SECRET}
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      default:
+        # Keeps old .env files (S3_ENDPOINT=http://minio:9000)
+        # and existing ClickHouse S3Queue tables working
+        aliases:
+          - minio
+
+  s3_init:
+    image: amazon/aws-cli:2.17.0
+    depends_on:
+      rustfs:
+        condition: service_healthy
+    environment:
+      - AWS_ACCESS_KEY_ID=${S3_CREDENTIALS_KEY}
+      - AWS_SECRET_ACCESS_KEY=${S3_CREDENTIALS_SECRET}
+      - AWS_DEFAULT_REGION=${S3_REGION}
+      - AWS_ENDPOINT_URL=http://rustfs:9000
+    volumes:
+      - ./docker/rustfs:/rustfs:ro
+    entrypoint: ["/rustfs/init.sh"]
+
+  tile38:
+    image: tile38/tile38
+
+  vroom:
+    image: vroomvrp/vroom-docker:v1.8.0
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./vroom-conf/:/conf
+    environment:
+      - VROOM_ROUTER=osrm  # router to use, osrm or ors
+    depends_on:
+      - osrm
+
+  sonic:
+    image: valeriansaliou/sonic:v1.3.0
+    ports:
+      - "1491:1491"
+    volumes:
+      - ./sonic.cfg:/etc/sonic.cfg
+
+  centrifugo:
+    image: centrifugo/centrifugo:v4
+    ports:
+      - "8100:8000"
+    depends_on:
+      - redis
+    environment:
+      - CENTRIFUGO_TOKEN_HMAC_SECRET_KEY
+      - CENTRIFUGO_API_KEY
+      - CENTRIFUGO_ENGINE=redis
+      - CENTRIFUGO_REDIS_ADDRESS=redis://redis:6379
+      - CENTRIFUGO_ADMIN=true
+      - CENTRIFUGO_ADMIN_PASSWORD=centrifugo
+      - CENTRIFUGO_ADMIN_SECRET=centrifugo
+      - CENTRIFUGO_ALLOWED_ORIGINS=*
+      - CENTRIFUGO_RECOVER=true
+      - CENTRIFUGO_HISTORY_SIZE=10
+      - CENTRIFUGO_HISTORY_TTL=300s
+      - CENTRIFUGO_USE_CLIENT_PROTOCOL_V1_BY_DEFAULT=true
+      - CENTRIFUGO_SKIP_USER_CHECK_IN_SUBSCRIPTION_TOKEN=true
+      - CENTRIFUGO_ALLOW_USER_LIMITED_CHANNELS=true
+
+  # https://cube.dev/docs/getting-started-docker
+  cube:
+    image: cubejs/cube:v1.2
+    ports:
+      - 4000:4000
+    depends_on:
+      - postgres
+      - rustfs
+      - clickhouse
+    environment:
+      - CUBEJS_DB_TYPE=postgres
+      - CUBEJS_DB_HOST=${COOPCYCLE_DB_HOST}
+      - CUBEJS_DB_PORT=${COOPCYCLE_DB_PORT}
+      # - CUBEJS_DB_NAME=${COOPCYCLE_DB_NAME}
+      - CUBEJS_DB_USER=${COOPCYCLE_DB_USER}
+      - CUBEJS_DB_PASS=${COOPCYCLE_DB_PASSWORD}
+      - CUBEJS_WEB_SOCKETS=true
+      - CUBEJS_DEV_MODE=true
+      - CUBEJS_API_SECRET
+      - CUBEJS_SCHEMA_PATH=schema
+      - CUBEJS_CACHE_AND_QUEUE_DRIVER=memory
+      - CLICKHOUSE_DB=${CLICKHOUSE_DB:-coopcycle}
+      - CLICKHOUSE_USER=${CLICKHOUSE_USER:-coopcycle}
+      - CLICKHOUSE_PASSWORD=${CLICKHOUSE_PASSWORD:-coopcycle}
+    volumes:
+      - ./cube:/cube/conf/schema
+      - ./cube.js:/cube/conf/cube.js
+    attach: false
+    profiles:
+      - data
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:25.8
+    hostname: clickhouse
+    ports:
+      - "8123:8123"
+      - "9002:9000"
+    depends_on:
+      - rustfs
+    environment:
+      # https://hub.docker.com/r/clickhouse/clickhouse-server/#how-to-create-default-database-and-user-on-starting
+      - CLICKHOUSE_DB=${CLICKHOUSE_DB:-coopcycle}
+      - CLICKHOUSE_USER=${CLICKHOUSE_USER:-coopcycle}
+      - CLICKHOUSE_PASSWORD=${CLICKHOUSE_PASSWORD:-coopcycle}
+      # https://clickhouse.com/docs/integrations/s3
+      - AWS_ACCESS_KEY_ID=${S3_CREDENTIALS_KEY:-minio}
+      - AWS_SECRET_ACCESS_KEY=${S3_CREDENTIALS_SECRET:-coopcycle}
+    volumes:
+      - clickhouse_data:/var/lib/clickhouse
+      - clickhouse_logs:/var/log/clickhouse-server
+      - ./clickhouse/config.d:/etc/clickhouse-server/config.d:ro
+      - ./clickhouse/docker-entrypoint-initdb.d:/docker-entrypoint-initdb.d:ro
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+    profiles:
+      - data
+
+  typesense:
+    image: typesense/typesense:0.22.2
+    ports:
+      - 8108:8108
+    environment:
+      - TYPESENSE_API_KEY
+      - TYPESENSE_DATA_DIR=/data
+    volumes:
+      - typesense_data:/data
+    attach: false
+
+  odoo-web:
+    image: odoo:17.0
+    depends_on:
+      - odoo-db
+    ports:
+      - "8069:8069"
+    environment:
+      - HOST=odoo-db
+      - PORT=5433
+    volumes:
+      - odoo-web-data:/var/lib/odoo
+    profiles:
+      - devOdoo
+
+  odoo-db:
+    image: postgres:15
+    ports:
+      - "5433:5433"
+    environment:
+      - POSTGRES_DB=postgres
+      - POSTGRES_PASSWORD=odoo
+      - POSTGRES_USER=odoo
+      - PGPORT=5433
+    volumes:
+      - odoo-db-data:/var/lib/postgresql/data
+    profiles:
+      - devOdoo
+
+  recommender:
+    build:
+      dockerfile: './recommender/Dockerfile'
+      context: '.'
+    image: coopcycle/recommender
+    environment:
+      - MODEL_DIR=/models
+    volumes:
+      - recommender_models:/models
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+volumes:
+  clickhouse_data:
+  clickhouse_logs:
+  pg_data:
+  php_cache:
+  php_profiles:
+  rustfs_data:
+  typesense_data:
+  webpack_php_cache:
+  php_logs:
+  php_public_images:
+  odoo-web-data:
+  odoo-db-data:
+  recommender_models:

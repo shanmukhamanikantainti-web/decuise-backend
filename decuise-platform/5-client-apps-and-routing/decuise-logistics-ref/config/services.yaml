@@ -1,0 +1,2156 @@
+imports:
+  - { resource: services/forms.yml }
+  - { resource: services/serializer.yml }
+  - { resource: services/twig.yml }
+  - { resource: services/validators.yml }
+  - { resource: services/commands.yml }
+  - { resource: services/doctrine_extensions.yml }
+  - { resource: services/zelty.yml }
+
+# Learn more about services, parameters and containers at
+# http://symfony.com/doc/current/book/service_container.html
+parameters:
+  sylius_cart_restaurant_session_key_name: _coopcycle.sylius.cart.restaurant
+  shift_planning_enabled: '%env(bool:SHIFT_PLANNING_ENABLED)%'
+  referral_program_enabled: '%env(bool:REFERRAL_PROGRAM_ENABLED)%'
+  apns_default_is_production_env: true
+  env(COOPCYCLE_PUBLIC_KEY_FILE): "%kernel.project_dir%/var/jwt/public.pem"
+  env(COOPCYCLE_PRIVATE_KEY_FILE): "%kernel.project_dir%/var/jwt/private.pem"
+  env(APP_PUBLIC_DIR): "%kernel.project_dir%/web"
+  env(APP_LOG_DIR): "%kernel.logs_dir%"
+  env(APP_VERSION): dev-master
+  env(COOPCYCLE_RECOMMENDER_URL): 'http://recommender:8000/'
+  # Defaults so the app boots on OSRM even when these are unset in the environment.
+  env(COOPCYCLE_ROUTING_ENGINE): 'osrm'
+  env(COOPCYCLE_VALHALLA_HOST): 'valhalla:8002'
+  secret: "%env(APP_SECRET)%"
+  country_iso: "%env(COOPCYCLE_COUNTRY)%"
+  region_iso: "%env(COOPCYCLE_REGION)%"
+  coopcycle.locale: "%env(COOPCYCLE_LOCALE)%"
+  locale: "%coopcycle.locale%"
+  database_driver:   pdo_pgsql
+  database_host:     "%env(COOPCYCLE_DB_HOST)%"
+  database_port:     "%env(COOPCYCLE_DB_PORT)%"
+  database_name:     "%env(COOPCYCLE_DB_NAME)%"
+  database_user:     "%env(COOPCYCLE_DB_USER)%"
+  database_password: "%env(COOPCYCLE_DB_PASSWORD)%"
+  locale_regex: an|ca|fr|en|es|eu|de|hu|it|pl|pt_BR|pt_PT|da
+  router.request_context.scheme: 'http'
+  router.request_context.host: "%env(APP_HOST)%"
+  loopeat_enabled: '%env(bool:LOOPEAT_ENABLED)%'
+  loopeat_base_url: '%env(LOOPEAT_BASE_URL)%'
+  loopeat_client_id: '%env(LOOPEAT_CLIENT_ID)%'
+  loopeat_client_secret: '%env(LOOPEAT_CLIENT_SECRET)%'
+  tile38_fleet_key: '%database_name%:fleet'
+  tile38_doorstep_chan_namespace: '%database_name%'
+  centrifugo_namespace: '%database_name%'
+  cors_allow_origin: http://localhost
+  jwt_public_key_path: "%env(COOPCYCLE_PUBLIC_KEY_FILE)%"
+  jwt_private_key_path: "%env(COOPCYCLE_PRIVATE_KEY_FILE)%"
+  transactional_address: "%env(COOPCYCLE_MAIL_SENDER_ADDRESS)%"
+  transactional_sender_name: "%env(COOPCYCLE_MAIL_SENDER_NAME)%"
+  osrm_host: "%env(COOPCYCLE_OSRM_HOST)%"
+  valhalla_host: "%env(COOPCYCLE_VALHALLA_HOST)%"
+  routing_engine: "%env(COOPCYCLE_ROUTING_ENGINE)%"
+  routing_profile: 'bicycle'
+  is_demo: "%env(bool:COOPCYCLE_DEMO)%"
+  sentry_public_dsn: "%env(COOPCYCLE_SENTRY_DSN)%"
+  foodtech_enabled: "%env(bool:COOPCYCLE_FOODTECH_ENABLED)%"
+  b2b_enabled: '%env(bool:COOPCYCLE_B2B_ENABLED)%'
+  sonic_namespace: '%database_name%'
+  sonic_secret_password: '%env(SONIC_SECRET_PASSWORD)%'
+  restaurant_menu_cache_annotation: 'restaurant_menu_v0.5'
+  restaurant_caption_cache_annotation: 'restaurant_caption_v0.1'
+  avatar_dir: '%env(APP_PUBLIC_DIR)%/images/avatars/'
+  centrifugo_tracking_channel: '$%centrifugo_namespace%_tracking'
+  edenred_enabled: '%env(bool:EDENRED_ENABLED)%'
+  nucleos_profile.registration.confirmation.enabled: false
+  craue_config.cache_adapter.class: Craue\ConfigBundle\CacheAdapter\SymfonyCacheComponentAdapter
+  vytal_enabled: '%env(bool:VYTAL_ENABLED)%'
+  en_boite_le_plat_enabled: '%env(bool:EN_BOITE_LE_PLAT_ENABLED)%'
+  dv4cul_enabled: '%env(bool:DV4CUL_ENABLED)%'
+  typesense_shops_collection_name: "shops"
+  typesense_products_collection_name: "products"
+  colisactiv_enabled: '%env(bool:COLISACTIV_ENABLED)%'
+  group_orders_enabled: '%env(bool:GROUP_ORDERS_ENABLED)%'
+  business_account_enabled: '%env(bool:BUSINESS_ACCOUNT_ENABLED)%'
+  transporters_config: '%env(json:TRANSPORTERS_CONFIG)%'
+  rdc_connections_default: []
+  rdc_connections: '%env(default:rdc_connections_default:json:RDC_CONNECTIONS)%'
+  billing_enabled: '%env(bool:BILLING_ENABLED)%'
+  cyke_enabled: '%env(bool:CYKE_ENABLED)%'
+  package_delivery_ui_price_breakdown_enabled_default: true
+  package_delivery_ui_price_breakdown_enabled: '%env(default:package_delivery_ui_price_breakdown_enabled_default:bool:PACKAGE_DELIVERY_UI_PRICE_BREAKDOWN_ENABLED)%'
+  shopify_api_key: '%env(SHOPIFY_API_KEY)%'
+  shopify_api_secret: '%env(SHOPIFY_API_SECRET)%'
+  shopify_gateway_secret: '%env(SHOPIFY_GATEWAY_SECRET)%'
+  # Theme app extension UUID, used to deep-link the cart date picker into a
+  # merchant's theme. Read it from the theme_app_extension module in
+  # shopify-app/.shopify/deploy-bundle/manifest.json after `shopify app deploy`;
+  # only override it when running your own Shopify app.
+  shopify_theme_extension_uuid_default: '019f04e9-810f-72fb-a20f-4a1a7fafc774'
+  shopify_theme_extension_uuid: '%env(default:shopify_theme_extension_uuid_default:SHOPIFY_THEME_EXTENSION_UUID)%'
+
+services:
+
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+    bind:
+      $locale: "%env(COOPCYCLE_LOCALE)%"
+      $country: "%country_iso%"
+      $environment: "%kernel.environment%"
+      $packageDeliveryUiPriceBreakdownEnabled: "%package_delivery_ui_price_breakdown_enabled%"
+      $taxIncl: '%env(bool:COOPCYCLE_TAX_INCL)%'
+      $appName: '%env(COOPCYCLE_APP_NAME)%'
+      Symfony\Contracts\HttpClient\HttpClientInterface $recommenderClient: '@recommender.client'
+      $shopifyApiKey: '%shopify_api_key%'
+      $shopifyApiSecret: '%shopify_api_secret%'
+      $shopifyGatewaySecret: '%shopify_gateway_secret%'
+      $shopifyThemeExtensionUuid: '%shopify_theme_extension_uuid%'
+      $zeltyWebhookSecret: '%zelty_webhook_secret%'
+
+  # For some cache pools, want *STABLE* cache keys between deploys.
+  # To achieve this, we *EXPLICITLY* set a namespace,
+  # so that Symfony doesn't use "framework.cache.prefix_seed",
+  # which changes between different versions of the kernel.
+  #
+  # https://symfony.com/doc/current/cache.html#creating-custom-namespaced-pools
+  restart_workers_signal.cache:
+    parent: cache.adapter.redis
+    tags:
+      - { name: cache.pool, provider: snc_redis.default, namespace: messenger }
+
+  cache.messenger.restart_workers_signal: '@restart_workers_signal.cache'
+
+  craue_config_cache_provider:
+    parent: 'craue_config.cache'
+    tags:
+      - { name: cache.pool, namespace: craue_config }
+
+  AppBundle\Action\:
+    resource: '../src/Action/*'
+    tags: ['controller.service_arguments']
+
+  # Same channel again, so the count of who still writes whole lists can be
+  # read against the unassignment warnings it explains.
+  AppBundle\Action\TaskList\SetItems:
+    tags:
+      - { name: controller.service_arguments }
+      - { name: monolog.logger, channel: coopcycle.logistics }
+
+  AppBundle\EventSubscriber\:
+    resource: '../src/EventSubscriber/*'
+
+  AppBundle\Service\:
+    resource: '../src/Service/*'
+
+  AppBundle\Message\:
+    resource: '../src/Message/*'
+
+  AppBundle\MessageHandler\:
+    resource: '../src/MessageHandler/*'
+
+  AppBundle\Scheduler\:
+    resource: '../src/Scheduler/*'
+    arguments:
+      $databaseName: '%database_name%'
+
+  AppBundle\Controller\:
+    resource: '../src/Controller'
+    tags: ['controller.service_arguments']
+
+  AppBundle\SearchQuery\:
+    resource: '../src/SearchQuery/*'
+    # A static helper shared by the services here, not a service itself.
+    exclude: '../src/SearchQuery/CustomerSearch.php'
+    tags: ['controller.service_arguments']
+
+  # AppBundle\Api\DataTransformer\:
+  #   resource: '../src/Api/DataTransformer/*'
+
+  AppBundle\Api\State\:
+    resource: '../src/Api/State/*'
+
+  # Same channel as the other dispatch logs, so the If-Match coverage signal
+  # sits beside the warnings it is meant to be read against.
+  AppBundle\Api\State\TourProcessor:
+    tags:
+      - { name: monolog.logger, channel: coopcycle.logistics }
+
+  AppBundle\Api\Filter\:
+    resource: '../src/Api/Filter/*'
+    tags: ['api_platform.filter']
+
+  AppBundle\ExpressionLanguage\:
+    resource: '../src/ExpressionLanguage/*'
+
+  AppBundle\Pricing\:
+    resource: '../src/Pricing/*'
+
+  AppBundle\Doctrine\EntityPreloader\:
+    resource: '../src/Doctrine/EntityPreloader/*'
+
+  AppBundle\Twig\Components\:
+    resource: '../src/Twig/Components/*'
+
+  coopcycle.repository.restaurant: '@AppBundle\Entity\RestaurantRepository'
+
+  coopcycle.preparation_time_calculator: '@AppBundle\Utils\PreparationTimeCalculator'
+  coopcycle.shipping_time_calculator: '@AppBundle\Utils\ShippingTimeCalculator'
+  coopcycle.shipping_date_filter:
+    alias: AppBundle\Utils\ShippingDateFilter
+    public: true
+  coopcycle.order_timeline_calculator:
+    alias: AppBundle\Utils\OrderTimelineCalculator
+    public: true
+  coopcycle.utils.order_text_encoder: '@AppBundle\Utils\OrderTextEncoder'
+  coopcycle.order_number_assigner: '@AppBundle\Sylius\Order\OrderNumberAssigner'
+  coopcycle.utils.restaurant_filter: '@AppBundle\Utils\RestaurantFilter'
+  coopcycle.expression_language:
+    alias: AppBundle\ExpressionLanguage\ExpressionLanguage
+    public: true
+  coopcycle.tag_manager: '@AppBundle\Service\TagManager'
+  coopcycle.geocoder: '@AppBundle\Service\Geocoder'
+  coopcycle.task_manager: '@AppBundle\Service\TaskManager'
+  coopcycle.order_manager: '@AppBundle\Service\OrderManager'
+  coopcycle.delivery.manager: '@AppBundle\Service\DeliveryManager'
+  coopcycle.stripe_manager: '@AppBundle\Service\StripeManager'
+  coopcycle.settings_manager:
+    alias: AppBundle\Service\SettingsManager
+    public: true
+  coopcycle.email_manager: '@AppBundle\Service\EmailManager'
+  coopcycle.remote_push_notification_manager: '@AppBundle\Service\RemotePushNotificationManager'
+  coopcycle.price_formatter: '@AppBundle\Utils\PriceFormatter'
+
+  Doctrine\ORM\Mapping\Driver\AttributeReader: ~
+
+  Sylius\Component\Currency\Context\CurrencyContextInterface: '@sylius.context.currency'
+  Sylius\Component\Order\Context\CartContextInterface: '@sylius.context.cart.composite'
+  Sylius\Component\Channel\Repository\ChannelRepositoryInterface: '@sylius.repository.channel'
+  Sylius\Component\Channel\Context\ChannelContextInterface: '@sylius.context.channel.composite'
+  Redis:
+    alias: 'snc_redis.default'
+    public: true
+  Sylius\Bundle\CurrencyBundle\Templating\Helper\CurrencyHelperInterface: '@sylius.templating.helper.currency'
+  Nucleos\UserBundle\Util\UserManipulator:
+    alias: 'nucleos_user.util.user_manipulator'
+    public: true
+  Lexik\Bundle\JWTAuthenticationBundle\Services\JWTManagerInterface: '@lexik_jwt_authentication.jwt_manager'
+  Liip\ImagineBundle\Service\FilterService: '@liip_imagine.service.filter'
+  League\Flysystem\MountManager: '@oneup_flysystem.mount_manager'
+  AppBundle\Service\RoutingInterface: '@routing_service'
+
+  League\Flysystem\Filesystem $taskImportsFilesystem: '@task_imports_filesystem'
+  League\Flysystem\Filesystem $receiptsFilesystem: '@receipts_filesystem'
+  League\Flysystem\Filesystem $ediMessagesFilesystem: '@edi_messages_filesystem'
+  League\Flysystem\Filesystem $incidentImagesFilesystem: '@incident_images_filesystem'
+  League\Flysystem\Filesystem $documentsFilesystem: '@documents_filesystem'
+  League\Flysystem\Filesystem $emailTemplatesFilesystem: '@email_templates_filesystem'
+
+  Nucleos\UserBundle\Util\Canonicalizer: '@nucleos_user.util.canonicalizer.simple'
+
+  Spatie\GuzzleRateLimiterMiddleware\Store: '@AppBundle\Geocoder\RateLimiterStore'
+
+  # Autowiring variables in controllers
+  Doctrine\Persistence\ObjectRepository $productRepository: '@sylius.repository.product'
+  AppBundle\Entity\Sylius\TaxonRepository $taxonRepository: '@sylius.repository.taxon'
+  Sylius\Component\Product\Repository\ProductOptionRepositoryInterface $productOptionRepository: '@sylius.repository.product_option'
+  Sylius\Component\Resource\Factory\FactoryInterface $taxonFactory: '@sylius.factory.taxon'
+  Sylius\Component\Resource\Factory\FactoryInterface $productFactory: '@sylius.factory.product'
+  Sylius\Component\Resource\Factory\FactoryInterface $productOptionFactory: '@sylius.factory.product_option'
+  Sylius\Component\Resource\Factory\FactoryInterface $promotionRuleFactory: '@sylius.factory.promotion_rule'
+  Sylius\Component\Resource\Factory\FactoryInterface $promotionFactory: '@sylius.factory.promotion'
+  League\Flysystem\Filesystem $assetsFilesystem: '@assets_filesystem'
+  Redis $tile38: '@snc_redis.tile38'
+  Sylius\Component\Resource\Repository\RepositoryInterface $taxRateRepository: '@sylius.repository.tax_rate'
+  League\Flysystem\Filesystem $taskImagesFilesystem: '@task_images_filesystem'
+  Nucleos\ProfileBundle\Mailer\RegistrationMailer: '@nucleos_profile.mailer.simple'
+  Lcobucci\JWT\Configuration $cubeJsJwtConfiguration: '@cubejs.jwt.config'
+  Hashids\Hashids $hashids8: '@hashids.8'
+  Hashids\Hashids $hashids12: '@hashids.12'
+  Hashids\Hashids $hashids16: '@hashids.16'
+  Hashids\Hashids $hashids32: '@hashids.32'
+  BenjaminFavre\OAuthHttpClient\OAuthHttpClient $woopitClient: '@woopit.oauth_http_client'
+  ACSEO\TypesenseBundle\Finder\CollectionFinderInterface $typesenseShopsFinder: '@typesense.finder.shops'
+  ACSEO\TypesenseBundle\Manager\CollectionManager: '@typesense.collection_manager'
+  ACSEO\TypesenseBundle\Manager\DocumentManager: '@typesense.document_manager'
+  ACSEO\TypesenseBundle\Client\CollectionClient: '@typesense.collection_client'
+  ACSEO\TypesenseBundle\Client\TypesenseClient: '@typesense.client'
+  Symfony\Bridge\PsrHttpMessage\HttpMessageFactoryInterface: '@league.oauth2_server.factory.psr_http'
+  League\Flysystem\Filesystem $restaurantImagesFilesystem: '@restaurant_images_filesystem'
+  League\Flysystem\Filesystem $deliveryImportsFilesystem: '@delivery_imports_filesystem'
+  League\Flysystem\Filesystem $zeltyCatalogImportsFilesystem: '@zelty_catalog_imports_filesystem'
+  Kreait\Firebase\Contract\Messaging $firebaseMessaging: '@kreait_firebase.coopcycle.messaging'
+  Sylius\Component\Order\Processor\OrderProcessorInterface $orderPaymentProcessor: '@sylius.order_processing.order_payment_processor'
+  ApiPlatform\State\ProcessorInterface $persistProcessor: '@api_platform.doctrine.orm.state.persist_processor'
+  Sylius\Component\Resource\Factory\FactoryInterface $orderItemFactory: '@sylius.factory.order_item'
+  Sylius\Component\Resource\Repository\RepositoryInterface $customerRepository: '@sylius.repository.customer'
+  Sylius\Component\Resource\Factory\FactoryInterface $customerFactory: '@sylius.factory.customer'
+  Symfony\Component\HttpFoundation\Session\Storage\NativeSessionStorageFactory: '@session.storage.factory.native'
+  Sylius\Component\Promotion\Checker\Eligibility\PromotionEligibilityCheckerInterface $promotionExpirationChecker: '@promotion.expiration_checker'
+  Sylius\Component\Promotion\Checker\Eligibility\PromotionCouponEligibilityCheckerInterface $promotionCouponExpirationChecker: '@promotion_coupon.expiration_checker'
+  Symfony\Contracts\HttpClient\HttpClientInterface $pawapayClient: '@pawapay.client'
+
+  AppBundle\Routing\FoodtechEnabledAwareLoader:
+    arguments:
+      $isFoodtechEnabled: '%foodtech_enabled%'
+    tags: [routing.loader]
+
+  AppBundle\Controller\OrderController:
+    arguments:
+      $objectManager: '@sylius.manager.order'
+      $orderFactory: '@sylius.factory.order'
+      $environment: '%kernel.environment%'
+
+  AppBundle\LoopEat\Client:
+    arguments:
+      $config: { base_uri: "%loopeat_base_url%" }
+    calls:
+      - method: setLoopEatClientId
+        arguments:
+          - '%loopeat_client_id%'
+      - method: setLoopEatClientSecret
+        arguments:
+          - '%loopeat_client_secret%'
+    tags:
+      - { name: monolog.logger, channel: loopeat }
+
+  AppBundle\LoopEat\Context: ~
+
+  AppBundle\LoopEat\ContextInitializer:
+    tags:
+      - { name: monolog.logger, channel: loopeat }
+
+  AppBundle\Controller\RestaurantController:
+    arguments:
+      $validator: '@validator'
+      $productRepository: '@sylius.repository.product'
+      $orderItemRepository: '@sylius.repository.order_item'
+      $orderItemFactory: '@sylius.factory.order_item'
+      $productVariantResolver: '@coopcycle.sylius.product_variant_resolver.lazy'
+      $orderItemQuantityModifier: '@sylius.order_item_quantity_modifier'
+      $orderModifier: '@sylius.order_modifier'
+      $serializer: '@serializer'
+      $environment: '%kernel.environment%'
+
+  AppBundle\Controller\LoopEatController:
+    arguments:
+      $loopeatBaseUrl: '%loopeat_base_url%'
+      $loopeatClientId: '%loopeat_client_id%'
+      $loopeatClientSecret: '%loopeat_client_secret%'
+      $loopeatOAuthFlow: '%env(LOOPEAT_OAUTH_FLOW)%'
+    tags:
+      - { name: monolog.logger, channel: loopeat }
+
+  AppBundle\Controller\StripeController:
+    arguments:
+      $secret: '%secret%'
+      $debug: '%kernel.debug%'
+      $adjustmentFactory: '@sylius.factory.adjustment'
+    tags:
+      - { name: monolog.logger, channel: stripe }
+
+  AppBundle\Controller\EdenredController:
+    tags:
+      - { name: monolog.logger, channel: edenred }
+
+  AppBundle\Controller\EmbedController:
+    arguments:
+      $customerRepository: '@sylius.repository.customer'
+      $customerFactory: '@sylius.factory.customer'
+
+  AppBundle\Controller\AdminController:
+    arguments:
+      $promotionRuleFactory: '@sylius.factory.promotion_rule'
+      $promotionFactory: '@sylius.factory.promotion'
+      $optinExportUsersEnabled: '%env(bool:OPTIN_EXPORT_USERS_ENABLED)%'
+      $incidentImagesFilesystem: '@incident_images_filesystem'
+      $edifactFilesystem: '@edi_messages_filesystem'
+      $platformLocale: '%env(COOPCYCLE_LOCALE)%'
+      $rdcEnabled: '%env(bool:RDC_ENABLED)%'
+
+  AppBundle\Service\Precog\PrecogTracker:
+    arguments:
+      $redis:   '@snc_redis.default'
+      $secret:  '%env(APP_SECRET)%'
+      $enabled: '%env(bool:PRECOG_ENABLED)%'
+
+  AppBundle\Controller\Admin\CustomerSegmentationController:
+    arguments:
+      $rfmEnabled:      '%env(bool:RFM_ENABLED)%'
+      $settingsManager: '@AppBundle\Service\SettingsManager'
+
+  AppBundle\Controller\Admin\ReferralProgramController:
+    arguments:
+      $referralProgramEnabled: '%env(bool:REFERRAL_PROGRAM_ENABLED)%'
+
+  AppBundle\Service\Referral\ReferralProgramStatus:
+    arguments:
+      $envEnabled: '%env(bool:REFERRAL_PROGRAM_ENABLED)%'
+
+  AppBundle\Controller\Admin\LoyaltyProgramController:
+    arguments:
+      $loyaltyProgramEnabled: '%env(bool:LOYALTY_PROGRAM_ENABLED)%'
+
+  AppBundle\Service\Loyalty\LoyaltyProgramStatus:
+    arguments:
+      $envEnabled: '%env(bool:LOYALTY_PROGRAM_ENABLED)%'
+
+  AppBundle\Controller\Admin\MarketingController:
+    arguments:
+      $marketingAutomationEnabled: '%env(bool:MARKETING_AUTOMATION_ENABLED)%'
+
+  AppBundle\Service\Marketing\MarketingAutomationStatus:
+    arguments:
+      $envEnabled: '%env(bool:MARKETING_AUTOMATION_ENABLED)%'
+
+  AppBundle\Controller\Admin\GiftCardController:
+    arguments:
+      $giftCardsEnabled: '%env(bool:GIFT_CARDS_ENABLED)%'
+
+  AppBundle\Controller\GiftCardController:
+    arguments:
+      $giftCardsEnabled: '%env(bool:GIFT_CARDS_ENABLED)%'
+
+  AppBundle\Service\GiftCard\GiftCardStatus:
+    arguments:
+      $envEnabled: '%env(bool:GIFT_CARDS_ENABLED)%'
+
+  # Used to tell apart two addresses that reach the same mailbox, so someone
+  # can't refer themselves (or an account they already own) with an alias.
+  # The strategies, and crucially their order, are in the factory.
+  RZ\CanonicalEmail\EmailCanonizer:
+    factory: ['AppBundle\Service\Referral\ReferralEmailCanonizerFactory', 'create']
+
+  AppBundle\Controller\AssetsController:
+    arguments:
+      $taskImagesFilesystem: '@task_images_filesystem'
+      $incidentImagesFilesystem: '@incident_images_filesystem'
+
+  AppBundle\EventListener\LocaleListener:
+    arguments: ['%env(COOPCYCLE_LOCALE)%']
+    tags:
+      - { name: kernel.event_subscriber }
+
+  AppBundle\EventListener\SeoListener:
+    arguments:
+      $seoPage: '@sonata.seo.page.default'
+    tags:
+      - { name: kernel.event_listener, event: kernel.request }
+
+  AppBundle\EventListener\MaintenanceListener:
+    arguments:
+      $redis: '@snc_redis.default'
+      $templating: '@twig'
+    tags:
+      - { name: kernel.event_listener, event: kernel.request, method: onKernelRequest }
+
+  AppBundle\EventListener\DeprecatedOperationListener:
+    tags:
+      - { name: kernel.event_listener, event: kernel.response, method: onKernelResponse }
+
+  AppBundle\EventListener\DeauthenticatedListener:
+    tags:
+      - { name: kernel.event_listener, event: Symfony\Component\Security\Http\Event\DeauthenticatedEvent, method: logoutOnChange }
+
+  sylius.context.locale.request_based:
+    class: Sylius\Bundle\LocaleBundle\Context\RequestBasedLocaleContext
+    arguments: ['@request_stack', '@sylius.locale_provider']
+    tags:
+      - { name: sylius.context.locale, priority: 128 }
+
+  sylius.context.locale.immutable:
+    class: Sylius\Component\Locale\Context\ImmutableLocaleContext
+    arguments: ['%sylius_locale.locale%']
+    tags:
+      - { name: sylius.context.locale, priority: 64 }
+
+  sylius.context.currency.settings_aware:
+    class: AppBundle\Sylius\Currency\SettingsAwareCurrencyContext
+    arguments: ['@coopcycle.settings_manager']
+    tags:
+      - { name: sylius.context.currency }
+
+  sylius.tax_rate_resolver:
+    class: AppBundle\Sylius\Taxation\Resolver\TaxRateResolver
+    arguments:
+      $region: '%region_iso%'
+
+  AppBundle\Sylius\Taxation\Resolver\TaxRateResolverInterface: '@sylius.tax_rate_resolver'
+
+  # IMPORTANT
+  # OrderOptionsProcessor MUST be invoked BEFORE OrderFeeProcessor
+  # Otherwise, fee calculation may be wrong
+  # Promotions are applied by OrderFeeProcessor, after the delivery amount & the tip,
+  # and before the platform fee, there is no dedicated order processor for promotions
+  # We don't tag those services directly, but we use OrderOptionsFeeProcessor
+  # We also need to disable auto configuration for these services
+  # Otherwise, they will be still added automatically by Sylius; https://github.com/Sylius/Sylius/issues/12389
+
+  sylius.order_processing.order_options_processor:
+    class: AppBundle\Sylius\OrderProcessing\OrderOptionsProcessor
+    autoconfigure: false # see comment above
+    arguments:
+      $adjustmentFactory: "@sylius.factory.adjustment"
+
+  sylius.order_processing.order_fee_processor:
+    class: AppBundle\Sylius\OrderProcessing\OrderFeeProcessor
+    autoconfigure: false # see comment above
+    arguments:
+      $adjustmentFactory: "@sylius.factory.adjustment"
+      $promotionProcessor: "@sylius.promotion_processor"
+    tags:
+      - { name: monolog.logger, channel: fee_calculation }
+
+  sylius.order_processing.order_vendor_processor:
+    class: AppBundle\Sylius\OrderProcessing\OrderVendorProcessor
+    autoconfigure: false # see comment above
+    tags:
+      - { name: monolog.logger, channel: coopcycle.order_processing }
+
+  # For now, disable auto configuration for all services tagged with sylius.order_processor
+  # Otherwise they will be added (and executed) twice:
+  # Once, due to the OrderProcessorInterface https://github.com/Sylius/Sylius/issues/12389
+  # And once, due to the tag sylius.order_processor
+  # The recommended approach is to use attributes instead of tags: https://docs.sylius.com/en/latest/components_and_bundles/bundles/SyliusOrderBundle/processors.html
+
+  # should be executed before any other processor
+  AppBundle\Sylius\OrderProcessing\OrderLogStartProcessor:
+    autoconfigure: false # autoconfigure here duplicates the function of tags, see the comment above
+    tags:
+      - { name: sylius.order_processor, priority: 1000 }
+
+  AppBundle\Sylius\OrderProcessing\OrderDisabledProductProcessor:
+    autoconfigure: false # autoconfigure here duplicates the function of tags, see the comment above
+    tags:
+      - { name: sylius.order_processor, priority: 96 }
+
+  # Coupon code generation: replace Sylius' hex generator (16 symbols) with an
+  # unambiguous 31-symbol alphabet so codes are shorter and human-readable.
+  # The generator and its policy MUST share the same alphabet.
+  sylius.promotion_coupon_generator:
+    class: AppBundle\Sylius\Promotion\Generator\UnambiguousPromotionCouponGenerator
+    autoconfigure: false
+    arguments:
+      $couponFactory: "@sylius.factory.promotion_coupon"
+      $couponRepository: "@sylius.repository.promotion_coupon"
+      $objectManager: "@sylius.manager.promotion_coupon"
+      $generationPolicy: "@sylius.generator.percentage_generation_policy"
+
+  sylius.promotion_coupon_generator.percentage_policy:
+    class: AppBundle\Sylius\Promotion\Generator\AlphabetGenerationPolicy
+    autoconfigure: false
+    arguments:
+      $couponRepository: "@sylius.repository.promotion_coupon"
+
+  # IMPORTANT
+  # OrderDepositRefundProcessor must be executed *BEFORE* OrderFeeProcessor
+  # because we need to increase the platform fee for LoopEat
+
+  AppBundle\Sylius\OrderProcessing\OrderDepositRefundProcessor:
+    autoconfigure: false # autoconfigure here duplicates the function of tags, see the comment above
+    arguments:
+      $adjustmentFactory: "@sylius.factory.adjustment"
+      $loopeatProcessingFee: "%env(LOOPEAT_PROCESSING_FEE)%"
+      $loopeatProcessingFeeBehavior: "%env(LOOPEAT_PROCESSING_FEE_BEHAVIOR)%"
+    tags:
+      - { name: sylius.order_processor, priority: 52 }
+
+  sylius.order_processing.order_options_fee_processor:
+    class: AppBundle\Sylius\OrderProcessing\OrderOptionsFeeProcessor
+    autoconfigure: false # autoconfigure here duplicates the function of tags, see the comment above
+    arguments:
+      - "@sylius.order_processing.order_options_processor"
+      - "@sylius.order_processing.order_fee_processor"
+      - "@sylius.order_processing.order_vendor_processor"
+    tags:
+      - { name: sylius.order_processor, priority: 48 }
+
+  sylius.order_processing.order_taxes_processor:
+    class: AppBundle\Sylius\OrderProcessing\OrderTaxesProcessor
+    autoconfigure: false # autoconfigure here duplicates the function of tags, see the comment above
+    arguments:
+      $state: "%region_iso%"
+    tags:
+      - { name: sylius.order_processor, priority: 32 }
+
+  sylius.order_processing.order_payment_processor:
+    class: AppBundle\Sylius\OrderProcessing\OrderPaymentProcessor
+    autoconfigure: false # autoconfigure here duplicates the function of tags, see the comment above
+    tags:
+      - { name: sylius.order_processor, priority: 16 }
+
+  # should be executed after any other processor
+  AppBundle\Sylius\OrderProcessing\OrderLogFinishProcessor:
+    autoconfigure: false # autoconfigure here duplicates the function of tags, see the comment above
+    tags:
+      - { name: sylius.order_processor, priority: -100 }
+
+  sylius.promotion_action.delivery_percentage:
+    class: AppBundle\Sylius\Promotion\Action\DeliveryPercentageDiscountPromotionActionCommand
+    arguments:
+      - "@sylius.factory.adjustment"
+    tags:
+      - name: sylius.promotion_action
+        type: delivery_percentage_discount
+        label: 'sylius.form.promotion_action.delivery_percentage_discount'
+        form_type: Sylius\Bundle\PromotionBundle\Form\Type\Action\PercentageDiscountConfigurationType
+
+  sylius.promotion_action.fixed_discount:
+    class: AppBundle\Sylius\Promotion\Action\FixedDiscountPromotionActionCommand
+    arguments:
+      - "@sylius.factory.adjustment"
+    tags:
+      - name: sylius.promotion_action
+        type: order_fixed_discount
+        label: 'sylius.form.promotion_action.order_fixed_discount'
+        form_type: AppBundle\Form\Sylius\Promotion\CurrencyAwareFixedDiscountConfigurationType
+
+  sylius.promotion_action.percentage_discount:
+    class: AppBundle\Sylius\Promotion\Action\PercentageDiscountPromotionActionCommand
+    arguments:
+      - "@sylius.factory.adjustment"
+    tags:
+      - name: sylius.promotion_action
+        type: order_percentage_discount
+        label: 'sylius.form.promotion_action.order_percentage_discount'
+        form_type: Sylius\Bundle\PromotionBundle\Form\Type\Action\PercentageDiscountConfigurationType
+
+  sylius.promotion.eligibility_checker.promotion_coupon_per_customer_usage_limit:
+    class: AppBundle\Sylius\Promotion\Checker\Eligibility\PromotionCouponPerCustomerUsageLimitEligibilityChecker
+    arguments:
+      - "@sylius.repository.order"
+    tags:
+      - { name: sylius.promotion_coupon_eligibility_checker }
+
+  AppBundle\Sylius\Promotion\Checker\Rule\IsCustomerRuleChecker:
+    tags:
+      - name: sylius.promotion_rule_checker
+        type: is_customer
+        label: 'Is customer'
+        form_type: AppBundle\Form\Sylius\Promotion\Rule\IsCustomerConfigurationType
+
+  AppBundle\Sylius\Promotion\Checker\Rule\IsRestaurantRuleChecker:
+    tags:
+      - name: sylius.promotion_rule_checker
+        type: is_restaurant
+        label: 'Is restaurant'
+        form_type: AppBundle\Form\Sylius\Promotion\Rule\IsRestaurantConfigurationType
+
+  AppBundle\Sylius\Promotion\Checker\Rule\IsItemsTotalAboveRuleChecker:
+    tags:
+      - name: sylius.promotion_rule_checker
+        type: is_items_total_above
+        label: 'sylius.form.promotion_rule.item_total'
+        form_type: AppBundle\Form\Sylius\Promotion\Rule\IsItemsTotalAboveConfigurationType
+
+  AppBundle\Sylius\Promotion\Checker\Rule\IsFirstOrderRuleChecker:
+    arguments:
+      - '@sylius.repository.order'
+    tags:
+      - name: sylius.promotion_rule_checker
+        type: is_first_order
+        label: 'promotion_rule.is_first_order'
+        form_type: AppBundle\Form\Sylius\Promotion\Rule\IsFirstOrderConfigurationType
+
+  AppBundle\Sylius\Product\ProductOptionValueFactory:
+    decorates: sylius.factory.product_option_value
+    public: false
+
+  AppBundle\Sylius\Product\ProductVariantFactory:
+    decorates: sylius.factory.product_variant
+    public: false
+
+  coopcycle.sylius.factory.product_variant:
+    class: AppBundle\Sylius\Product\ProductVariantFactory
+
+  AppBundle\Sylius\Order\OrderFactory:
+    decorates: sylius.factory.order
+    arguments:
+      $factory: '@AppBundle\Sylius\Order\OrderFactory.inner'
+      $channelContext: "@sylius.context.channel"
+    public: false
+
+  coopcycle.sylius.product_variant_resolver.lazy:
+    class: AppBundle\Sylius\Product\LazyProductVariantResolver
+    arguments:
+      - "@sylius.product_variant_resolver.default"
+      - "@sylius.factory.product_variant"
+    public: true
+
+  # We override the default variant resolver
+  Sylius\Component\Product\Resolver\ProductVariantResolverInterface: '@coopcycle.sylius.product_variant_resolver.lazy'
+
+  AppBundle\Sylius\Cart\RestaurantResolver:
+    tags:
+      - { name: monolog.logger, channel: coopcycle.order_processing }
+
+  AppBundle\Sylius\Cart\SessionStorage:
+    arguments:
+      $sessionKeyName: "%sylius_cart_restaurant_session_key_name%"
+
+  AppBundle\Sylius\Cart\RestaurantCartContext:
+    arguments:
+      $orderFactory: "@sylius.factory.order"
+    tags:
+      - { name: sylius.context.cart, priority: 32 }
+
+  coopcycle.repository.zone:
+    class: Doctrine\ORM\EntityRepository
+    factory: ['@doctrine.orm.default_entity_manager', getRepository]
+    arguments:
+      - AppBundle\Entity\Zone
+
+  coopcycle.expression_language.zone.provider:
+    public: false
+    class: AppBundle\ExpressionLanguage\ZoneExpressionLanguageProvider
+    arguments: ['@coopcycle.repository.zone']
+
+  AppBundle\ExpressionLanguage\PickupExpressionLanguageProvider: ~
+
+  AppBundle\ExpressionLanguage\PriceRangeExpressionLanguageProvider: ~
+
+  AppBundle\ExpressionLanguage\PricePercentageExpressionLanguageProvider: ~
+
+  AppBundle\ExpressionLanguage\PricePerPackageExpressionLanguageProvider: ~
+
+  AppBundle\ExpressionLanguage\ExpressionLanguage:
+    arguments:
+      $cache: null
+      $providers:
+        - '@coopcycle.expression_language.zone.provider'
+        - '@AppBundle\ExpressionLanguage\PickupExpressionLanguageProvider'
+        - '@AppBundle\ExpressionLanguage\PriceRangeExpressionLanguageProvider'
+        - '@AppBundle\ExpressionLanguage\PricePercentageExpressionLanguageProvider'
+        - '@AppBundle\ExpressionLanguage\PricePerPackageExpressionLanguageProvider'
+
+  # Make our custom ExpressionLanguage the default
+  Symfony\Component\ExpressionLanguage\ExpressionLanguage: '@AppBundle\ExpressionLanguage\ExpressionLanguage'
+
+  AppBundle\EventListener\RegistrationListener:
+    arguments:
+      $confirmationEnabled: '%nucleos_profile.registration.confirmation.enabled%'
+    tags:
+      - { name: kernel.event_subscriber }
+
+  AppBundle\EventListener\WebAuthenticationListener:
+    arguments: ['@sylius.manager.order', '@sylius.context.cart']
+    tags:
+      - { name: kernel.event_subscriber }
+
+  AppBundle\EventListener\SyliusIdGeneratorSubscriber: ~
+
+  AppBundle\EventListener\LogoutSubscriber: ~
+
+  AppBundle\EventListener\TaggableSubscriber:
+    arguments: ['@coopcycle.tag_manager']
+    tags:
+      - { name: monolog.logger, channel: coopcycle.tagging }
+
+  AppBundle\Service\DeliveryManager:
+
+  AppBundle\Service\DeliveryOrderManager:
+    arguments:
+      $cashEnabled: '%env(bool:CASH_ON_DELIVERY_ENABLED)%'
+
+  AppBundle\Utils\PreparationTimeCalculator:
+    arguments:
+      - {
+          'restaurant.state == "rush" and order.itemsTotal < 2000': '20 minutes',
+          'restaurant.state == "rush" and order.itemsTotal in 2000..5000': '30 minutes',
+          'restaurant.state == "rush" and order.itemsTotal > 5000':        '45 minutes',
+          'order.itemsTotal < 2000':                                       '10 minutes',
+          'order.itemsTotal in 2000..5000':                                '15 minutes',
+          'order.itemsTotal > 5000':                                       '30 minutes'
+        }
+
+  AppBundle\Utils\ShippingTimeCalculator:
+    arguments:
+      - '@routing_service'
+
+  AppBundle\Utils\PickupTimeResolver: ~
+
+  AppBundle\Utils\PreparationTimeResolver: ~
+
+  AppBundle\Utils\ShippingDateFilter:
+    arguments:
+      $redis: "@snc_redis.default"
+    tags:
+      - { name: monolog.logger, channel: timing }
+
+  AppBundle\Utils\OrderTimelineCalculator: ~
+
+  AppBundle\Utils\RestaurantOrderStatsSorter: ~
+
+  AppBundle\Utils\OrderTimeHelper:
+    arguments:
+      $country: "%country_iso%"
+    tags:
+      - { name: monolog.logger, channel: timing }
+
+  AppBundle\Entity\Listener\:
+    resource: '../src/Entity/Listener/*'
+
+  AppBundle\Entity\Listener\CustomerListener:
+    tags:
+      - { name: doctrine.orm.entity_listener }
+
+  AppBundle\Entity\Listener\TaskListener:
+    tags:
+      - { name: doctrine.orm.entity_listener }
+
+  AppBundle\Entity\Listener\AddressListener:
+    tags:
+      - { name: doctrine.orm.entity_listener }
+
+  AppBundle\Entity\Listener\DeliveryListener:
+    tags:
+      - { name: doctrine.orm.entity_listener }
+
+  AppBundle\Entity\Listener\OrderInvitationListener:
+    tags:
+      - { name: doctrine.orm.entity_listener }
+
+  AppBundle\LoopEat\TaskListener:
+    tags:
+      - { name: doctrine.orm.entity_listener }
+
+  AppBundle\Entity\Listener\TaskRdcStatusListener:
+    arguments:
+      $rdcEnabled: '%env(bool:RDC_ENABLED)%'
+    tags:
+      - { name: doctrine.orm.entity_listener, event: postUpdate, entity: AppBundle\Entity\Task }
+
+  AppBundle\EventListener\Edifact\TaskChangedNotifier:
+    tags:
+      -
+        name: 'doctrine.orm.entity_listener'
+        event: 'postUpdate'
+        entity: AppBundle\Entity\Task
+
+  AppBundle\EventListener\Edifact\TransporterPodNotifier:
+    arguments:
+      $baseUrl: '%router.request_context.scheme%://%router.request_context.host%'
+      $locale: '%locale%'
+    tags:
+      -
+        name: 'doctrine.orm.entity_listener'
+        event: 'postPersist'
+        entity: AppBundle\Entity\TaskImage
+        method: 'postPersist'
+      -
+        name: 'doctrine.orm.entity_listener'
+        event: 'postUpdate'
+        entity: AppBundle\Entity\TaskImage
+        method: 'postUpdate'
+      - { name: 'doctrine.event_listener', event: 'postFlush' }
+
+  AppBundle\EventListener\JwtListener:
+    tags:
+      - { name: kernel.event_listener, event: lexik_jwt_authentication.on_authentication_success, method: onAuthenticationSuccess }
+
+  coopcycle.repository.task:
+    class: Doctrine\ORM\EntityRepository
+    factory: ['@doctrine.orm.default_entity_manager', getRepository]
+    arguments:
+      - AppBundle\Entity\Task
+
+  AppBundle\Entity\LocalBusinessRepository:
+    factory: ['@doctrine.orm.default_entity_manager', getRepository]
+    arguments:
+      - AppBundle\Entity\LocalBusiness
+    calls:
+      - method: setRestaurantFilter
+        arguments:
+          - '@coopcycle.utils.restaurant_filter'
+      - method: setBusinessContext
+        arguments:
+          - '@AppBundle\Business\Context'
+      - method: setSettingsManager
+        arguments:
+            - '@AppBundle\Service\SettingsManager'
+
+  AppBundle\Entity\HubRepository:
+    factory: ['@doctrine.orm.default_entity_manager', getRepository]
+    arguments:
+      - AppBundle\Entity\Hub
+
+  AppBundle\Entity\DeliveryRepository:
+    factory: ['@doctrine.orm.default_entity_manager', getRepository]
+    arguments:
+      - AppBundle\Entity\Delivery
+    calls:
+      - method: setSecret
+        arguments:
+          - '%secret%'
+      - method: setSonicClient
+        arguments:
+          - '@Psonic\Client'
+      - method: setSonicSecretPassword
+        arguments:
+          - '%sonic_secret_password%'
+      - method: setSonicNamespace
+        arguments:
+          - '%sonic_namespace%'
+
+  AppBundle\Entity\Sylius\OrderRepository:
+    factory: ['@doctrine.orm.default_entity_manager', getRepository]
+    arguments:
+      - AppBundle\Entity\Sylius\Order
+    calls: [[setDeliveryRepository, ['@AppBundle\Entity\DeliveryRepository']]]
+
+  AppBundle\Entity\Referral\ReferralRepository:
+    factory: ['@doctrine.orm.default_entity_manager', getRepository]
+    arguments:
+      - AppBundle\Entity\Referral\Referral
+
+  AppBundle\Entity\Loyalty\LoyaltyPointsEntryRepository:
+    factory: ['@doctrine.orm.default_entity_manager', getRepository]
+    arguments:
+      - AppBundle\Entity\Loyalty\LoyaltyPointsEntry
+
+  AppBundle\Entity\GiftCard\GiftCardRepository:
+    factory: ['@doctrine.orm.default_entity_manager', getRepository]
+    arguments:
+      - AppBundle\Entity\GiftCard\GiftCard
+
+  AppBundle\Entity\GiftCard\GiftCardTransactionRepository:
+    factory: ['@doctrine.orm.default_entity_manager', getRepository]
+    arguments:
+      - AppBundle\Entity\GiftCard\GiftCardTransaction
+
+  AppBundle\Entity\OrderTransferRepository:
+    factory: ['@doctrine.orm.default_entity_manager', getRepository]
+    arguments:
+      - AppBundle\Entity\OrderTransfer
+
+  AppBundle\Entity\Marketing\EmailSuppressionRepository:
+    factory: ['@doctrine.orm.default_entity_manager', getRepository]
+    arguments:
+      - AppBundle\Entity\Marketing\EmailSuppression
+
+  AppBundle\Entity\Marketing\CampaignRepository:
+    factory: ['@doctrine.orm.default_entity_manager', getRepository]
+    arguments:
+      - AppBundle\Entity\Marketing\Campaign
+
+  AppBundle\Entity\Marketing\CampaignRecipientRepository:
+    factory: ['@doctrine.orm.default_entity_manager', getRepository]
+    arguments:
+      - AppBundle\Entity\Marketing\CampaignRecipient
+
+  AppBundle\Entity\OptinConsentRepository:
+    factory: ['@doctrine.orm.default_entity_manager', getRepository]
+    arguments:
+      - AppBundle\Entity\OptinConsent
+
+  sylius.repository.order:
+    alias: AppBundle\Entity\Sylius\OrderRepository
+
+  AppBundle\Entity\Sylius\ProductOptionRepository:
+    factory: ['@doctrine.orm.default_entity_manager', getRepository]
+    arguments:
+      - AppBundle\Entity\Sylius\ProductOption
+    calls:
+      - method: setEntityManager
+        arguments: ['@doctrine.orm.default_entity_manager']
+      - method: setProductRepository
+        arguments: ['@sylius.repository.product']
+      - method: setProductOptionFactory
+        arguments: ['@sylius.factory.product_option']
+      - method: setLocaleProvider
+        arguments: ['@sylius.locale_provider']
+
+  sylius.repository.product_option:
+    alias: AppBundle\Entity\Sylius\ProductOptionRepository
+
+  AppBundle\Entity\TaskListRepository: ~
+
+  AppBundle\Entity\TaskRepository:
+    factory: ['@doctrine.orm.default_entity_manager', getRepository]
+    arguments:
+      - AppBundle\Entity\Task
+
+  AppBundle\Entity\TourRepository: ~
+
+  AppBundle\Entity\Task\RecurrenceRuleRepository: ~
+
+  AppBundle\Entity\Task\RecurrenceRuleGenerationRepository: ~
+
+  # Prophet-backed (Python recommender service), falls back to the heuristic
+  AppBundle\Service\Shift\DemandForecaster: '@AppBundle\Service\Shift\ProphetDemandForecaster'
+
+  AppBundle\Service\Routing\Osrm: ~
+
+  AppBundle\Service\Routing\Engine\OsrmRoutingEngine:
+    arguments:
+      $osrmClient: '@osrm.client'
+      $profile: '%routing_profile%'
+
+  AppBundle\Service\Routing\Engine\ValhallaRoutingEngine:
+    # Lazy so the valhalla.client scoped HTTP client (and its base_uri
+    # validation) is only built when Valhalla is actually called, not at
+    # container boot. Lets the app boot on OSRM even with an unset/invalid
+    # COOPCYCLE_VALHALLA_HOST.
+    lazy: true
+    arguments:
+      $valhallaClient: '@valhalla.client'
+      $costing: '%routing_profile%'
+
+  AppBundle\Service\Routing\Valhalla: ~
+
+  routing_service:
+    class: AppBundle\Service\RoutingInterface
+    public: true
+    factory: ['@AppBundle\Service\Routing\RoutingAdapterFactory', 'create']
+    arguments:
+      - '%routing_engine%'
+
+  AppBundle\Api\Filter\DeliveryOrderFilter:
+    autowire: false
+    autoconfigure: false
+    public: true
+    parent: 'api_platform.doctrine.orm.date_filter'
+    arguments:
+      $properties: []
+
+  pricing_rule_set.property_filter:
+    parent: 'api_platform.serializer.property_filter'
+    tags: [ 'api_platform.filter' ]
+
+  coopcycle.web_success_handler:
+    class: AppBundle\EventListener\AuthenticationWebSuccessHandler
+    arguments: ['@security.http_utils', '@router']
+
+  coopcycle.two_factor_success_handler:
+    class: AppBundle\EventListener\AuthenticationWebSuccessHandler
+    arguments: ['@security.http_utils', '@router']
+    calls:
+      - [setFirewallName, ['web']]
+      - [setOptions, [{ default_target_path: '/' }]]
+
+  AppBundle\Security\UserManager:
+    arguments:
+      $decorated: '@nucleos_user.user_manager.default'
+      $objectManager: '@nucleos_user.object_manager'
+
+  coopcycle.user_manager:
+    alias: AppBundle\Security\UserManager
+
+  AppBundle\Service\SettingsManager:
+    arguments:
+      $craueConfig: "@craue_config"
+      $craueCache: "@craue_config_cache_adapter"
+      $configEntityName: "%craue_config.entity_name%"
+      $country: "%country_iso%"
+      $foodtechEnabled: "%foodtech_enabled%"
+      $b2bEnabled: "%b2b_enabled%"
+      $forceStripe: "%env(bool:FORCE_STRIPE)%"
+      $projectDir: "%kernel.project_dir%"
+      $versionCache: "@version.cache"
+      $craueConfigCache: "@craue_config_cache_provider"
+
+  AppBundle\Service\EmailManager:
+    arguments:
+      $transactionalAddress: "%transactional_address%"
+      $hashids16: '@hashids.16'
+      $hashids8: '@hashids.8'
+
+  AppBundle\Security\TwoFactor\EmailAuthCodeMailer:
+    arguments:
+      $transactionalAddress: "%transactional_address%"
+
+  AppBundle\Security\TwoFactor\TwoFactorCondition:
+    arguments:
+      $isDemo: "%is_demo%"
+
+  AppBundle\Security\TwoFactor\TwoFactorFormAccessDeniedHandler:
+    arguments:
+      $successHandler: '@coopcycle.two_factor_success_handler'
+
+  AppBundle\Service\RemotePushNotificationManager: ~
+
+  # OpenCage counts against an API key, and every tenant brings its own, so the
+  # window is per tenant. Sharing one would make each tenant's effective rate
+  # the configured limit divided by however many tenants are on this Redis.
+  AppBundle\Geocoder\RateLimiterStore:
+    arguments:
+      $redis: '@snc_redis.shared'
+      $service: opencage
+      $namespace: '%database_name%'
+
+  # geocode.earth counts per API key too.
+  geocode_earth.rate_limiter_store:
+    class: AppBundle\Geocoder\RateLimiterStore
+    autowire: false
+    arguments:
+      $redis: '@snc_redis.shared'
+      $service: geocode_earth
+      $namespace: '%database_name%'
+
+  # Addok (data.geopf.fr) counts per IP rather than per key, and every tenant
+  # leaves through the same egress, so this one window really is shared and is
+  # deliberately left un-namespaced. It used to write to the OpenCage window,
+  # which throttled two unrelated upstreams against a single budget.
+  addok.rate_limiter_store:
+    class: AppBundle\Geocoder\RateLimiterStore
+    autowire: false
+    arguments:
+      $redis: '@snc_redis.shared'
+      $service: addok
+
+  App\Service\GeocodeEarthRateLimiter: '@geocode_earth.rate_limiter_store'
+
+  AppBundle\Service\Geocoder:
+    arguments:
+      $openCageApiKey: "%env(OPENCAGE_API_KEY)%"
+      $geocodeEarthApiKey: '%env(GEOCODE_EARTH_API_KEY)%'
+      $country: "%country_iso%"
+      $locale: "%env(COOPCYCLE_LOCALE)%"
+      $rateLimitPerSecond: 15
+      $autoconfigure: "%env(bool:COOPCYCLE_GEOCODER_AUTOCONF_ENABLED)%"
+      $geocodeEarthRateLimiterStore : "@geocode_earth.rate_limiter_store"
+      $addokRateLimiterStore: "@addok.rate_limiter_store"
+
+  # needs to be run before TaskSubscriber as it reflects Tour.tasks changes into task.assignedTo attribute
+  AppBundle\Doctrine\EventSubscriber\TourSubscriber:
+    tags:
+      - { name: monolog.logger, channel: coopcycle.logistics }
+
+  AppBundle\Doctrine\EventSubscriber\TaskSubscriber:
+    tags:
+      - { name: monolog.logger, channel: coopcycle.logistics }
+
+  AppBundle\Doctrine\EventSubscriber\TaskCollectionSubscriber:
+    tags:
+      - { name: monolog.logger, channel: coopcycle.logistics }
+
+  AppBundle\Doctrine\EventSubscriber\TaskListSubscriber:
+    tags:
+      - { name: monolog.logger, channel: coopcycle.logistics }
+
+  # Runs last (priority 16, see the attribute): the subscribers above may still
+  # add or remove items, and the version has to account for everything they did.
+  AppBundle\Doctrine\EventSubscriber\TaskCollectionVersionSubscriber: ~
+
+  AppBundle\Doctrine\EventSubscriber\OrganizationSubscriber: ~
+
+  AppBundle\Doctrine\EventSubscriber\SearchDeliveriesSubscriber:
+    tags:
+      - { name: monolog.logger, channel: coopcycle.search }
+
+  AppBundle\Doctrine\EventSubscriber\DeliverySubscriber: ~
+
+  AppBundle\Doctrine\EventSubscriber\LoggerSubscriber: ~
+
+  AppBundle\Api\EventSubscriber\DeliverySubscriber:
+    tags: ['kernel.event_subscriber']
+
+  AppBundle\Api\EventSubscriber\TaskImportQueueSubscriber:
+    arguments:
+      $secret: '%secret%'
+    tags: ['kernel.event_subscriber']
+
+  AppBundle\Api\EventSubscriber\SoftDeletedSubscriber:
+    arguments:
+      - '@doctrine'
+    tags: ['kernel.event_subscriber']
+
+  AppBundle\Api\EventSubscriber\MaintenanceSubscriber:
+    arguments:
+      - '@snc_redis.default'
+      - '@translator'
+    tags: ['kernel.event_subscriber']
+
+  AppBundle\Api\EventSubscriber\TaskOrganizationSubscriber:
+    tags: ['kernel.event_subscriber']
+
+  AppBundle\Api\EventSubscriber\ProductOptionSubscriber:
+    tags: ['kernel.event_subscriber']
+
+  AppBundle\Api\EventSubscriber\ProductOptionValueSubscriber:
+    tags: ['kernel.event_subscriber']
+
+  AppBundle\Api\EventSubscriber\UrbantzSubscriber:
+    arguments:
+      $secret: '%secret%'
+    tags:
+      - { name: kernel.event_subscriber }
+      - { name: monolog.logger, channel: urbantz }
+
+  AppBundle\Doctrine\EventSubscriber\ShopsEventsForTypesenseSubscriber: ~
+  AppBundle\Doctrine\EventSubscriber\DisabledProductListener: ~
+
+  AppBundle\Action\Settings:
+    public: true
+    arguments:
+      $assetsFilesystem: '@assets_filesystem'
+      $phoneNumberNormalizer: '@misd_phone_number.serializer.normalizer'
+      $country: '%country_iso%'
+      $locale: '%env(COOPCYCLE_LOCALE)%'
+      $splitTermsAndConditionsAndPrivacyPolicy: '%env(SPLIT_TERMS_AND_CONDITIONS_AND_PRIVACY_POLICY)%'
+      $edenredClientId: '%env(EDENRED_AUTHENTICATION_CLIENT_ID)%'
+      $edenredAuthorizationEndpoint: '%env(EDENRED_AUTHENTICATION_BASE_URL)%'
+      $shiftPlanningEnabled: '%shift_planning_enabled%'
+
+  AppBundle\Transporter\ImportFromPoint: ~
+  AppBundle\Transporter\ReportFromCC: ~
+  AppBundle\Transporter\ImportFailureNotifier: ~
+  AppBundle\Transporter\EdifactMessageParser:
+    arguments:
+      $edifactFs: '@edi_messages_filesystem'
+  AppBundle\Transporter\Waybill:
+    arguments:
+      $secret: '%secret%'
+      $transportersConfig: '%transporters_config%'
+
+  AppBundle\Action\Register:
+    public: true
+    arguments:
+      $confirmationEnabled: '%nucleos_profile.registration.confirmation.enabled%'
+      $mailer: '@nucleos_profile.mailer'
+      $constraintViolationListNormalizer: '@api_platform.problem.normalizer.constraint_violation_list'
+
+  AppBundle\Action\ResettingSendEmail:
+    public: true
+    arguments:
+      $retryTtl: '%nucleos_user.resetting.retry_ttl%'
+
+  AppBundle\Action\ResettingReset:
+    public: true
+    arguments:
+      $tokenTtl: '%nucleos_user.resetting.token_ttl%'
+
+  AppBundle\Action\UpdateLocation:
+    public: true
+    arguments:
+      $tile38: '@snc_redis.tile38'
+      $fleetKey: '%tile38_fleet_key%'
+      $trackingChannel: '%centrifugo_tracking_channel%'
+      $centrifugoNamespace: '%centrifugo_namespace%'
+
+  AppBundle\Action\Order\Pay:
+    public: true
+    arguments:
+      $cashEnabled: '%env(bool:CASH_ON_DELIVERY_ENABLED)%'
+    tags:
+      - { name: monolog.logger, channel: stripe }
+
+  AppBundle\Action\CentrifugoToken:
+    public: true
+    arguments:
+      $centrifugoNamespace: "%centrifugo_namespace%"
+
+  AppBundle\Action\Order\PaymentMethods:
+    public: true
+    arguments:
+      $cashEnabled: '%env(bool:CASH_ON_DELIVERY_ENABLED)%'
+      $edenredEnabled: '%env(bool:EDENRED_ENABLED)%'
+
+  AppBundle\Action\Store\PaymentMethods:
+    public: true
+
+  AppBundle\Action\Order\Centrifugo:
+    public: true
+    arguments:
+      $centrifugoNamespace: '%centrifugo_namespace%'
+
+  AppBundle\Action\GoogleSignIn:
+    public: true
+    arguments:
+      $appId: "%env(GOOGLE_SIGN_IN_CLIENT_ID)%"
+
+  AppBundle\Action\TimeSlot\Choices:
+    public: true
+    arguments:
+      $country: "%country_iso%"
+      $locale: '%env(COOPCYCLE_LOCALE)%'
+
+  AppBundle\Action\TimeSlot\StoreOpeningHours:
+    public: true
+    arguments:
+      $country: "%country_iso%"
+      $locale: '%env(COOPCYCLE_LOCALE)%'
+
+  AppBundle\Incident\LoopeatFailureReasonsResolver: ~
+
+  AppBundle\Action\Task\FailureReasons:
+    public: true
+    arguments:
+      $failureReasonsResolvers:
+        - '@AppBundle\Incident\LoopeatFailureReasonsResolver'
+
+  AppBundle\Action\Order\AddPlayer:
+    public: true
+    arguments:
+      $centrifugoNamespace: '%centrifugo_namespace%'
+
+  AppBundle\EventListener\RestaurantFilterConfigurator:
+    tags:
+      - { name: kernel.event_listener, event: kernel.request, priority: 5 }
+
+  AppBundle\Api\State\TasksProvider:
+    arguments:
+      $collectionExtensions: !tagged api_platform.doctrine.orm.query_extension.collection
+
+  AppBundle\Api\DataProvider\RestaurantPledgeFilterExtension:
+    tags:
+      - { name: 'api_platform.doctrine.orm.query_extension.collection', priority: -18 }
+
+  AppBundle\Api\DataProvider\ShopFilterExtension:
+    tags:
+      - { name: 'api_platform.doctrine.orm.query_extension.collection', priority: -18 }
+
+  AppBundle\Api\DataProvider\IncidentCollectionExtension:
+    tags:
+      - { name: 'api_platform.doctrine.orm.query_extension.collection', priority: -18 }
+
+  AppBundle\Api\State\InvoiceLineItemsGroupedByOrganizationProvider:
+    arguments:
+      $collectionExtensions: !tagged api_platform.doctrine.orm.query_extension.collection
+
+  AppBundle\Api\State\InvoiceLineItemsProvider:
+    arguments:
+      $collectionExtensions: !tagged api_platform.doctrine.orm.query_extension.collection
+
+  AppBundle\Api\State\MyOrdersProvider:
+    arguments:
+      $collectionExtensions: !tagged api_platform.doctrine.orm.query_extension.collection
+
+  AppBundle\Api\Dto\DeliveryMapper:
+  AppBundle\Api\Dto\TaskMapper:
+
+  AppBundle\Utils\RestaurantFilter:
+    arguments:
+      - '@routing_service'
+      - '@coopcycle.expression_language'
+
+  AppBundle\Sylius\Order\OrderNumberAssigner:
+    decorates: 'sylius.order_number_assigner'
+
+  AppBundle\Utils\OrderTextEncoder:
+    arguments:
+      - '@twig'
+
+  AppBundle\Utils\PriceFormatter:
+    arguments:
+      - '@sylius.context.currency'
+
+  AppBundle\Sylius\Channel\ChannelResolver:
+    tags:
+      - { name: 'sylius.context.channel.request_based.resolver' }
+
+  AppBundle\Sylius\Channel\DefaultChannelContext:
+    arguments:
+      - '@sylius.repository.channel'
+    tags:
+      - { name: 'sylius.context.channel', priority: -64 }
+
+  AppBundle\EventListener\BusinessListener:
+    tags:
+      - { name: kernel.event_listener, event: kernel.response }
+
+  AppBundle\Business\Context: ~
+
+  AppBundle\EventSubscriber\ApiLogSubscriber:
+    tags:
+      - { name: monolog.logger, channel: api }
+
+  AppBundle\EventSubscriber\ClearTwigCacheSubscriber:
+    arguments:
+      $annotation: '%restaurant_menu_cache_annotation%'
+      $localeRegex: '%locale_regex%'
+
+  AppBundle\EventListener\Upload\UploadListener:
+    arguments:
+      $mappingFactory: '@vich_uploader.property_mapping_factory'
+      $uploadHandler: '@vich_uploader.upload_handler'
+      $secret: '%secret%'
+      $isDemo: '%is_demo%'
+    tags:
+      - { name: kernel.event_listener, event: oneup_uploader.post_persist, method: onUpload }
+
+  AppBundle\Security\ApiKeyManager: ~
+
+  AppBundle\Security\OrderAccessTokenManager: ~
+
+  AppBundle\Mjml\MjmlServerRenderer: ~
+
+  AppBundle\Api\State\CartItemProcessor:
+    arguments:
+      $orderItemFactory: "@sylius.factory.order_item"
+      $variantResolver: "@coopcycle.sylius.product_variant_resolver.lazy"
+    tags: [ 'api_platform.state_processor' ]
+
+  AppBundle\Api\State\CartSessionProcessor:
+    arguments:
+      $orderFactory: "@sylius.factory.order"
+    tags: [ 'api_platform.state_processor' ]
+
+  AppBundle\Api\State\CalculateRetailPriceProcessor:
+    arguments:
+      $state: "%region_iso%"
+    tags: [ 'api_platform.state_processor' ]
+
+  AppBundle\Api\State\EvaluatePricingRuleProcessor:
+    tags: ['api_platform.state_processor']
+
+  AppBundle\Api\State\PricingRuleSetProcessor:
+    arguments:
+      $decorated: '@api_platform.doctrine.orm.state.persist_processor'
+    tags: ['api_platform.state_processor']
+
+  AppBundle\Api\State\PricingMatrixProcessor:
+    arguments:
+      $decorated: '@api_platform.doctrine.orm.state.persist_processor'
+    tags: ['api_platform.state_processor']
+
+  AppBundle\Api\State\PricingMatrixRemoveProcessor:
+    arguments:
+      $decorated: '@api_platform.doctrine.orm.state.remove_processor'
+    tags: ['api_platform.state_processor']
+
+  AppBundle\Api\State\UrbantzWebhookProcessor:
+    arguments:
+      $country: "%country_iso%"
+    tags:
+      - { name: monolog.logger, channel: urbantz }
+      - { name: api_platform.state_processor }
+
+  AppBundle\Api\State\CykeWebhookProcessor:
+    tags:
+      - { name: monolog.logger, channel: cyke }
+      - { name: api_platform.state_processor }
+
+  AppBundle\Twig\CoopCycleExtension:
+    arguments:
+      $secret: '%secret%'
+
+  AppBundle\Security\TokenStoreExtractor: ~
+
+  AppBundle\Utils\LogoNamer:
+    public: true
+
+  AppBundle\Utils\BannerNamer:
+    public: true
+
+  # use_path_style_endpoint is needed for S3-compatible servers (RustFS in dev)
+  s3_client_assets:
+    class: Aws\S3\S3Client
+    arguments:
+        - endpoint: '%env(S3_ENDPOINT)%'
+          version: latest
+          region: '%env(S3_REGION)%'
+          credentials:
+            key: '%env(S3_CREDENTIALS_KEY)%'
+            secret: '%env(S3_CREDENTIALS_SECRET)%'
+          use_path_style_endpoint: true
+          http:
+            connect_timeout: 2
+            timeout: 3
+
+  s3_client:
+    class: Aws\S3\S3Client
+    arguments:
+      - endpoint: '%env(S3_ENDPOINT)%'
+        version: latest
+        region: '%env(S3_REGION)%'
+        credentials:
+          key: '%env(S3_CREDENTIALS_KEY)%'
+          secret: '%env(S3_CREDENTIALS_SECRET)%'
+        use_path_style_endpoint: true
+        http:
+          connect_timeout: 5
+          timeout: 15
+
+  AppBundle\Service\StripeManager:
+    tags:
+      - { name: monolog.logger, channel: stripe }
+
+  AppBundle\Service\MercadopagoManager: ~
+
+  AppBundle\Service\PawapayManager:
+    arguments:
+      $useApiV1: '%env(bool:PAWAPAY_USE_API_V1)%'
+      $countryCode: '%env(default::PAWAPAY_COUNTRY_CODE)%'
+
+  AppBundle\Sylius\Order\ReceiptGenerator:
+    arguments:
+      $filesystem: '@receipts_filesystem'
+      $taxRateRepository: '@sylius.repository.tax_rate'
+      $locale: '%env(COOPCYCLE_LOCALE)%'
+
+  AppBundle\Service\TagManager:
+    arguments:
+      $cache: '@tag_manager.cache'
+    tags:
+      - { name: monolog.logger, channel: coopcycle.tagging }
+
+  AppBundle\Log\:
+    resource: '../src/Log/*'
+
+  Symfony\Bridge\Monolog\Processor\RouteProcessor:
+    tags:
+      - { name: monolog.processor }
+
+  AppBundle\Log\ApiRequestResponseProcessor:
+    tags:
+      - { name: monolog.processor, channel: api }
+
+  Symfony\Bridge\Monolog\Processor\TokenProcessor:
+    tags:
+      - { name: monolog.processor, channel: api }
+
+  AppBundle\Messenger\:
+    resource: '../src/Messenger/*'
+
+  AppBundle\Messenger\TransactionalMessagesMiddleware:
+    arguments:
+      $sendersLocator: '@messenger.senders_locator'
+
+  AppBundle\MessageHandler\EmailHandler: ~
+
+  AppBundle\MessageHandler\ImportTasksHandler: ~
+
+  AppBundle\MessageHandler\CalculateRouteHandler:
+    tags:
+      - { name: monolog.logger, channel: coopcycle.logistics }
+
+  AppBundle\MessageHandler\TopBarNotificationHandler: ~
+
+  AppBundle\MessageHandler\DeliveryCreatedHandler:
+    arguments:
+      $locale: '%env(COOPCYCLE_LOCALE)%'
+
+  AppBundle\MessageHandler\IndexDeliveriesHandler:
+    arguments:
+      $ingestClient: '@sonic.ingest.client'
+      $controlClient: '@sonic.control.client'
+      $sonicSecretPassword: '%env(SONIC_SECRET_PASSWORD)%'
+      $namespace: '%sonic_namespace%'
+    tags:
+      - { name: monolog.logger, channel: coopcycle.search }
+
+  AppBundle\MessageHandler\CreateWebhookEndpointHandler:
+    arguments:
+      $entityName: "%craue_config.entity_name%"
+
+  AppBundle\MessageHandler\ExportOrdersHandler:
+    arguments:
+      $defaultLocale: "%kernel.default_locale%"
+
+  AppBundle\Service\MaintenanceManager: ~
+
+  AppBundle\Service\SmsManager: ~
+
+  AppBundle\Doctrine\EventSubscriber\TaskSubscriber\TaskListProvider: ~
+  AppBundle\Doctrine\EventSubscriber\TaskSubscriber\EntityChangeSetProcessor: ~
+
+  AppBundle\Service\CartProviderService:
+    arguments:
+      $country: "%country_iso%"
+
+  AppBundle\Service\InvitationLinkProviderService: ~
+
+  AppBundle\Domain\Order\Workflow\Guard:
+    public: true
+
+  AppBundle\Taxonomy\CuisineProvider: ~
+
+  Pushok\AuthProviderInterface: '@Pushok\AuthProvider\Token'
+
+  Pushok\AuthProvider\Token:
+    factory: ['Pushok\AuthProvider\Token', 'create']
+    arguments:
+      $options:
+        key_id: "%env(APNS_KEY_ID)%"
+        team_id: "%env(APNS_TEAM_ID)%"
+        app_bundle_id: "%env(APNS_APP_BUNDLE_ID)%"
+        private_key_path: "%env(APNS_PRIVATE_KEY_FILE)%"
+        private_key_secret: "%env(APNS_CERTIFICATE_PASS_PHRASE)%"
+
+  Pushok\Client:
+    # Lazy, because building the auth provider reads APNS_PRIVATE_KEY_FILE, which throws
+    # "Unable to load the key" when APNS is not configured (it defaults to /dev/null).
+    # RemotePushNotificationManager only touches the client when there is an iOS token to
+    # push to, so without this every PushNotification message fails and gets retried.
+    lazy: true
+    arguments:
+      $isProductionEnv: "%env(default:apns_default_is_production_env:bool:APNS_IS_PRODUCTION_ENV)%"
+
+  AppBundle\Sylius\Taxation\TaxesProvider:
+    arguments:
+      $taxCategoryFactory: '@sylius.factory.tax_category'
+      $taxRateFactory: '@sylius.factory.tax_rate'
+
+  AppBundle\EventListener\AjaxSessionCloseListener:
+    tags:
+      - { name: "kernel.event_listener", event: "kernel.request", priority: -255 }
+
+  AppBundle\EventListener\TargetPathListener:
+    tags:
+      - { name: "kernel.event_listener", event: "kernel.response" }
+
+  AppBundle\Payment\StripeAvailability:
+    arguments:
+      $craueConfig: '@craue_config'
+      $stripeConnectRequired: "%env(bool:STRIPE_CONNECT_REQUIRED)%"
+
+  AppBundle\Payment\GatewayResolver:
+    arguments:
+      $country: '%country_iso%'
+      $mercadopagoCountries:
+        - ar
+        - br
+        - cr
+        - mx
+        - cl
+        - co
+      $forceStripe: "%env(bool:FORCE_STRIPE)%"
+      $paygreenEnabled: "%env(bool:PAYGREEN_ENABLED)%"
+      $stripeAvailability: '@AppBundle\Payment\StripeAvailability'
+
+  AppBundle\Payment\Gateway\Stripe: ~
+  AppBundle\Payment\Gateway\Edenred: ~
+  AppBundle\Payment\Gateway\MercadoPago: ~
+  AppBundle\Payment\Gateway\Paygreen: ~
+  AppBundle\Payment\Gateway\Pawapay: ~
+  AppBundle\Payment\Gateway\GiftCard: ~
+
+  AppBundle\Payment\Gateway:
+    arguments:
+      $gateways:
+        stripe: '@AppBundle\Payment\Gateway\Stripe'
+        edenred: '@AppBundle\Payment\Gateway\Edenred'
+        mercadopago: '@AppBundle\Payment\Gateway\MercadoPago'
+        paygreen: '@AppBundle\Payment\Gateway\Paygreen'
+        pawapay: '@AppBundle\Payment\Gateway\Pawapay'
+        gift_card: '@AppBundle\Payment\Gateway\GiftCard'
+
+  AppBundle\Security\BusinessVoter:
+    tags: ['security.voter']
+
+  AppBundle\EventSubscriber\RegistrationInitializeListener:
+    arguments:
+      $orderRepository: '@sylius.repository.order'
+      $customerRepository: '@sylius.repository.customer'
+      $secret: '%secret%'
+
+  AppBundle\Embed\Context: ~
+
+  AppBundle\Security\DeleteClosingRuleVoter:
+    tags: ['security.voter']
+
+  AppBundle\Security\OrderActionsVoter:
+    tags: ['security.voter']
+
+  AppBundle\Security\LocalBusinessVoter:
+    tags: ['security.voter']
+
+  AppBundle\Security\DashboardViewVoter:
+    tags: ['security.voter']
+
+  AppBundle\Security\ProductVoter:
+    tags: ['security.voter']
+
+  AppBundle\Security\DeliveriesVoter:
+    tags: ['security.voter']
+
+  AppBundle\Security\StoreVoter:
+    tags: ['security.voter']
+
+  AppBundle\Security\AddressVoter:
+    tags: ['security.voter']
+
+  AppBundle\Security\UserVoter:
+    tags: ['security.voter']
+
+  AppBundle\Security\TaskGroupVoter:
+    tags: ['security.voter']
+
+  AppBundle\Security\WebhookVoter:
+    tags: ['security.voter']
+
+  AppBundle\Security\ProductOptionValueVoter:
+    tags: ['security.voter']
+
+  AppBundle\Security\DeliveryQuoteVoter:
+    tags: ['security.voter']
+
+  AppBundle\Security\DeliveryImportQueueVoter:
+    tags: ['security.voter']
+
+  AppBundle\Security\TimeSlotVoter:
+    tags: ['security.voter']
+
+  AppBundle\Security\IncidentVoter:
+    tags: ['security.voter']
+
+  AppBundle\Security\RestaurantMenuVoter:
+    tags: ['security.voter']
+
+  # While adding a priority is optional, it’s recommended to add one to make sure the expected value is injected.
+  # The built-in RequestAttributeValueResolver, which fetches attributes from the Request, has a priority of 100.
+  # If your resolver also fetches Request attributes, set a priority of 100 or more.
+  # Otherwise, set a priority lower than 100 to make sure the argument resolver is not triggered when the Request attribute is present.
+  AppBundle\Controller\ArgumentResolver\AddressValueResolver:
+    tags:
+      - { name: controller.argument_value_resolver, priority: 125 }
+
+  AppBundle\Security\TaskOperationsVoter:
+    tags: ['security.voter']
+
+  AppBundle\Sylius\Cart\SessionSubscriber:
+    arguments:
+      $enabled: "%foodtech_enabled%"
+    tags:
+      - { name: kernel.event_subscriber }
+
+  AppBundle\Utils\OptionsPayloadConverter:
+    arguments:
+      $productOptionValueRepository: '@sylius.repository.product_option_value'
+
+  Psonic\Client:
+    arguments:
+      - '%env(SONIC_HOST)%'
+      - '%env(SONIC_PORT)%'
+      - 30
+
+  sonic.ingest.client:
+    class: Psonic\Client
+    arguments:
+      - '%env(SONIC_HOST)%'
+      - '%env(SONIC_PORT)%'
+      - 30
+
+  sonic.control.client:
+    class: Psonic\Client
+    arguments:
+      - '%env(SONIC_HOST)%'
+      - '%env(SONIC_PORT)%'
+      - 30
+
+  AppBundle\Service\RouteOptimizer: ~
+
+  phpcent\Client:
+    arguments:
+      - '%env(CENTRIFUGO_API_URL)%'
+      - '%env(CENTRIFUGO_API_KEY)%'
+      - '%env(CENTRIFUGO_TOKEN_HMAC_SECRET_KEY)%'
+
+  AppBundle\Service\LiveUpdates:
+    arguments:
+      $namespace: '%centrifugo_namespace%'
+
+  AppBundle\Spreadsheet\DeliveryDataExporter: ~
+  AppBundle\Spreadsheet\DV4CULDataExporter: ~
+
+  colisactiv:
+    class: AppBundle\Spreadsheet\ColisActivDataExporter
+    arguments:
+      $includeAllTasks: false
+
+  colisactiv_all:
+    class: AppBundle\Spreadsheet\ColisActivDataExporter
+    arguments:
+      $includeAllTasks: true
+
+  AppBundle\Edenred\Authentication:
+    arguments:
+      $config: { base_uri: "%env(EDENRED_AUTHENTICATION_BASE_URL)%" }
+      $clientId: "%env(EDENRED_AUTHENTICATION_CLIENT_ID)%"
+      $clientSecret: "%env(EDENRED_AUTHENTICATION_CLIENT_SECRET)%"
+    tags:
+      - { name: monolog.logger, channel: edenred }
+
+  AppBundle\Edenred\RefreshTokenHandler:
+    arguments:
+      $baseUrl: "%env(EDENRED_AUTHENTICATION_BASE_URL)%"
+      $clientId: "%env(EDENRED_AUTHENTICATION_CLIENT_ID)%"
+      $clientSecret: "%env(EDENRED_AUTHENTICATION_CLIENT_SECRET)%"
+    tags:
+      - { name: monolog.logger, channel: edenred }
+
+  AppBundle\Edenred\Client:
+    arguments:
+      $config: { base_uri: "%env(EDENRED_PAYMENT_BASE_URL)%" }
+      $paymentClientId: '%env(EDENRED_PAYMENT_CLIENT_ID)%'
+      $paymentClientSecret: '%env(EDENRED_PAYMENT_CLIENT_SECRET)%'
+    tags:
+      - { name: monolog.logger, channel: edenred }
+
+  AppBundle\Service\Geofencing:
+    arguments:
+      $tile38: '@snc_redis.tile38'
+      $doorstepChanNamespace: '%tile38_doorstep_chan_namespace%'
+      $fleetKey: '%tile38_fleet_key%'
+
+  AppBundle\Sylius\Taxation\TaxesHelper:
+    arguments:
+      $country: '%region_iso%'
+      $locale: '%env(COOPCYCLE_LOCALE)%'
+      $legacyTaxes: '%env(bool:COOPCYCLE_LEGACY_TAXES)%'
+
+  AppBundle\Security\BearerTokenAuthenticator:
+    abstract: true
+
+  # https://symfony.com/doc/5.4/session/database.html#store-sessions-in-a-key-value-database-redis
+  Symfony\Component\HttpFoundation\Session\Storage\Handler\RedisSessionHandler:
+    arguments:
+      - '@snc_redis.session'
+      - { 'prefix': '%database_name%:session:' }
+
+  AppBundle\Routing\EmbedAwareRouter:
+    decorates: router
+    arguments: ['@.inner']
+
+  # https://cube.dev/docs/security
+
+  cubejs.jwt.key:
+    class: Lcobucci\JWT\Signer\Key
+    factory: ['Lcobucci\JWT\Signer\Key\InMemory', 'plainText']
+    arguments: ['%env(CUBEJS_API_SECRET)%']
+
+  cubejs.jwt.signer:
+    class: Lcobucci\JWT\Signer\Hmac\Sha256
+
+  cubejs.jwt.config:
+    class: Lcobucci\JWT\Configuration
+    factory: ['Lcobucci\JWT\Configuration', 'forSymmetricSigner']
+    arguments: ['@cubejs.jwt.signer', '@cubejs.jwt.key']
+
+  AppBundle\Command\ShopifySyncTenantUrlCommand:
+    arguments:
+      $tenantUrl: '%router.request_context.scheme%://%router.request_context.host%'
+
+  AppBundle\CubeJs\TokenFactory:
+    arguments:
+      $databaseName: '%database_name%'
+      $baseUrl: '%router.request_context.scheme%://%router.request_context.host%'
+      $appName: '%env(COOPCYCLE_APP_NAME)%'
+
+  AppBundle\Translation\DatePeriodFormatter:
+    arguments:
+      $locale: '%env(COOPCYCLE_LOCALE)%'
+
+  hashids.8:
+    class: Hashids\Hashids
+    arguments: ['%secret%', 8]
+
+  AppBundle\Service\PriceHelper:
+    arguments:
+      $state: "%region_iso%"
+
+  hashids.12:
+    class: Hashids\Hashids
+    arguments: ['%secret%', 12]
+
+  hashids.16:
+    class: Hashids\Hashids
+    arguments: ['%secret%', 16]
+
+  hashids.32:
+    class: Hashids\Hashids
+    arguments: ['%secret%', 32]
+
+  woopit.grant_type:
+    class: BenjaminFavre\OAuthHttpClient\GrantType\ClientCredentialsGrantType
+    arguments: [
+      '@woopit.http_client',
+      '%env(WOOPIT_AUTHENTICATION_API_URL)%',
+      '%env(WOOPIT_CLIENT_ID)%',
+      '%env(WOOPIT_CLIENT_SECRET)%'
+    ]
+
+  woopit.oauth_http_client:
+      class: BenjaminFavre\OAuthHttpClient\OAuthHttpClient
+      arguments: [
+        '@woopit.http_client',
+        '@woopit.grant_type'
+      ]
+
+  AppBundle\Typesense\Converter\:
+    resource: '../src/Typesense/Converter/*'
+    public: true
+
+  AppBundle\Utils\OrdersRateLimit: ~
+
+  AppBundle\Sylius\Order\OrderInvitationContext: ~
+
+  coopcycle.sylius.order_modifier:
+    class: AppBundle\Sylius\Order\OrderModifier
+    decorates: sylius.order_modifier
+
+  coopcycle.sylius.order_item_quantity_modifier:
+    class: AppBundle\Sylius\Order\OrderItemQuantityModifier
+    decorates: sylius.order_item_quantity_modifier
+
+  AppBundle\CubeJs\HttpClient:
+    decorates: cubejs.client
+
+  AppBundle\Service\Tile38Helper:
+    arguments:
+      $fleetKey: '%tile38_fleet_key%'
+
+  AppBundle\Form\BusinessAccountRegistrationFlow:
+    autoconfigure: true
+
+  proj4php\Proj4php:
+    calls:
+      - method: addDef
+        arguments:
+          - 'EPSG:25830'
+          - '+proj=utm +zone=30 +ellps=GRS80 +units=m +no_defs'
+
+  AppBundle\Geography\CityZoneImporter\Umap: ~
+  AppBundle\Geography\CityZoneImporter\EsriJson: ~
+  AppBundle\Geography\CityZoneImporter\GeoJson: ~
+  AppBundle\Geography\CityZoneImporter\Json: ~
+
+  AppBundle\Geography\CityZoneImporter:
+    arguments:
+      $importers:
+        umap: '@AppBundle\Geography\CityZoneImporter\Umap'
+        esrijson: '@AppBundle\Geography\CityZoneImporter\EsriJson'
+        geojson: '@AppBundle\Geography\CityZoneImporter\GeoJson'
+        json: '@AppBundle\Geography\CityZoneImporter\Json'
+
+  AppBundle\Unsplash\Client: ~
+  AppBundle\Pixabay\Client:
+    arguments:
+      $lang: "%env(COOPCYCLE_LOCALE)%"
+
+  AppBundle\Cyke\Client: ~
+
+  AppBundle\Assets\PlaceholderImageResolver:
+    arguments:
+      $pixabayApiKey: '%env(PIXABAY_API_KEY)%'
+
+  AppBundle\Utils\RestaurantDecorator: ~
+
+  AppBundle\Fulfillment\FulfillmentMethodResolver: ~
+
+  AppBundle\Controller\StorybookController:
+    arguments:
+      $translator: '@translator'
+
+  AppBundle\Edenred\SynchronizerClient:
+    arguments: [
+      '@edenredsynchronizer.client',
+    ]
+
+  paygreen.http_client:
+    class: Symfony\Component\HttpClient\Psr18Client
+
+  AppBundle\Paygreen\EnvironmentFactory:
+    arguments:
+      $paygreenEnvironment: '%env(PAYGREEN_ENVIRONMENT)%'
+
+  Paygreen\Sdk\Payment\V3\Environment:
+    factory: '@AppBundle\Paygreen\EnvironmentFactory'
+    lazy: true
+
+  Paygreen\Sdk\Payment\V3\Client:
+    arguments:
+      - '@paygreen.http_client'
+      - '@Paygreen\Sdk\Payment\V3\Environment'
+
+  AppBundle\Sylius\Payment\Context: ~
+
+  AppBundle\Entity\Delivery\FailureReasonRegistry: ~
+
+  Picqer\Barcode\BarcodeGeneratorSVG: ~
+
+  AppBundle\Utils\Barcode\BarcodeUtils: ~
+
+  AppBundle\EventSubscriber\BarcodeUtilsSubscriber:
+    arguments:
+      $appName: '%env(COOPCYCLE_APP_NAME)%'
+      $salt: '%env(APP_SECRET)%'
+    tags:
+      - { name: kernel.event_subscriber }
+
+  AppBundle\Service\PaygreenManager:
+    arguments:
+      $country: '%country_iso%'
+
+  AppBundle\Serializer\CustomSerializationContextBuiler:
+    decorates: api_platform.serializer.context_builder
+    arguments:
+      $decorated: '@AppBundle\Serializer\CustomSerializationContextBuiler.inner'
+
+  AppBundle\Integration\Rdc\Api\RdcClientFactory:
+    arguments:
+      $rdcConnections: '%rdc_connections%'
+
+  AppBundle\Integration\Rdc\RdcEventDispatcher:
+    arguments:
+      $logger: '@logger'
+
+  AppBundle\Integration\Rdc\RdcStoreResolver:
+    arguments:
+      $entityManager: '@doctrine.orm.entity_manager'
+      $logger: '@logger'
+
+  AppBundle\Integration\Rdc\RdcTaskContextResolver: ~
+
+  AppBundle\Integration\Rdc\Api\RdcServiceFacade:
+    arguments:
+      $rdcClientFactory: '@AppBundle\Integration\Rdc\Api\RdcClientFactory'
+      $logger: '@logger'
+      $connectionId: ''
+
+  AppBundle\Service\PackageMappingResolver:
+    arguments:
+      $iriConverter: '@api_platform.iri_converter'
+
+  AppBundle\Integration\Rdc\Coopcycle\RdcServiceRequestMapper:
+    arguments:
+      $deliveryManager: '@AppBundle\Service\DeliveryManager'
+      $geocoder: '@AppBundle\Service\Geocoder'
+      $phoneUtil: '@libphonenumber\PhoneNumberUtil'
+      $logger: '@logger'
+      $rdcConnections: '%rdc_connections%'
+
+  AppBundle\Integration\Rdc\Coopcycle\RdcServiceRequestProcessor:
+    arguments:
+      $entityManager: '@doctrine.orm.entity_manager'
+      $deliveryOrderManager: '@AppBundle\Service\DeliveryOrderManager'
+      $serviceFacade: '@AppBundle\Integration\Rdc\Api\RdcServiceFacade'
+      $mapper: '@AppBundle\Integration\Rdc\Coopcycle\RdcServiceRequestMapper'
+      $logger: '@logger'
+
+  AppBundle\Integration\Rdc\Coopcycle\RdcServiceRequestUpdater:
+    arguments:
+      $entityManager: '@doctrine.orm.entity_manager'
+      $logger: '@logger'
+
+  AppBundle\Controller\Api\RdcWebhookController:
+    arguments:
+      $logger: '@logger'
+      $messageBus: '@messenger.default_bus'
+      $rdcConnections: '%rdc_connections%'
+      $rdcEnabled: '%env(bool:RDC_ENABLED)%'
+    tags:
+      - { name: monolog.logger, channel: rdc }
+
+  AppBundle\Controller\DashboardController:
+    arguments:
+      $rdcEnabled: '%env(bool:RDC_ENABLED)%'
+
+  # RDC feature flag bindings
+  AppBundle\Entity\Listener\IncidentRdcListener:
+    arguments:
+      $rdcEnabled: '%env(bool:RDC_ENABLED)%'
+
+  AppBundle\MessageHandler\IncidentRdcMessageHandler:
+    arguments:
+      $rdcEnabled: '%env(bool:RDC_ENABLED)%'
+
+  AppBundle\MessageHandler\RdcMessageHandler:
+    arguments:
+      $rdcEnabled: '%env(bool:RDC_ENABLED)%'
+
+  AppBundle\MessageHandler\RdcPickupStatusUpdateMessageHandler:
+    arguments:
+      $rdcEnabled: '%env(bool:RDC_ENABLED)%'
+
+  AppBundle\MessageHandler\RdcDropoffStatusUpdateMessageHandler:
+    arguments:
+      $rdcEnabled: '%env(bool:RDC_ENABLED)%'
+
+  AppBundle\Utils\Defaults: ~
+
+  AppBundle\Api\Filter\AssignedFilter:
+    arguments:
+      $properties: { assigned: ~ }
+      $security: '@security.helper'
+    tags: ['api_platform.filter']
+
+  AppBundle\Fixtures\DatabasePurger: ~
+
+  AppBundle\Domain\EventStore: ~
+
+  AppBundle\MessageHandler\Task\SendSms:
+    arguments:
+      - '@coopcycle.settings_manager'
+      - '@sylius.repository.order'
+      - '@messenger.default_bus'
+      - '@libphonenumber\PhoneNumberUtil'
+      - '@router'
+      - '@translator'
+      - '%secret%'
+
+  AppBundle\MessageHandler\Task\NotifyUrbantz: ~
+
+  AppBundle\MessageHandler\CreateCykeDelivery:
+    arguments:
+      $cykeEnabled: '%cyke_enabled%'
+    tags:
+      - { name: monolog.logger, channel: cyke }
+
+  AppBundle\Command\CykeResendDeliveriesCommand:
+    arguments:
+      $cykeEnabled: '%cyke_enabled%'
+
+  AppBundle\MessageHandler\Task\NotifyLoopeat:
+    arguments:
+      - '@AppBundle\LoopEat\Client'
+      - '@monolog.logger.loopeat'
+
+  AppBundle\Session\NativeSessionStorageFactory:
+    decorates: session.storage.factory.native
+    arguments: ['@.inner']
+
+  sentry.callback.before_send:
+    class: 'AppBundle\Service\Sentry'
+    factory: ['@AppBundle\Service\Sentry', "getBeforeSend"]
+
+  AppBundle\Api\LegacyEntrypointAction:
+    decorates: api_platform.action.entrypoint
+    arguments: ['@.inner']
+
+  sylius.promotion_end_eligibility_checker:
+    class: AppBundle\Sylius\Promotion\Checker\Eligibility\PromotionEndEligibilityChecker
+
+  promotion_coupon.expiration_checker:
+    class: Sylius\Component\Promotion\Checker\Eligibility\CompositePromotionCouponEligibilityChecker
+    arguments:
+      - [ "@sylius.promotion_coupon_duration_eligibility_checker",
+          "@sylius.checker.promotion_coupon.duration_eligibility" ]
+
+  promotion.expiration_checker:
+    class: Sylius\Component\Promotion\Checker\Eligibility\CompositePromotionEligibilityChecker
+    arguments:
+      - [ "@sylius.promotion_archival_eligibility_checker",
+          "@sylius.promotion_end_eligibility_checker",
+          "@sylius.promotion_usage_limit_eligibility_checker" ]
+
+  AppBundle\Payment\PawapayClientFactory: ~
+
+  pawapay.client:
+    class: Symfony\Contracts\HttpClient\HttpClientInterface
+    factory: '@AppBundle\Payment\PawapayClientFactory'
+    arguments: ['%env(PAWAPAY_API_URL)%']
+    lazy: true
+
+  # This service decorates the "type" field in Sylius\Bundle\PromotionBundle\Form\Type\PromotionRuleType
+  # It will filter out some rules defined in the 3rd argument
+  AppBundle\Form\Sylius\Promotion\Type\FilteringPromotionRuleChoiceType:
+    decorates: sylius.form.type.promotion_rule_choice
+    arguments:
+      - '@.inner'
+      - '%sylius.promotion_rules%'
+      - ['is_customer', 'is_restaurant']
+
+  # Custom NameConverter, mainly for Taxon class
+  AppBundle\Serializer\NameConverter:
+    decorates: api_platform.name_converter
+    arguments:
+      - '@.inner'
+
+  AppBundle\Utils\TsRangeFormatter: ~
+
+  AppBundle\Utils\SearchQuery\SearchQueryParser: ~

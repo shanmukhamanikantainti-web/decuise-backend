@@ -1,0 +1,430 @@
+# To get started with security, check out the documentation:
+# http://symfony.com/doc/current/book/security.html
+security:
+
+    enable_authenticator_manager: true
+
+    password_hashers:
+        legacy:
+            algorithm: sha512
+        Nucleos\UserBundle\Model\UserInterface:
+            algorithm: 'auto'
+            # https://symfony.com/doc/6.4/security/passwords.html#security-password-migration
+            migrate_from:
+                - legacy
+
+    role_hierarchy:
+#        ROLE_AD_HOC_CUSTOMER (base role)
+#        ROLE_USER (base role)
+        ROLE_COURIER: ROLE_USER
+        ROLE_RESTAURANT: ROLE_USER
+        ROLE_STORE: ROLE_USER
+        ROLE_LOOPEAT: ROLE_USER
+        ROLE_DISPATCHER: [ ROLE_COURIER, ROLE_LOOPEAT ]
+        ROLE_ADMIN: ROLE_DISPATCHER
+        ROLE_BUSINESS_ACCOUNT: ROLE_USER
+#        ROLE_API_APP (base role)
+        ROLE_API_KEY: ROLE_API_APP
+        ROLE_OAUTH2_TASKS: ROLE_API_APP
+        ROLE_OAUTH2_DELIVERIES: ROLE_API_APP
+        ROLE_OAUTH2_ORDERS: ROLE_API_APP
+
+    # http://symfony.com/doc/current/book/security.html#where-do-users-come-from-user-providers
+    providers:
+        nucleos_userbundle:
+            id: nucleos_user.user_provider.username_email
+        # jwt:
+        #     lexik_jwt:
+        #         class: AppBundle\Entity\User
+
+    firewalls:
+        # disables authentication for assets and the profiler, adapt it according to your needs
+        dev:
+            pattern: ^/(_(profiler|wdt)|css|images|js)/
+            security: false
+
+        api_login:
+            pattern:  ^/api/login
+            stateless: true
+            form_login:
+                check_path:               /api/login_check
+                success_handler:          lexik_jwt_authentication.handler.authentication_success
+                failure_handler:          lexik_jwt_authentication.handler.authentication_failure
+                require_previous_session: false
+
+        oauth2_token:
+            pattern: ^/oauth2/token$
+            security: false
+
+        api_sign_in_with_apple_login:
+            pattern: ^/api/sign_in_with_apple/login$
+            security: false
+
+        api_google_sign_in_login:
+            pattern: ^/api/google_sign_in/login$
+            security: false
+
+        api_rdc_webhook:
+            pattern:   ^/api/v1/webhooks/rdc$
+            methods: [ POST ]
+            stateless: true
+            security: false
+
+        api_cyke_webhook:
+            pattern:   ^/api/cyke/webhook$
+            methods: [ POST ]
+            stateless: true
+            security: false
+
+        api_deliveries:
+            pattern:   ^/api/deliveries
+            methods: [ GET, POST, PUT, DELETE ]
+            stateless: true
+            bearer_token: true
+
+        api_deliveries_import_async:
+            pattern:   ^api/deliveries/import_async$
+            methods: [ POST ]
+            stateless: true
+            bearer_token: true
+
+        api_tasks:
+            pattern:   ^/api/tasks$
+            methods: [ GET ]
+            stateless: true
+            bearer_token: true
+
+        api_tasks_import:
+            pattern:   ^/api/tasks/import
+            methods: [ POST ]
+            stateless: true
+            bearer_token: true
+
+        api_task_events_get:
+            pattern:   ^/api/tasks/[0-9]+/events$
+            methods: [ GET ]
+            stateless: true
+            bearer_token: true
+
+        api_task_get:
+            pattern:   ^/api/tasks/[0-9]+$
+            methods: [ GET ]
+            stateless: true
+            bearer_token: true
+
+        api_task_put_bio_deliver:
+            pattern:   ^/api/tasks/[0-9]+/bio_deliver$
+            methods: [ PUT ]
+            stateless: true
+            bearer_token: true
+
+        api_task_lists_get:
+            pattern:   ^/api/task_lists$
+            methods: [ GET ]
+            stateless: true
+            bearer_token: true
+
+        api_task_groups:
+            pattern:   ^/api/task_groups/[0-9]+$
+            methods: [ GET ]
+            stateless: true
+            bearer_token: true
+
+        api_store_deliveries:
+            pattern:   ^/api/stores/[0-9]+/deliveries$
+            methods: [ GET ]
+            stateless: true
+            bearer_token: true
+
+        api_store_addresses:
+            pattern:   ^/api/stores/[0-9]+/addresses$
+            methods: [ GET, POST ]
+            stateless: true
+            bearer_token: true
+
+        api_stores:
+            pattern:   ^/api/stores/[0-9]+$
+            methods: [ GET ]
+            stateless: true
+            bearer_token: true
+
+        api_time_slots:
+            pattern:   ^/api/time_slots
+            stateless: true
+            bearer_token: true
+
+        api_retail_prices_calculate:
+            pattern:   ^/api/retail_prices/calculate
+            stateless: true
+            bearer_token: true
+
+        api_urbantz:
+            pattern:   ^/api/urbantz
+            methods: [ GET, POST, PUT, DELETE ]
+            stateless: true
+            bearer_token: true
+
+        api_task_import_queues:
+            pattern:   ^/api/task_import_queues
+            methods: [ GET ]
+            stateless: true
+            bearer_token: true
+
+        api_carts_session:
+            pattern:   ^/api/carts/session$
+            methods: [ POST ]
+            stateless: true
+            bearer_token: true
+
+        api_orders_get:
+            pattern:   ^/api/orders/[0-9]+$
+            methods: [ GET ]
+            stateless: true
+            bearer_token: true
+
+        api_orders_accept:
+            pattern:   ^/api/orders/[0-9]+/accept$
+            methods: [ PUT ]
+            stateless: true
+            bearer_token: true
+
+        api_carts:
+            pattern:   ^/api/orders/[0-9]+$
+            methods: [ PUT ]
+            stateless: true
+            bearer_token: true
+
+        api_cart_items:
+            pattern:   ^/api/orders/[0-9]+/items$
+            methods: [ POST ]
+            stateless: true
+            bearer_token: true
+
+        api_cart_item:
+            pattern:   ^/api/orders/[0-9]+/items/[0-9]+$
+            methods: [ PUT, DELETE ]
+            stateless: true
+            bearer_token: true
+
+        api_cart_create_invitation:
+            pattern:   ^/api/orders/[0-9]+/create_invitation$
+            methods: [ POST ]
+            stateless: true
+            bearer_token: true
+
+        api_cart_add_player:
+            pattern:   ^/api/orders/[0-9]+/players$
+            methods: [ POST ]
+            stateless: true
+            security: false
+
+        api_cart_operations:
+            pattern:   ^/api/orders/[0-9]+/(assign|timing|validate|tip|centrifugo)$
+            methods: [ GET, PUT ]
+            stateless: true
+            bearer_token: true
+
+        api_cart_payment:
+            pattern:   ^/api/orders/[0-9]+/payment$
+            methods: [ GET, PUT ]
+            stateless: true
+            bearer_token: true
+
+        api_cart_payment_methods:
+            pattern:   ^/api/orders/[0-9]+/payment_methods$
+            methods: [ GET ]
+            stateless: true
+            bearer_token: true
+
+        api_cart_pay:
+            pattern:   ^/api/orders/[0-9]+/pay$
+            methods: [ PUT ]
+            stateless: true
+            bearer_token: true
+
+        api_cart_mercadopago_preference:
+            pattern:   ^/api/orders/[0-9]+/mercadopago-preference$
+            methods: [ GET ]
+            stateless: true
+            bearer_token: true
+
+        api_cart_stripe_clone_payment_method:
+            pattern:   ^/api/orders/[0-9]+/stripe/clone-payment-method/pm_[0-9a-zA-Z]+$
+            methods: [ GET ]
+            stateless: true
+            bearer_token: true
+
+        api_cart_stripe_create_setup_intent_or_attach_pm:
+            pattern:   ^/api/orders/[0-9]+/stripe/create-setup-intent-or-attach-pm$
+            methods: [ POST ]
+            stateless: true
+            bearer_token: true
+
+        api_cart_loopeat_returns:
+            pattern:   ^/api/orders/[0-9]+/loopeat_returns$
+            methods: [ POST ]
+            stateless: true
+            bearer_token: true
+
+        api_cart_edenred_credentials:
+            pattern:   ^/api/orders/[0-9]+/edenred_credentials$
+            methods: [ PUT ]
+            stateless: true
+            bearer_token: true
+
+        api_orders:
+            pattern:   ^/api/orders$
+            methods: [ GET ]
+            stateless: true
+            bearer_token: true
+
+        api_me:
+            pattern:   ^/api/me$
+            methods: [ GET ]
+            stateless: true
+            bearer_token: true
+
+        api_webhooks:
+            pattern:   ^/api/webhooks
+            stateless: true
+            bearer_token: true
+
+        api_woopit:
+            pattern:   ^/api/woopit
+            stateless: true
+            bearer_token: true
+
+        api_incidents:
+            pattern:   ^/api/incidents
+            stateless: true
+            bearer_token: true
+
+        token_refresh:
+            pattern:  ^/api/token/refresh
+            stateless: true
+            refresh_jwt:
+                provider: nucleos_userbundle
+
+        shopify_provision:
+            pattern:   ^/connect/shopify/provision$
+            methods:   [POST]
+            security:  false
+
+        # choose-store intentionally has NO entry here so it falls through
+        # to the "web" firewall, which enforces login and session handling.
+
+        api_shopify:
+            pattern:   ^/api/shopify
+            security: false
+
+        api_docs:
+            pattern:   ^/api/docs
+            security: false
+
+        api_root:
+            pattern:   ^/api$
+            security: false
+
+        api_zelty_webhook:
+            pattern:   ^/api/zelty/webhook
+            security: false
+
+        api:
+            pattern:   ^/api
+            stateless: true
+            jwt: ~
+
+        # Disable session to improve performance
+        # TraceableFirewallListener will be skipped
+
+        # FIXME
+        # Causes a problem in AppBundle\Sylius\Cart\SessionSubscriber
+        # When an admin adds products to the cart of a *DISABLED* restaurant,
+        # an AJAX request invoking SessionSubscriber may clear the cart,
+        # because of the mechanism to cleanup carts with disabled restaurant.
+
+        restaurant_fulfillment_timing:
+            pattern: ^/restaurant/[0-9]+/timing$
+            methods: [ GET ]
+            security: false
+
+        # search_restaurants:
+        #     pattern: ^/search/restaurants
+        #     methods: [ GET ]
+        #     stateless: true
+        #     anonymous: ~
+
+        search_geocode:
+            pattern: ^/search/geocode
+            methods: [ GET ]
+            security: false
+
+        web:
+            pattern:            ^/
+            user_checker: Nucleos\UserBundle\Security\UserChecker
+            form_login:
+                provider: nucleos_userbundle
+                success_handler: coopcycle.web_success_handler
+            two_factor:
+                auth_form_path: 2fa_login
+                check_path: 2fa_login_check
+                success_handler: coopcycle.two_factor_success_handler
+            access_denied_handler: AppBundle\Security\TwoFactor\TwoFactorFormAccessDeniedHandler
+            logout: true
+            remember_me:
+                secret: '%secret%'
+            entry_point: form_login
+
+        main:
+            lazy: true
+
+    access_control:
+        - { path: ^/2fa$, role: IS_AUTHENTICATED_2FA_IN_PROGRESS }
+        - { path: ^/2fa_check$, role: IS_AUTHENTICATED_2FA_IN_PROGRESS }
+        - { path: ^/connect/shopify/choose-store, roles: IS_AUTHENTICATED_REMEMBERED }
+        - { path: ^/login, role: PUBLIC_ACCESS }
+        - { path: ^/register, role: PUBLIC_ACCESS }
+        - { path: ^/resetting, role: PUBLIC_ACCESS }
+        - { path: ^/order/public, roles: PUBLIC_ACCESS }
+        # Guest checkout has no session user; the cart still comes from the session.
+        - { path: ^/precog/ping, roles: PUBLIC_ACCESS }
+        - { path: ^/dashboard, roles: [ ROLE_ADMIN, ROLE_RESTAURANT, ROLE_STORE ] }
+        - { path: ^/profile/restaurants, roles: ROLE_RESTAURANT }
+        - { path: ^/profile/jwt, roles: IS_AUTHENTICATED_REMEMBERED }
+        - { path: ^/profile/notifications, roles: IS_AUTHENTICATED_REMEMBERED }
+        - { path: ^/profile, roles: IS_AUTHENTICATED_REMEMBERED }
+        - { path: ^/admin/settings, roles: ROLE_ADMIN }
+        - { path: ^/admin, roles: ROLE_DISPATCHER }
+        - { path: ^/_uploader/restaurant, roles: [ ROLE_ADMIN, ROLE_RESTAURANT ] }
+
+        - { path: ^/api/login, roles: PUBLIC_ACCESS }
+        - { path: ^/api/register, roles: PUBLIC_ACCESS }
+        - { path: ^/api/resetting, role: PUBLIC_ACCESS }
+        - { path: ^/api/token/refresh, roles: PUBLIC_ACCESS }
+        - { path: ^/api/me$, roles: [ ROLE_USER, ROLE_API_APP ], methods: [ GET ] }
+
+        - { path: ^/api/settings, roles: PUBLIC_ACCESS }
+
+        - { path: ^/api/restaurants, roles: PUBLIC_ACCESS, methods: [ GET ] }
+        - { path: ^/api/shop_collections, roles: PUBLIC_ACCESS, methods: [ GET ] }
+        - { path: ^/api/ui/homepage/blocks, roles: PUBLIC_ACCESS, methods: [ GET ] }
+        - { path: ^/api/shop_filters, roles: PUBLIC_ACCESS, methods: [ GET ] }
+        - { path: ^/api/shop_cuisines, roles: PUBLIC_ACCESS, methods: [ GET ] }
+        - { path: ^/api/search/shops_products, roles: PUBLIC_ACCESS, methods: [ GET ] }
+        - { path: ^/api/carts/session$, roles: PUBLIC_ACCESS, methods: [ POST ] }
+        - { path: ^/api/orders/timing, roles: PUBLIC_ACCESS }
+        - { path: ^/api/time_slots, roles: [ ROLE_USER, ROLE_API_APP ] }
+        - { path: ^/api/deliveries, roles: [ ROLE_USER, ROLE_API_APP ], methods: [ GET, POST, PUT, DELETE ] }
+        - { path: ^/api/task_import_queues, roles: [ ROLE_USER, ROLE_API_APP ], methods: [ GET ] }
+        - { path: ^/api/routing, roles: PUBLIC_ACCESS }
+        - { path: ^/api/tax_rates, roles: PUBLIC_ACCESS }
+
+        - { path: ^/api/webhooks, roles: [ ROLE_USER, ROLE_API_APP ] }
+        - { path: ^/api/urbantz, roles: [ ROLE_USER, ROLE_API_APP ], methods: [ GET, POST, PUT, DELETE ] }
+        - { path: ^/api/woopit, roles: [ ROLE_USER, ROLE_API_APP ] }
+        - { path: ^/api/v1/webhooks/rdc, roles: PUBLIC_ACCESS }
+        - { path: ^/api/cyke/webhook$, roles: PUBLIC_ACCESS, methods: [ POST ] }
+
+        - { path: ^/api/products/[0-9]+/recommendations$, roles: PUBLIC_ACCESS, methods: [ GET ] }
+
+        - { path: ^/api, roles: IS_AUTHENTICATED_FULLY }

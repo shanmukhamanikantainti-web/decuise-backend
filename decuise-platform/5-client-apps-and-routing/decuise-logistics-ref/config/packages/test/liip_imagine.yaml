@@ -1,0 +1,6 @@
+liip_imagine:
+    driver: imagick
+    resolvers:
+        default:
+            web_path:
+                web_root: '/tmp'

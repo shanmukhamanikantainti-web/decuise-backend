@@ -1,0 +1,228 @@
+registration.email.subject: |
+  Confirmation d'adresse
+registration.email.message: |
+  <h2>Bienvenue sur {{brand_name}}, {{username}}</h2>
+  Vous recevez ce message car vous avez récemment ouvert un compte sur {{brand_name}}.
+  <br>
+  Confirmez votre adresse email en cliquant sur le bouton ci-dessous.
+registration.email.confirm: Confirmer mon email
+registration.email.disclaimer: Ce lien ne peut être utilisé qu'une seule fois pour
+  valider votre compte
+registration.email.textMessage: |
+  Bienvenue sur {{brand_name}}, {{username}},\n\n
+  Vous recevez ce message car vous avez récemment ouvert un compte sur {{brand_name}}.\n
+  Pour confirmer votre email, veuillez cliquer sur le lien suivant : <a href="{{confirmationUrl}}" rel="notrack">{{confirmationUrl}}</a>.
+resetting.email.message: <h2>Bonjour {{username}} !</h2> Pour réinitialiser votre mot
+  de passe, merci de cliquer sur le bouton ci-dessous.
+resetting.email.reset: Réinitialiser mon mot de passe
+order.view: Voir la commande
+order.public_url: |
+  Pour suivre l'état de votre commande, <a href="{{order_public_url}}">cliquez ici</a>.
+order.foodtech.accepted.delivery: "Elle vous sera livrée à l'horaire suivant :"
+order.foodtech.accepted.delivery.disclaimer: Nous vous recontacterons en cas de problème
+  pour trouver votre adresse.
+order.foodtech.accepted.collection: "Vous devrez venir la chercher à l'horaire suivant\
+  \ :"
+order.foodtech.accepted.collection.disclaimer: Si vous avez un empêchement, contactez
+  <strong>{{name}}</strong> au <strong>{{phone_number}}</strong> suffisamment à l'avance
+  pour annuler votre commande.
+order.foodtech.cancelled: |
+  Le restaurateur n'est pas en mesure de préparer votre commande {{order_number}}.
+  <br>
+  Votre compte n'a pas été débité.
+order.loopeat.accepted: |
+  <p>Bravo pour votre commande zéro-déchet avec notre partenaire « {{name}} ».</p>
+  <p>Vous pourrez retourner vos boîtes réutilisables gratuitement dans le réseau de partenaires (liste sur votre compte « {{name}} ») ou demander à votre coursier de le faire pour vous à la prochaine commande.</p>
+  <p>N'oubliez pas de rendre le totebag!</p>
+order.loopeat.accepted.with_fee: |
+  <p>Bravo pour votre commande zéro-déchet avec notre partenaire « {{name}} ».</p>
+  <p>Vous pourrez retourner vos boîtes réutilisables gratuitement dans le réseau de partenaires (liste sur votre compte « {{name}} ») ou demander à votre coursier de le faire pour vous à la prochaine commande (frais {{amount}}).</p>
+  <p>N'oubliez pas de rendre le totebag!</p>
+admin.order.created.subject: Nouvelle commande à confirmer
+admin.order.created.body: |
+  Bonjour,
+  <br>
+  Une nouvelle commande a été créée.
+admin.order_foodtech.created.body: |
+  Bonjour,
+  <br>
+  Une nouvelle commande a été créée pour <strong>{{restaurant_name}}</strong>.
+admin.send_invitation.subject: Invitation à CoopCycle !
+admin.send_invitation.body: |
+  Bonjour,
+  <br>
+  Ceci est une invitation à l'espace CoopCycle, pour finaliser la création de votre compte veuillez cliquer sur lien suivant.
+admin.send_invitation.create_password: Créer mon mot de passe
+referral.welcome.subject: Une réduction sur votre première commande !
+referral.welcome.body: |
+  Bonjour,
+  <br>
+  Un ami vous a invité à nous rejoindre. Utilisez le code ci-dessous sur votre première commande pour bénéficier d'une réduction.
+referral.reward_earned.subject: Vous avez gagné une récompense de parrainage !
+referral.reward_earned.body: |
+  Bonjour,
+  <br>
+  Un ami que vous avez parrainé vient de passer sa première commande. Voici votre récompense.
+referral.level_up.subject: Vous avez atteint un nouveau niveau de parrainage !
+referral.level_up.body: |
+  Bonjour,
+  <br>
+  Grâce à vos parrainages, vous avez atteint le niveau {{level_name}}.
+referral.level.bronze: Bronze
+referral.level.silver: Argent
+referral.level.gold: Or
+referral.invitation.subject: "{{referrer_name}} vous invite à nous rejoindre !"
+referral.invitation.body: |
+  Bonjour,
+  <br>
+  {{referrer_name}} pense que ceci pourrait vous plaire. Inscrivez-vous via le lien ci-dessous pour bénéficier d'une réduction de bienvenue sur votre première commande.
+referral.invitation.cta: S'inscrire
+admin.pledge.subject: Une nouvelle suggestion a été envoyée !
+admin.pledge.body: |
+  Bonjour,
+  <br>
+  {{username}} souhaiterait que {{pledge_name}} soit sur CoopCycle !
+user.pledge.subject: Votre suggestion est désormais sur CoopCycle !
+user.pledge.body: |
+  Bonjour,
+  <br>
+  Grâce à vous, {{pledge_name}} est désormais sur CoopCycle !
+owner.order.created.subject: Nouvelle commande à confirmer
+owner.order.created.body: |
+  Bonjour,
+  <br>
+  Une nouvelle commande a été créée pour <strong>{{restaurant_name}}</strong>.
+order.created.subject: Confirmation de votre commande {{order_number}}
+order.created.body: |
+  Bonjour,
+  <br>
+  Nous avons bien enregistré votre commande.
+  <br>
+  Nous vérifions dans les plus brefs délais votre commande, et nous vous recontactons lorsque celle-ci est confirmée.
+order.accepted.subject: Votre commande {{order_number}} a été acceptée
+order.accepted.body.intro: "Bonjour,\n<br>\nVotre commande est confirmée."
+order.cancelled.subject: Votre commande {{order_number}} a été annulée
+order.cancelled.body.intro: |
+  Bonjour,
+  <br>
+  Nous sommes désolé, mais votre commande a été annulée.
+order.delayed.subject: Votre commande {{order_number}} a été retardée
+order.delayed.body: |
+  Bonjour,
+  <br>
+  Nous sommes désolé, mais votre commande aura un retard de {{delay}} minutes.
+  <br>
+  Veuillez nous excuser pour la gêne occasionnée.
+task.done.subject: 'La tâche #{{task_id}} a été terminée'
+task.done.body: |
+  Bonjour,
+  <br>
+  La tâche #{{task_id}} a été terminée avec succès.
+task.failed.subject: "La tâche #{{task_id}} n'a pas pu être réalisée"
+task.failed.body: |
+  Bonjour,
+  <br>
+  La tâche #{{task_id}} n'a pas pu être réalisée.
+order.payment.subject: Paiement de votre commande {{order_number}}
+order.payment.body: |
+  Bonjour,
+  <br>
+  Vous nous avez commandé une prestation de livraison.
+  <br>
+  Vous trouverez ci-dessous un lien vous permettant de payer par carte bleue.
+
+order.expiring_authorization.subject: Une pré-autorisation va bientôt expirer
+order.expiring_authorization.text:
+  Une pré-autorisation de paiement pour la commande <strong>{{order_number}}</strong> va bientôt expirer.
+  <br>
+  Vous devriez finaliser la commande avant l'expiration de la pré-autorisation pour éviter de perdre de l'argent.
+registration.company: Demande d'enregistrement d'entreprise
+registration.restaurant: Nouvelle demande d'ajout de restaurant
+
+order.receipt.subject: Reçu pour votre commande {{order_number}}
+order.receipt.body: "Bonjour,\n<br>\nVeuillez trouver ci-joint le reçu pour votre commande."
+
+task.pickup.done.subject: 'La livraison #{{delivery_id}} a été récupérée'
+task.pickup.done.body: |
+  Bonjour,
+  <br>
+  <br>
+  La livraison <strong>#{{delivery_id}}</strong> a été récupérée à l'adresse suivante :
+  <br>
+  {{address}}
+
+task.pickup.failed.subject: "La livraison #{{delivery_id}} n'a pas pû être récupérée"
+task.pickup.failed.body: |
+  Bonjour,
+  <br>
+  <br>
+  La livraison <strong>#{{delivery_id}}</strong> n'a pas pû être récupérée à l'adresse suivante :
+  <br>
+  {{address}}
+
+task.dropoff.done.subject: 'La livraison #{{delivery_id}} a été déposée'
+task.dropoff.done.body: |
+  Bonjour,
+  <br>
+  <br>
+  La livraison <strong>#{{delivery_id}}</strong> a été déposée à l'adresse suivante :
+  <br>
+  {{address}}
+
+task.dropoff.failed.subject: "La livraison #{{delivery_id}} n'a pas pû être déposée"
+task.dropoff.failed.body: |
+  Bonjour,
+  <br>
+  <br>
+  La livraison <strong>#{{delivery_id}}</strong> n'a pas pû être déposée à l'adresse suivante :
+  <br>
+  {{address}}
+
+order.payment_failed.subject: "Une erreur s'est produite lors du traitement de votre paiement"
+order.payment_failed.body: "Bonjour,\n<br>\nNous sommes désolés, une erreur s'est produite lors du traitement de votre paiement. Veuillez réessayer avec un autre moyen de paiement."
+order.payment_failed.return_to_order: "Retourner à la commande"
+
+order.adhoc.body: |
+  Bonjour,
+  <br>
+  Une nouvelle commande a été créée pour vous.
+  <br>
+  Pour finaliser votre commande, cliquez sur le lien ci-dessous pour spécifier votre adresse, choisir un créneau de livraison et payer par carte bleue.
+
+business_account.send_invitation.body: |
+  Bonjour {{name}},
+  <br>
+  Ceci est une invitation à configurer le compte entreprise sur CoopCycle, pour continuer l'activation veuillez cliquer sur le lien suivant.
+business_account.send_invitation.cta: "Continuer l'activation"
+
+two_factor.email.intro: "Votre code de vérification pour vous connecter à <strong>%brand_name%</strong> :"
+two_factor.email.disclaimer: "Ce code expire rapidement. Ne le partagez avec personne. Si vous n'avez pas tenté de vous connecter, veuillez sécuriser votre compte."
+shift_week.published.subject: "Planning publié pour la semaine du %date%"
+shift_week.published.intro: "Le planning des créneaux de la semaine du %date% a été publié."
+shift_week.published.cta: "Vous pouvez maintenant consulter vos créneaux et postuler aux créneaux ouverts."
+shift_week.published.button: "Voir les créneaux"
+
+gift_card.subject: "On vous a offert une carte cadeau %brand_name%"
+gift_card.greeting: "Bonjour %name%, on vous a offert une carte cadeau."
+gift_card.greeting_anonymous: "Bonjour, on vous a offert une carte cadeau."
+gift_card.body: |
+  Pour l'utiliser, saisissez ce code dans votre panier avant de payer. Vous n'êtes pas obligé
+  de tout dépenser d'un coup : le reste demeure sur la carte pour la prochaine fois.
+gift_card.restricted: "Cette carte est utilisable chez %restaurant%."
+gift_card.expires: "Valable jusqu'au %date%."
+gift_card.no_expiry: "Cette carte n'expire pas."
+gift_card.receipt.subject: "Votre achat de carte cadeau"
+gift_card.receipt.body: |
+  Merci. Voici le détail de la carte cadeau que vous avez achetée.
+gift_card.receipt.amount: Montant
+gift_card.receipt.code: Code
+gift_card.receipt.sent_to: Envoyée à
+gift_card.receipt.date: Date
+gift_card.receipt.not_an_invoice: >-
+  Ceci est un reçu, pas une facture. La vente d'une carte cadeau n'est pas soumise à la TVA ;
+  celle-ci s'applique aux commandes réglées avec la carte.
+admin.import_failed.subject: "Échec de l'import : %source%"
+admin.import_failed.body: |
+  Bonjour,
+  <br>
+  %count% fichier(s) de <strong>%source%</strong> n'ont pas pu être importés, les autres fichiers ont bien été importés :

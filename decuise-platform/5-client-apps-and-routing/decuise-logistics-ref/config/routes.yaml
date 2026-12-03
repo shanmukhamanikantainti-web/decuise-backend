@@ -1,0 +1,3 @@
+foodtech:
+    resource: .
+    type: foodtech_enabled_aware

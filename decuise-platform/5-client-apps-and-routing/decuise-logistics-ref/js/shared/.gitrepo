@@ -1,0 +1,12 @@
+; DO NOT EDIT (unless you know what you are doing)
+;
+; This subdirectory is a git "subrepo", and this file is maintained by the
+; git-subrepo command. See https://github.com/git-commands/git-subrepo#readme
+;
+[subrepo]
+	remote = git@github.com:coopcycle/coopcycle-frontend-js.git
+	branch = master
+	commit = 821d9f1b50f7991d73519b1e4f6cf6b72a974977
+	parent = ee7ac8be5b0b27f296a09ffe39c4163b312fada2
+	method = merge
+	cmdver = 0.4.3

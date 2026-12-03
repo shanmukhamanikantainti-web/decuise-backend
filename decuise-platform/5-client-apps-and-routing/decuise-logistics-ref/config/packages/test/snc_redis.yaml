@@ -1,0 +1,5 @@
+snc_redis:
+    clients:
+        default:
+            options:
+                prefix: "%database_name%_test:"

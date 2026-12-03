@@ -1,0 +1,15 @@
+{% extends "frontend.html.twig" %}
+
+{% block body %}
+  {% block nucleos_user_content %}
+  {% include "@NucleosProfile/Registration/register_content.html.twig" %}
+  {% endblock nucleos_user_content %}
+{% endblock %}
+
+{% block styles %}
+  {{ encore_entry_link_tags('register') }}
+{% endblock %}
+
+{% block scripts %}
+  {{ encore_entry_script_tags('register') }}
+{% endblock %}

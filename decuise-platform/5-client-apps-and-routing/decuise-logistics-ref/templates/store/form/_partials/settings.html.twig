@@ -1,0 +1,102 @@
+{% if form.pricingRuleSet is defined %}
+  {% if form.pricingRuleSet.vars.choices|length == 0 %}
+    <div
+      class="alert alert-warning">{% trans with {'%editPricingRule%':admin_deliveries_pricing} %}restaurant.form.noPricingRule{% endtrans %}</div>
+    <div class="hidden">
+      {{ form_row(form.pricingRuleSet) }}
+    </div>
+  {% else %}
+    {{ form_row(form.pricingRuleSet) }}
+    {% if form.pricingRuleSet.vars.data is null %}
+      <div
+        class="alert alert-warning">{% trans %}form.store_type.pricing_rule_set.warning{% endtrans %}</div>
+    {% endif %}
+  {% endif %}
+{% endif %}
+
+{% if form.prefillPickupAddress is defined %}
+  {{ form_row(form.prefillPickupAddress) }}
+{% endif %}
+{% if form.weightRequired is defined %}
+  {{ form_row(form.weightRequired) }}
+{% endif %}
+{% if form.packagesRequired is defined %}
+  {% set packages_required_attr = { 'data-disabled-help': 'form.store_type.packages_required.disabled_help'|trans } %}
+  {% set packages_required_help_attr = { class: 'js-packages-required-help' } %}
+  {% set packages_required_help = null %}
+  {% if form.packageSet is defined and form.packageSet.vars.data is null %}
+    {% set packages_required_attr = packages_required_attr|merge({ disabled: 'disabled', 'aria-disabled': 'true' }) %}
+    {% set packages_required_help = 'form.store_type.packages_required.disabled_help'|trans %}
+  {% endif %}
+  {% if packages_required_help is not null %}
+    {{ form_row(form.packagesRequired, { attr: packages_required_attr, help: packages_required_help, help_attr: packages_required_help_attr }) }}
+  {% else %}
+    {{ form_row(form.packagesRequired, { attr: packages_required_attr, help_attr: packages_required_help_attr }) }}
+  {% endif %}
+{% endif %}
+{% if form.multiDropEnabled is defined %}
+  {{ form_row(form.multiDropEnabled) }}
+{% endif %}
+{% if form.multiPickupEnabled is defined %}
+  {{ form_row(form.multiPickupEnabled) }}
+{% endif %}
+{% if form.cashOnDeliveryEnabled is defined %}
+  {{ form_row(form.cashOnDeliveryEnabled) }}
+{% endif %}
+<hr>
+{% if form.checkExpression is defined %}
+  {{ form_row(form.checkExpression) }}
+{% endif %}
+
+{% if form.transporter is defined %}
+  <hr>
+  {{ form_row(form.transporter) }}
+{% endif %}
+
+{% if form.rdcConnectionId is defined %}
+  <hr>
+  {{ form_row(form.rdcConnectionId) }}
+{% endif %}
+
+{% if form.vars.data.id is not null %}
+  <hr>
+  <div {{ react_component('Store/TimeSlot', {
+    store: form.vars.data|serialize('json', { groups: ['store'] }),
+  }) }}>
+  </div>
+{% endif %}
+
+{% if form.packageSet is defined %}
+  <hr>
+  {{ form_row(form.packageSet) }}
+{% endif %}
+
+{% if form.tags is defined %}
+  <hr>
+  {{ form_row(form.tags) }}
+{% endif %}
+
+{% if form.failureReasonSet is defined %}
+  <hr>
+  {{ form_row(form.failureReasonSet) }}
+{% endif %}
+
+{% if form.billingMethod is defined %}
+  <hr>
+  {{ form_row(form.billingMethod) }}
+{% endif %}
+
+{% if form.defaultCourier is defined %}
+  <hr>
+  {{ form_row(form.defaultCourier) }}
+{% endif %}
+
+{% if form.urbantzHubId is defined %}
+  <hr>
+  {{ form_row(form.urbantzHubId) }}
+{% endif %}
+
+{% if form.document is defined %}
+  <hr>
+  {{ form_row(form.document) }}
+{% endif %}

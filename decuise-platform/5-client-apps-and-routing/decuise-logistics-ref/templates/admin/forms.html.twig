@@ -1,0 +1,89 @@
+{% extends "deliveries.html.twig" %}
+
+{% block prepare_title %}
+  {{ add_title_prefix('adminDashboard.embed.title'|trans) }}
+{% endblock %}
+
+{% block breadcrumb %}
+<li>{% trans %}adminDashboard.embed.title{% endtrans %}</li>
+{% endblock %}
+
+{% block content %}
+
+<div class="text-right mb-4">
+  <a href="{{ path('admin_form_new') }}" class="btn btn-success">
+    <i class="fa fa-plus"></i><span>{{ 'basics.add'|trans }}</span>
+  </a>
+</div>
+
+<table class="table">
+  <thead>
+    <th>{{ 'form.embed_settings.name.label'|trans }}</th>
+    <th>{{ 'form.embed_settings.show_home_page.label'|trans }}</th>
+    <th>{{ 'form.embed_settings.store.label'|trans }}</th>
+    <th>{{ 'form.store_type.pricing_rule_set.label'|trans }}</th>
+    <th>{{ 'form.store_type.time_slot.label'|trans }}</th>
+    <th>{{ 'form.store_type.package_set.label'|trans }}</th>
+    <th></th>
+    <th></th>
+  </thead>
+  <tbody>
+  {% for form in forms %}
+    <tr>
+      <td>
+        <a href="{{ path('admin_form', { id: form.id }) }}">
+          {% if form.name is not empty %}
+            {{ form.name }}
+          {% else %}
+            <span class="text-monospace">{{ form|hashid(12) }}</span>
+          {% endif %}
+        </a>
+        {% if form.name is not empty %}
+          <br><small class="text-muted text-monospace">{{ form|hashid(12) }}</small>
+        {% endif %}
+      </td>
+      <td class="text-center">
+        <span>
+          <i class="fa fa-{{ form.showHomePage ? 'check' : '' }}"></i>
+        </span>
+      </td>
+      <td>
+        {{ form.store ? form.store.name : '' }}
+      </td>
+      <td>
+        {{ form.pricingRuleSet.name }}
+      </td>
+      <td>
+        {{ form.timeSlot ? form.timeSlot.name : '' }}
+      </td>
+      <td>
+        {{ form.packageSet ? form.packageSet.name : '' }}
+      </td>
+      <td>
+        <ul class="list-unstyled">
+          <li>
+            <i class="fa fa-{{ form.withVehicle ? 'check' : 'times' }}"></i>
+            {{ 'form.embed_settings.with_vehicle.label'|trans }}
+          </li>
+          <li>
+            <i class="fa fa-{{ form.withWeight ? 'check' : 'times' }}"></i>
+            {{ 'form.embed_settings.with_weight.label'|trans }}
+          </li>
+        </ul>
+      </td>
+      <td>
+        <a href="{{ path('embed_delivery_start', { hashid: form|hashid(12) }) }}" target="_blank">
+          <i class="fa fa-external-link mr-2"></i>{% trans %}basics.view{% endtrans %}
+        </a>
+      </td>
+      {% if is_granted('ROLE_ADMIN') %}
+        <td>
+          <div {{ react_component('DeleteIcon', { objectId: form.id, objectName: form.name|default(form|hashid(12)), deleteUrl: '_api_/delivery_forms/{id}{._format}_delete'}) }}></div>
+        </td>
+      {% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

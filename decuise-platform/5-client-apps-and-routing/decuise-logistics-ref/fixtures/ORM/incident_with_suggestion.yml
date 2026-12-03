@@ -1,0 +1,20 @@
+AppBundle\Entity\Incident\Incident:
+  incident_1:
+    title: 'Article incorrect'
+    status: 'OPEN'
+    priority: 2
+    failureReasonCode: 'INCORRECT_ITEM'
+    description: 'Wrong order details'
+    task: '@task_2'
+    createdBy: '@zak_courier'
+    metadata:
+      - suggestion:
+          id: 1
+          tasks:
+            - id: 2
+            - id: 1
+              packages:
+                - type: 'XL'
+                  quantity: 2
+              weight: 30000
+

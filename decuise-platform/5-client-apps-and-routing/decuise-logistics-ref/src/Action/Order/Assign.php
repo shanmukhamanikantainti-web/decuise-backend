@@ -1,0 +1,89 @@
+<?php
+
+namespace AppBundle\Action\Order;
+
+use AppBundle\Service\OrderManager;
+use AppBundle\Service\SettingsManager;
+use Symfony\Bundle\SecurityBundle\Security;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
+use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
+use Sylius\Component\Resource\Repository\RepositoryInterface;
+use Sylius\Component\Resource\Factory\FactoryInterface;
+use Nucleos\UserBundle\Util\Canonicalizer as CanonicalizerInterface;
+
+class Assign
+{
+    public function __construct(
+        private Security $security,
+        private RepositoryInterface $customerRepository,
+        private CanonicalizerInterface $canonicalizer,
+        private FactoryInterface $customerFactory,
+        private SettingsManager $settingsManager)
+    {}
+
+    public function __invoke($data, Request $request)
+    {
+        if (null === $token = $this->security->getToken()) {
+            return $data;
+        }
+
+        if (!$token->hasAttribute('cart')) {
+
+            return $data;
+        }
+
+        $cart = $token->getAttribute('cart');
+
+        if ($cart && $data !== $cart) {
+            throw new AccessDeniedHttpException();
+        }
+
+        if (is_object($user = $token->getUser())) {
+            $data->setCustomer($user->getCustomer());
+        }
+
+        $body = [];
+        $content = $request->getContent();
+        if (!empty($content)) {
+            $body = json_decode($content, true);
+        }
+
+        if (isset($body['guest']) && true === $body['guest']) {
+
+            if (!$this->settingsManager->get('guest_checkout_enabled')) {
+                throw new AccessDeniedHttpException();
+            }
+
+            if (!isset($body['email'])) {
+                throw new BadRequestHttpException('Mandatory parameters are missing');
+            }
+
+            $customer = $this->findOrCreateCustomer($body['email'], $body['telephone']);
+
+            $data->setCustomer($customer);
+        }
+
+        return $data;
+    }
+
+    private function findOrCreateCustomer($email, $telephone)
+    {
+        $customer = $this->customerRepository
+            ->findOneBy([
+                'emailCanonical' => $this->canonicalizer->canonicalize($email)
+            ]);
+
+        if (!$customer) {
+            $customer = $this->customerFactory->createNew();
+
+            $customer->setEmail($email);
+            $customer->setEmailCanonical($this->canonicalizer->canonicalize($email));
+        }
+
+        $customer->setTelephone($telephone);
+
+        return $customer;
+    }
+
+}

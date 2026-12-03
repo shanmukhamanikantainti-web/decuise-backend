@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd" xmlns:gedmo="http://gediminasm.org/schemas/orm/doctrine-extensions-mapping">
+  <entity repository-class="AppBundle\Entity\TaskRepository" name="AppBundle\Entity\Task" table="task">
+    <indexes>
+      <index name="idx_task_done_before_done_after" columns="done_before,done_after"/>
+    </indexes>
+    <unique-constraints>
+      <unique-constraint columns="organization_id,ref"/>
+    </unique-constraints>
+    <id name="id" type="integer" column="id">
+      <generator strategy="IDENTITY"/>
+    </id>
+    <field name="type" type="string" column="type" nullable="false"/>
+    <field name="status" type="string" column="status" nullable="false"/>
+    <field name="doneAfter" type="datetime" column="done_after" nullable="false"/>
+    <field name="doneBefore" type="datetime" column="done_before" nullable="false"/>
+    <field name="comments" type="text" column="comments" nullable="true"/>
+    <field name="doorstep" type="boolean" column="doorstep"/>
+    <field name="ref" type="string" column="ref" nullable="true"/>
+    <field name="imageCount" type="integer" column="image_count" nullable="false">
+      <options>
+        <option name="default">0</option>
+      </options>
+    </field>
+    <field name="metadata" type="json" column="metadata" nullable="true"/>
+    <field name="weight" type="integer" column="weight" nullable="true"/>
+    <field name="emittedCo2" type="integer" column="emitted_co2" default="0" />
+    <field name="traveledDistanceMeter" type="integer" column="traveled_distance_meter" default="0" />
+    <field name="createdAt" type="datetime" column="created_at">
+      <gedmo:timestampable on="create"/>
+    </field>
+    <field name="updatedAt" type="datetime" column="updated_at">
+      <gedmo:timestampable on="update"/>
+    </field>
+    <many-to-one field="previous" target-entity="AppBundle\Entity\Task">
+      <join-columns>
+        <join-column name="previous_task_id" referenced-column-name="id"/>
+      </join-columns>
+    </many-to-one>
+    <one-to-one field="next" target-entity="AppBundle\Entity\Task">
+      <join-columns>
+        <join-column name="next_task_id" referenced-column-name="id"/>
+      </join-columns>
+    </one-to-one>
+    <one-to-many field="events" target-entity="AppBundle\Entity\TaskEvent" mapped-by="task">
+      <cascade>
+        <cascade-all/>
+      </cascade>
+    </one-to-many>
+    <one-to-many field="images" target-entity="AppBundle\Entity\TaskImage" mapped-by="task">
+      <cascade>
+        <cascade-all/>
+      </cascade>
+    </one-to-many>
+    <one-to-many field="packages" target-entity="AppBundle\Entity\Task\Package" mapped-by="task" orphan-removal="true">
+      <cascade>
+        <cascade-all/>
+      </cascade>
+    </one-to-many>
+    <many-to-one field="delivery" target-entity="AppBundle\Entity\Delivery">
+      <join-columns>
+        <join-column name="delivery_id" referenced-column-name="id"/>
+      </join-columns>
+    </many-to-one>
+    <many-to-one field="address" target-entity="AppBundle\Entity\Address" fetch="EAGER">
+      <cascade>
+        <cascade-persist/>
+      </cascade>
+      <join-columns>
+        <join-column name="address_id" referenced-column-name="id" nullable="false"/>
+      </join-columns>
+    </many-to-one>
+    <many-to-one field="group" target-entity="AppBundle\Entity\Task\Group" inversed-by="tasks">
+      <cascade>
+        <cascade-persist/>
+      </cascade>
+      <join-columns>
+        <join-column name="group_id" referenced-column-name="id" on-delete="SET NULL"/>
+      </join-columns>
+    </many-to-one>
+    <many-to-one field="assignedTo" target-entity="AppBundle\Entity\User" fetch="EAGER">
+      <join-columns>
+        <join-column name="assigned_to" referenced-column-name="id"/>
+      </join-columns>
+    </many-to-one>
+    <many-to-one field="organization" target-entity="AppBundle\Entity\Organization" fetch="EAGER">
+      <join-columns>
+        <join-column name="organization_id" referenced-column-name="id" on-delete="SET NULL" />
+      </join-columns>
+    </many-to-one>
+    <many-to-one field="recurrenceRule" target-entity="AppBundle\Entity\Task\RecurrenceRule">
+      <join-columns>
+        <join-column name="rrule_id" referenced-column-name="id" nullable="true" on-delete="SET NULL" />
+      </join-columns>
+    </many-to-one>
+    <many-to-many field="edifactMessages" target-entity="AppBundle\Entity\Edifact\EDIFACTMessage" inversed-by="tasks">
+      <cascade>
+        <cascade-persist/>
+      </cascade>
+      <join-table name="tasks_edifact_messages">
+        <join-columns>
+          <join-column name="task_id" referenced-column-name="id" on-delete="CASCADE"/>
+        </join-columns>
+        <inverse-join-columns>
+          <join-column name="edifact_message_id" referenced-column-name="id"/>
+        </inverse-join-columns>
+      </join-table>
+    </many-to-many>
+    <one-to-many field="incidents" target-entity="AppBundle\Entity\Incident\Incident" mapped-by="task" />
+    <entity-listeners>
+      <entity-listener class="AppBundle\Entity\Listener\TaskListener">
+        <lifecycle-callback type="prePersist" method="prePersist"/>
+        <lifecycle-callback type="preUpdate" method="preUpdate"/>
+      </entity-listener>
+      <entity-listener class="AppBundle\LoopEat\TaskListener">
+        <lifecycle-callback type="prePersist" method="prePersist"/>
+      </entity-listener>
+    </entity-listeners>
+  </entity>
+</doctrine-mapping>

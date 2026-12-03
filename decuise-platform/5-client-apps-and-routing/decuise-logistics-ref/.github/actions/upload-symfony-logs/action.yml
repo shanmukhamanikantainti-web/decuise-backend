@@ -1,0 +1,19 @@
+name: Upload Symfony logs
+
+inputs:
+  name:
+    description: 'Name of the artifact. Must be unique inside a workflow run, so it has to include the shard when the job runs in a matrix.'
+    required: false
+    default: 'symfony-logs'
+
+runs:
+  using: "composite"
+  steps:
+    - name: Copy Symfony logs
+      shell: bash
+      run: docker compose exec -T php cat var/logs/test-$(date +'%Y-%m-%d').log > symfony_logs.log
+    - name: Upload Symfony logs
+      uses: actions/upload-artifact@v4
+      with:
+        name: ${{ inputs.name }}
+        path: symfony_logs.log

@@ -1,0 +1,39 @@
+{% if form.exclusive is defined %}
+  {{ form_row(form.exclusive) }}
+{% endif %}
+
+{% if form.featured is defined %}
+  {{ form_row(form.featured) }}
+{% endif %}
+
+{% if form.quotesAllowed is defined %}
+  {{ form_row(form.quotesAllowed) }}
+{% endif %}
+
+{% if form.depositRefundEnabled is defined %}
+  {{ form_row(form.depositRefundEnabled) }}
+{% endif %}
+
+{% if form.cashOnDeliveryEnabled is defined %}
+  {{ form_row(form.cashOnDeliveryEnabled) }}
+{% endif %}
+
+{% if form.autoAcceptOrdersEnabled is defined %}
+  {{ form_row(form.autoAcceptOrdersEnabled) }}
+{% endif %}
+
+{% if form.failureReasonSet is defined %}
+  <hr>
+  {{ form_row(form.failureReasonSet) }}
+{% endif %}
+
+{% if form.tags is defined %}
+  <hr>
+  {{ form_row(form.tags) }}
+{% endif %}
+
+
+{% if form.billingMethod is defined %}
+  <hr>
+  {{ form_row(form.billingMethod) }}
+{% endif %}

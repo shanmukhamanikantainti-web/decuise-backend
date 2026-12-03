@@ -1,0 +1,109 @@
+{% extends "deliveries.html.twig" %}
+
+{% block prepare_title %}
+  {% set pricing_rule_set = form.vars.value %}
+  {% if pricing_rule_set.id %}
+    {{ add_title_prefix('basics.editing'|trans ~ ': ' ~ pricing_rule_set.name) }}
+  {% else %}
+    {{ add_title_prefix('pricing_rule_set.new'|trans) }}
+  {% endif %}
+{% endblock %}
+
+{% block docs %}
+  {% include '_partials/docs.html.twig' with { docsPath: 'adminDashboard.pricing.docs_path' } %}
+{% endblock %}
+
+{% form_theme form 'form/pricing_rule_set.html.twig' %}
+
+{% block breadcrumb %}
+{{ parent() }}
+<li><a href="{{ path('admin_deliveries_pricing') }}">{% trans %}adminDashboard.pricing.title{% endtrans %}</a></li>
+{% endblock %}
+
+{% block content %}
+  {% set pricing_rule_set = form.vars.value %}
+
+  {% include '_partials/legacy_new_switch_alert.html.twig' with {
+    message: 'This is the classic version of the pricing rule set form.',
+    button_text: 'Switch to New Version',
+    button_url: pricing_rule_set.id
+      ? path('admin_deliveries_pricing_ruleset', { id: pricing_rule_set.id })
+      : path('admin_deliveries_pricing_ruleset_new'),
+    button_class: 'btn-primary'
+  } %}
+
+  {{ form_start(form) }}
+
+    {{ form_errors(form) }}
+
+    {% if pricing_rule_set.id %}
+      <div {{ react_component('ShowApplications', { 'objectId': pricing_rule_set.id, fetchUrl: '_api_/pricing_rule_sets/{id}/applications_get' }) }}>
+        {# server side rendered content; will be replaced by react #}
+        <span class="loader loader--dark"></span>
+      </div>
+    {% endif %}
+
+    {{ form_row(form.name) }}
+    {{ form_row(form.strategy) }}
+{#    {{ form_row(form.options) }}#}
+
+    <hr>
+
+    <div class="alert alert-warning {% if form.rules|length > 0 %}hidden{% endif %}">
+      {% trans %}adminDashboard.pricing.noRuleFound{% endtrans %}
+    </div>
+
+    {% if form.rules|length == 0 %}
+      {% do form.rules.setRendered %}
+    {% endif %}
+
+    {{ form_label(form.rules) }}
+
+    <div class="form-group" id="pricing-rule-set-header">
+      {# rendered by React #}
+    </div>
+
+    <ul
+        id="rule-set"
+        class="delivery-pricing-ruleset"
+        data-prototype="{{ form_widget(form.rules.vars.prototype)|e }}"
+        data-zones="{{ coopcycle_zone_names()|json_encode|e('html_attr') }}"
+        data-packages="{{ packages|json_encode|e('html_attr') }}"
+    >
+        {% for rule in form.rules %}
+          <li class="delivery-pricing-ruleset__rule {% if not rule.vars.valid %}delivery-pricing-ruleset__rule--error{% endif %}">
+            {# FIXME #}
+            {# Errors on "price" field do not bubble up to parent form #}
+            {% if not rule.vars.valid %}
+              <div class="px-4">
+              {% if rule.price.vars.errors|length > 0 %}
+                {{ form_errors(rule.price) }}
+              {% endif %}
+              {{ form_errors(rule) }}
+              </div>
+            {% endif %}
+
+            {{ form_widget(rule) }}
+          </li>
+        {% endfor %}
+    </ul>
+
+    <div class="form-group" id="pricing-rule-set-footer">
+      {# rendered by React #}
+    </div>
+
+    <button type="submit" class="btn btn-block btn-lg btn-primary">
+      {% trans %}basics.save{% endtrans %}
+    </button>
+
+  {{ form_end(form) }}
+
+{% endblock %}
+
+{% block styles %}
+  {{ encore_entry_link_tags('delivery-pricing-rules') }}
+{% endblock %}
+
+{% block scripts %}
+  {{ encore_entry_script_tags('delivery-pricing-rules') }}
+{% endblock %}

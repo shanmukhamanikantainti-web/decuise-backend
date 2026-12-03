@@ -1,0 +1,34 @@
+{% extends 'emails/layout.mjml.twig' %}
+
+{% block content %}
+  <mj-text align="left" line-height="20px">
+  {{ 'owner.order.created.body' | trans({
+    '{{order_url}}': url('dashboard_restaurant_dashboard', { restaurantId: restaurant.id, order: order|get_iri_from_item }),
+    '{{restaurant_name}}': restaurant.name
+  }, 'emails') | raw }}
+  </mj-text>
+  <mj-spacer container-background-color="#ecedee" height="1px" />
+  <mj-text font-family="'Roboto Mono', monospace" align="center" line-height="30px" font-size="26px">
+    {{ order.number }}
+  </mj-text>
+  <mj-spacer container-background-color="#ecedee" height="1px" />
+  <mj-text align="center" line-height="30px" font-size="26px">
+    {{ order.customer.fullName }}
+  </mj-text>
+  <mj-spacer container-background-color="#ecedee" height="1px" />
+  <mj-text align="center" line-height="20px" font-size="15px">
+    {{ 'order.preparation_expected_at'|trans({ '%date%': order.preparationExpectedAt|format_datetime('short', 'short') }) }}
+  </mj-text>
+    <mj-text align="center" line-height="20px" font-size="15px">
+    {{ 'order.preparation_expected_for'|trans({ '%date%': order.pickupExpectedAt|format_datetime('short', 'short') }) }}
+  </mj-text>
+  <mj-spacer container-background-color="#ecedee" height="1px" />
+  <mj-raw data-slot="order_items"></mj-raw>
+  <mj-button
+    href="{{ url('dashboard_restaurant_dashboard', { restaurantId: restaurant.id, order: order|get_iri_from_item }) }}"
+    background-color="{{ coopcycle_theme_color('primary', '#10ac84') }}"
+    color="{{ coopcycle_theme_color('primary-content', 'white') }}"
+    font-family="Raleway, Arial, sans-serif">
+  {{ 'order.view' | trans({}, 'emails') }}
+  </mj-button>
+{% endblock %}

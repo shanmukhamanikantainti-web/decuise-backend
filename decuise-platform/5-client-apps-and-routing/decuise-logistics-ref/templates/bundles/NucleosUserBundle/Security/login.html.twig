@@ -1,0 +1,7 @@
+{% extends "frontend.html.twig" %}
+
+{% block body %}
+  {% block nucleos_user_content %}
+  {{ include('@NucleosUser/Security/login_content.html.twig') }}
+  {% endblock nucleos_user_content %}
+{% endblock %}

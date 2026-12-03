@@ -1,0 +1,12 @@
+{% extends 'emails/layout.mjml.twig' %}
+
+{% block content %}
+  <mj-text align="left" line-height="20px">
+  {{ 'order.cancelled.body.intro' | trans({}, 'emails') | raw }}
+  {% if order.hasVendor() %}
+  <br>
+  <br>
+  {{ 'order.foodtech.cancelled' | trans({ '{{order_number}}': order.number }, 'emails') | raw }}
+  {% endif %}
+  </mj-text>
+{% endblock %}

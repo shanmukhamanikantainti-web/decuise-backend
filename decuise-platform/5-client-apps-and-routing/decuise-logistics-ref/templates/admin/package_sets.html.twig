@@ -1,0 +1,55 @@
+{% extends "deliveries.html.twig" %}
+
+{% block prepare_title %}
+  {{ add_title_prefix('adminDashboard.package_sets.title'|trans) }}
+{% endblock %}
+
+{% block breadcrumb %}
+  {{ parent() }}
+  <li>{% trans %}adminDashboard.package_sets.title{% endtrans %}</li>
+{% endblock %}
+
+{% block content %}
+
+<p class="text-right">
+  <a href="{{ path('admin_new_package') }}" class="btn btn-success">
+    <i class="fa fa-plus"></i> {{ 'basics.add'|trans }}
+  </a>
+</p>
+
+<table class="table">
+  <thead>
+    <th>{{ 'form.package_set.name.label'|trans }}</th>
+    <th>{{ 'form.package_set.packages.label'|trans }}</th>
+    <th></th>
+    {% if is_granted('ROLE_ADMIN') %}<th></th>{% endif %}
+  </thead>
+  <tbody>
+  {% for package_set in package_sets %}
+    <tr>
+      <td>
+        <a href="{{ path('admin_package', { id: package_set.id }) }}">{{ package_set.name }}</a>
+      </td>
+      <td>
+        {% set packages = [] %}
+        {% for package in package_set.packages %}
+          {% set packages = packages|merge([ package.name ]) %}
+        {% endfor %}
+        {{ packages|join(', ') }}
+      </td>
+      <td>
+        <div {{ react_component('ShowApplications', { objectId: package_set.id, data: relatedEntitiesByPackageSetId[package_set.id], fetchUrl: "_api_/package_sets/{id}{._format}_delete" }) }}></div>
+      </td>
+      {% if is_granted('ROLE_ADMIN') %}
+        <td>
+          <div {{ react_component('DeleteIcon', { objectId: package_set.id, objectName: package_set.name, deleteUrl: '_api_/package_sets/{id}{._format}_delete', errorMessage: 'ADMIN_PLEASE_UNLINK_PACKAGE_SET_BEFORE_DELETION'}) }}></div>
+        </td>
+      {% endif %}
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+<div class="text-center">
+  {{ knp_pagination_render(package_sets, '@KnpPaginator/Pagination/twitter_bootstrap_v3_pagination.html.twig') }}
+</div>
+{% endblock %}

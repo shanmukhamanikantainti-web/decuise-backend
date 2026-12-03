@@ -1,0 +1,159 @@
+{% extends "pdf/layout.html.twig" %}
+
+{% block styles %}
+<style>
+.bordered-box {
+  border: 1px solid #ddd;
+  padding: 5mm;
+}
+.receipt-header {
+  text-align: center;
+  margin-bottom: 10mm;
+}
+.receipt-customer {
+  text-align: right;
+  margin-top: 5mm;
+}
+.receipt-section-total th {
+  padding-top: 2mm;
+}
+.receipt-grand-total th,
+.receipt-grand-total td {
+  padding-top: 4mm;
+}
+</style>
+{% endblock %}
+
+{% block header_right %}
+<ul style="text-align: right;">
+  <li><strong>{{ coopcycle_setting('brand_name') }}</strong></li>
+  <li>{{ receipt.issuedAt|format_datetime('short', 'short', locale=locale) }}</li>
+</ul>
+<ul class="receipt-customer">
+  {% set customer_name = receipt.billingAddress is not empty ? receipt.billingAddress : receipt.customerName %}
+  {% if customer_name is not empty %}
+  <li><strong>{{ 'receipt.customer.name'|trans }}</strong> {{ customer_name|nl2br }}</li>
+  {% endif %}
+  {% if receipt.customerEmail is not empty %}
+  <li><strong>{{ 'receipt.customer.email'|trans }}</strong> {{ receipt.customerEmail }}</li>
+  {% endif %}
+  {% if receipt.customerPhone is not empty %}
+  <li><strong>{{ 'receipt.customer.phone'|trans }}</strong> {{ receipt.customerPhone }}</li>
+  {% endif %}
+  {% for payment in payments %}
+    {% if payment.method.name is not empty %}
+    <li><strong>{{ 'receipt.customer.payment_method'|trans }}</strong> {{ payment.method.name }}</li>
+    {% endif %}
+  {% endfor %}
+</ul>
+{% endblock %}
+
+{% block content %}
+
+{# A delivery ordered through a delivery form has no restaurant. It is
+   emitted by the store configured on the form, if any, and by the platform
+   itself otherwise. #}
+{% set emitter = restaurant ?? store|default(null) %}
+{% set emitter_name = emitter is not null ? emitter.name : coopcycle_setting('brand_name') %}
+
+<div class="receipt-header">
+  <h4>{% trans with { '%number%': order_number } %}receipt.title{% endtrans %}</h4>
+  {% if restaurant is not null %}
+  <span>{% trans with { '%restaurant_name%': restaurant.name } %}receipt.emitter_details{% endtrans %}</span>
+  {% elseif emitter_name is not empty %}
+  <span>{{ 'receipt.emitter_details_delivery'|trans({ '%name%': emitter_name })|raw }}</span>
+  {% endif %}
+  {% if emitter is not null %}
+    {% if emitter.legalName is not empty %}
+    <br>
+    <strong>{{ emitter.legalName }}</strong>
+    {% endif %}
+    {# Only a restaurant has a dedicated business address; a store has one address #}
+    {% set business_address = restaurant is not null ? restaurant.getBusinessAddress(true) : emitter.address %}
+    {% if business_address is not null and business_address.streetAddress is not empty %}
+    <br>
+    <span>{{ business_address.streetAddress }}</span>
+    {% endif %}
+    {% set iso_codes = [] %}
+    {% if emitter.hasAdditionalProperty('siret') %}
+      {% set iso_codes = iso_codes|merge([ 'SIRET ' ~ emitter.getAdditionalPropertyValue('siret') ]) %}
+    {% endif %}
+    {% if emitter.hasAdditionalProperty('rcs_number') %}
+      {% set iso_codes = iso_codes|merge([ 'RCS ' ~ emitter.getAdditionalPropertyValue('rcs_number') ]) %}
+    {% endif %}
+    {% if emitter.hasAdditionalProperty('vat_number') %}
+      {% set iso_codes = iso_codes|merge([ 'TVA ' ~ emitter.getAdditionalPropertyValue('vat_number') ]) %}
+    {% endif %}
+    {% if iso_codes|length > 0 %}
+      <br>
+      <small>{{ iso_codes|join(' - ') }}</small>
+    {% endif %}
+  {% endif %}
+</div>
+
+{% macro line_item_row(item) %}
+  <tr>
+    <td>
+      <span>{{ item.name }}</span>
+      {% if item.description is not empty %}
+      <br>
+      <span style="color: #999;">
+        {{ item.description|nl2br }}
+      </span>
+      {% endif %}
+    </td>
+    <td style="text-align: right; vertical-align: top;">{{ item.unitPrice|price_format }}</td>
+    <td style="text-align: right; vertical-align: top;">{{ item.quantity }}</td>
+    <td style="text-align: right; vertical-align: top;">{{ item.taxTotal|price_format }}</td>
+    <td style="text-align: right; vertical-align: top;">{{ item.total|price_format }}</td>
+  </tr>
+{% endmacro %}
+
+{% macro footer_row(item, class) %}
+  <tr class="{{ class }}">
+    <th colspan="4" style="text-align: right;"><strong>{{ item.name }}</strong></th>
+    <td style="text-align: right;"><strong>{{ item.total|price_format }}</strong></td>
+  </tr>
+{% endmacro %}
+
+{% import _self as receipt_table %}
+
+<table style="width: 100%;">
+  <thead>
+    <th style="text-align: left; ">{{ 'receipt.line_item.name'|trans }}</th>
+    <th style="text-align: right;">{{ 'receipt.line_item.unit_price'|trans }}</th>
+    <th style="text-align: right;">{{ 'receipt.line_item.quantity'|trans }}</th>
+    <th style="text-align: right;">{{ 'receipt.line_item.tax_total'|trans }}</th>
+    <th style="text-align: right;">{{ 'receipt.line_item.total'|trans }}</th>
+  </thead>
+  <tbody>
+  {% for item in receipt.getLineItemsByType('product') %}
+    {{ receipt_table.line_item_row(item) }}
+  {% endfor %}
+
+  {% for item in receipt.getFooterItemsBySection('products') %}
+    {{ receipt_table.footer_row(item, 'receipt-section-total') }}
+  {% endfor %}
+
+  {% for item in receipt.getLineItemsByType('service') %}
+    {{ receipt_table.line_item_row(item) }}
+  {% endfor %}
+
+  {% for item in receipt.getFooterItemsBySection('services') %}
+    {{ receipt_table.footer_row(item, 'receipt-section-total') }}
+  {% endfor %}
+  </tbody>
+  <tfoot>
+  {% for item in receipt.getFooterItemsBySection('totals') %}
+    {{ receipt_table.footer_row(item, loop.first or loop.last ? 'receipt-grand-total' : '') }}
+  {% endfor %}
+  </tfoot>
+</table>
+
+<div style="text-align: center;">
+  {% for payment in payments %}
+  <small style="display: block;">{{ 'receipt.billing_details'|trans({ '%date%': payment.updatedAt|format_datetime('short', 'short', locale=locale), '%payment_method%': payment.method.name }) }}</small>
+  {% endfor %}
+</div>
+
+{% endblock %}
