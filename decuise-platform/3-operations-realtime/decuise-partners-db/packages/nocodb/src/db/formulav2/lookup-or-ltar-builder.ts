@@ -1,0 +1,793 @@
+import {
+  CircularRefContext,
+  ClientType,
+  isBtLikeV2Junction,
+  isFieldTrackingLmbCol,
+  isFieldTrackingLmtCol,
+  isMMOrMMLike,
+  RelationTypes,
+  UITypes,
+} from 'nocodb-sdk';
+import type { NcContext } from 'nocodb-sdk';
+import type CustomKnex from '~/db/CustomKnex';
+import type {
+  FormulaQueryBuilderBaseParams,
+  TAliasToColumnParam,
+} from '~/db/formulav2/formula-query-builder.types';
+import type {
+  BarcodeColumn,
+  FormulaColumn,
+  LinkToAnotherRecordColumn,
+  LookupColumn,
+  QrCodeColumn,
+  RollupColumn,
+} from '~/models';
+import { extractLinkRelFiltersAndApply } from '~/db/conditionV2';
+import { getAggregateFn } from '~/db/formulav2/formula-query-builder.helpers';
+import { getDisplayValueOfRefTable } from '~/db/generateLookupSelectQuery';
+import genRollupSelectv2 from '~/db/genRollupSelectv2';
+import {
+  applyLookupPkInLimit,
+  applyNestedLookupLevelLimit,
+  loadLookupSortAndLimit,
+} from '~/db/lookupSortLimit';
+import { getRefColumnIfAlias } from '~/helpers';
+import {
+  lmbFieldQueryBuilder,
+  lmtFieldQueryBuilder,
+} from '~/db/formulav2/lmtFieldQueryBuilder';
+import { getAliasedSoftDeleteFilter } from '~/helpers/dbHelpers';
+import { rawFromBuilder } from '~/helpers/sqlSanitize';
+import { Model } from '~/models';
+import { DBQueryClient } from '~/dbQueryClient';
+import { readsHiddenTable } from '~/helpers/tableHelpers';
+
+export const lookupOrLtarBuilder =
+  (
+    params: FormulaQueryBuilderBaseParams & {
+      context?: NcContext;
+      knex?: CustomKnex;
+      _formulaQueryBuilder: (
+        params: FormulaQueryBuilderBaseParams,
+      ) => Promise<{ builder: any }>;
+    },
+  ) =>
+  async ({ tableAlias, parentColumns }: TAliasToColumnParam): Promise<any> => {
+    const {
+      baseModelSqlv2,
+      column,
+      knex = baseModelSqlv2.dbDriver,
+      context = baseModelSqlv2.context,
+      tableAlias: _tableAlias,
+      //model = baseModelSqlv2.model,
+      _formulaQueryBuilder,
+      getAliasCount,
+    } = params;
+
+    const dbQueryClient = DBQueryClient.get(knex.clientType() as ClientType);
+
+    let selectQb;
+    let isArray = false;
+    // limit(1) only once no hop yields many rows, or it truncates the aggregate
+    let singleTargetHop = false;
+    const alias = `__nc_formula${getAliasCount()}`;
+    const lookup =
+      column.uidt === UITypes.Lookup
+        ? await column.getColOptions<LookupColumn>()
+        : null;
+
+    if (lookup?.error || (await readsHiddenTable(context, column))) {
+      return { builder: knex.raw('?', [null]) };
+    }
+    {
+      const relationCol = lookup ? await lookup.getRelationColumn() : column;
+      const relation =
+        await relationCol.getColOptions<LinkToAnotherRecordColumn>();
+      // if (relation.type !== RelationTypes.BELONGS_TO) continue;
+
+      const { parentContext, childContext, mmContext, refContext } =
+        await relation.getParentChildContext();
+
+      const childColumn = await relation.getChildColumn();
+      const parentColumn = await relation.getParentColumn();
+      const childModel = await childColumn.getModel();
+      await childModel.getColumns();
+      const parentModel = await parentColumn.getModel();
+      await parentModel.getColumns();
+
+      let relationType = isMMOrMMLike(relationCol)
+        ? RelationTypes.MANY_TO_MANY
+        : relation.type;
+
+      if (relationType === RelationTypes.ONE_TO_ONE) {
+        relationType = relationCol.meta?.bt
+          ? RelationTypes.BELONGS_TO
+          : RelationTypes.HAS_MANY;
+      }
+      let lookupColumn = lookup ? await lookup.getLookupColumn() : null;
+
+      switch (relationType) {
+        case RelationTypes.BELONGS_TO:
+          {
+            const parentBaseModel = await Model.getBaseModelSQL(parentContext, {
+              model: parentModel,
+              dbDriver: baseModelSqlv2.dbDriver,
+            });
+
+            selectQb = knex(
+              dbQueryClient.tableAlias(
+                knex,
+                parentBaseModel.getTnPath(parentModel.table_name),
+                alias,
+              ),
+            ).where(
+              `${alias}.${parentColumn.column_name}`,
+              knex.raw(`??`, [
+                `${
+                  tableAlias ?? baseModelSqlv2.getTnPath(childModel.table_name)
+                }.${childColumn.column_name}`,
+              ]),
+            );
+            lookupColumn =
+              lookupColumn ??
+              (await getDisplayValueOfRefTable(context, relationCol));
+
+            await extractLinkRelFiltersAndApply({
+              context,
+              column,
+              table: parentModel,
+              baseModel: parentBaseModel,
+              qb: selectQb,
+              alias,
+            });
+
+            const btSoftDeleteFilter = await getAliasedSoftDeleteFilter(
+              parentBaseModel,
+              alias,
+            );
+            if (btSoftDeleteFilter) {
+              selectQb.where(btSoftDeleteFilter);
+            }
+          }
+          break;
+        case RelationTypes.HAS_MANY:
+          {
+            const childBaseModel = await Model.getBaseModelSQL(childContext, {
+              model: childModel,
+              dbDriver: baseModelSqlv2.dbDriver,
+            });
+            isArray = relation.type !== RelationTypes.ONE_TO_ONE;
+            selectQb = knex(
+              dbQueryClient.tableAlias(
+                knex,
+                childBaseModel.getTnPath(childModel.table_name),
+                alias,
+              ),
+            ).where(
+              `${alias}.${childColumn.column_name}`,
+              knex.raw(`??`, [
+                `${
+                  tableAlias ?? baseModelSqlv2.getTnPath(parentModel.table_name)
+                }.${parentColumn.column_name}`,
+              ]),
+            );
+            lookupColumn =
+              lookupColumn ??
+              (await getDisplayValueOfRefTable(context, relationCol));
+
+            await extractLinkRelFiltersAndApply({
+              context,
+              column,
+              table: childModel,
+              baseModel: childBaseModel,
+              qb: selectQb,
+              alias,
+            });
+
+            const hmSoftDeleteFilter = await getAliasedSoftDeleteFilter(
+              childBaseModel,
+              alias,
+            );
+            if (hmSoftDeleteFilter) {
+              selectQb.where(hmSoftDeleteFilter);
+            }
+          }
+          break;
+        case RelationTypes.MANY_TO_MANY:
+          {
+            const parentBaseModel = await Model.getBaseModelSQL(parentContext, {
+              model: parentModel,
+              dbDriver: baseModelSqlv2.dbDriver,
+            });
+            const isSingleTargetV2 = isBtLikeV2Junction(relationCol);
+            isArray = !isSingleTargetV2;
+            const mmModel = await relation.getMMModel();
+            const mmParentColumn = await relation.getMMParentColumn();
+            const mmChildColumn = await relation.getMMChildColumn();
+            const mmBaseModel = await Model.getBaseModelSQL(mmContext, {
+              model: mmModel,
+              dbDriver: baseModelSqlv2.dbDriver,
+            });
+
+            const assocAlias = `__nc${getAliasCount()}`;
+            selectQb = knex(
+              dbQueryClient.tableAlias(
+                knex,
+                parentBaseModel.getTnPath(parentModel.table_name),
+                alias,
+              ),
+            )
+              .join(
+                dbQueryClient.tableAlias(
+                  knex,
+                  mmBaseModel.getTnPath(mmModel.table_name),
+                  assocAlias,
+                ),
+                `${assocAlias}.${mmParentColumn.column_name}`,
+                `${alias}.${parentColumn.column_name}`,
+              )
+              .where(
+                `${assocAlias}.${mmChildColumn.column_name}`,
+                knex.raw(`??`, [
+                  `${
+                    tableAlias ??
+                    baseModelSqlv2.getTnPath(childModel.table_name)
+                  }.${childColumn.column_name}`,
+                ]),
+              );
+
+            singleTargetHop = isSingleTargetV2;
+
+            // Per-link ordering (PG only): stash the junction Order column ref
+            // (current side) on the row query so the aggregate (getAggregateFn →
+            // concat) can ORDER BY it. Absent for non-PG / v1 / external links.
+            // Only as the DEFAULT order — if this lookup has its own sort/limit
+            // config, that ordering wins, so skip the link order to avoid
+            // overriding it.
+            if (baseModelSqlv2.isPg) {
+              const lookupCfg = await loadLookupSortAndLimit(context, column);
+              const linkOrderCol = lookupCfg.hasConfig
+                ? null
+                : await relation.getMMChildOrderColumn();
+              if (linkOrderCol) {
+                (selectQb as any)._ncLinkOrderRef = knex.raw('??', [
+                  `${assocAlias}.${linkOrderCol.column_name}`,
+                ]);
+              }
+            }
+
+            lookupColumn =
+              lookupColumn ??
+              (await getDisplayValueOfRefTable(context, relationCol));
+
+            await extractLinkRelFiltersAndApply({
+              context,
+              column,
+              table: parentModel,
+              baseModel: parentBaseModel,
+              qb: selectQb,
+              alias,
+            });
+
+            const mmSoftDeleteFilter = await getAliasedSoftDeleteFilter(
+              parentBaseModel,
+              alias,
+            );
+            if (mmSoftDeleteFilter) {
+              selectQb.where(mmSoftDeleteFilter);
+            }
+          }
+          break;
+      }
+
+      let prevAlias = alias;
+      // set initial lookup context
+      let lookupContext = refContext;
+      const singleLevelLookupCol = lookupColumn;
+
+      // Per-lookup Limit — OUTER level (PG): restrict the first-level relation
+      // rows a formula sees to the configured top-N BEFORE any nested joins,
+      // correlated to the root row. Applies to single-level lookups and the
+      // outer level of nested ones (the pk-IN survives the nested joins below).
+      // selectQb is still a plain builder here (it only becomes a function in
+      // the terminal switch after the loop).
+      if (
+        column.uidt === UITypes.Lookup &&
+        baseModelSqlv2.isPg &&
+        typeof (selectQb as any)?.clone === 'function'
+      ) {
+        const cfg = await loadLookupSortAndLimit(context, column);
+        if (cfg.hasConfig && cfg.limitVal > 0) {
+          const refModel = await singleLevelLookupCol.getModel();
+          const refBaseModel = await Model.getBaseModelSQL(refContext, {
+            model: refModel,
+            dbDriver: knex,
+          });
+          await applyLookupPkInLimit({
+            qb: selectQb,
+            alias,
+            refBaseModel,
+            sorts: cfg.sorts,
+            limitVal: cfg.limitVal,
+            takeLast: cfg.takeLast,
+          });
+        }
+      }
+
+      // A terminal LTAR is one more hop to its display value, which may itself
+      // be virtual (Formula, Rollup, ...) and is resolved by the switch below.
+      while (
+        lookupColumn.uidt === UITypes.Lookup ||
+        lookupColumn.uidt === UITypes.LinkToAnotherRecord
+      ) {
+        // overwrite lookupContext from previous iteration
+        const context = lookupContext;
+        const nestedAlias = `__nc_formula${getAliasCount()}`;
+        const nestedLookup =
+          lookupColumn.uidt === UITypes.Lookup
+            ? await lookupColumn.getColOptions<LookupColumn>()
+            : null;
+        if (nestedLookup?.error) {
+          return { builder: knex.raw('?', [null]) };
+        }
+        const relationCol = nestedLookup
+          ? await nestedLookup.getRelationColumn()
+          : lookupColumn;
+        const relation =
+          await relationCol.getColOptions<LinkToAnotherRecordColumn>();
+        // if any of the relation in nested lookup is
+        // not belongs to then ignore the sort option
+        // if (relation.type !== RelationTypes.BELONGS_TO) continue;
+
+        const { parentContext, childContext, refContext, mmContext } =
+          await relation.getParentChildContext();
+        // reset for next iteration
+        lookupContext = refContext;
+
+        const childColumn = await relation.getChildColumn();
+        const parentColumn = await relation.getParentColumn();
+        const childModel = await childColumn.getModel();
+        await childModel.getColumns();
+        const parentModel = await parentColumn.getModel();
+        await parentModel.getColumns();
+
+        const parentBaseModel = await Model.getBaseModelSQL(parentContext, {
+          model: parentModel,
+          dbDriver: baseModelSqlv2.dbDriver,
+        });
+        const childBaseModel = await Model.getBaseModelSQL(childContext, {
+          model: childModel,
+          dbDriver: baseModelSqlv2.dbDriver,
+        });
+
+        let relationType = isMMOrMMLike(relationCol)
+          ? RelationTypes.MANY_TO_MANY
+          : relation.type;
+
+        if (relationType === RelationTypes.ONE_TO_ONE) {
+          relationType = relationCol.meta?.bt
+            ? RelationTypes.BELONGS_TO
+            : RelationTypes.HAS_MANY;
+        }
+
+        switch (relationType) {
+          case RelationTypes.BELONGS_TO:
+            {
+              selectQb.join(
+                dbQueryClient.tableAlias(
+                  knex,
+                  parentBaseModel.getTnPath(parentModel.table_name),
+                  nestedAlias,
+                ),
+                `${prevAlias}.${childColumn.column_name}`,
+                `${nestedAlias}.${parentColumn.column_name}`,
+              );
+
+              await extractLinkRelFiltersAndApply({
+                context,
+                column: lookupColumn,
+                table: parentModel,
+                baseModel: parentBaseModel,
+                qb: selectQb,
+                // this nested level's related table is joined as `nestedAlias`,
+                // not the first-level `alias` — see the mm-lookup filter fix.
+                alias: nestedAlias,
+              });
+
+              const nestedBtSoftDeleteFilter = await getAliasedSoftDeleteFilter(
+                parentBaseModel,
+                nestedAlias,
+              );
+              if (nestedBtSoftDeleteFilter) {
+                selectQb.where(nestedBtSoftDeleteFilter);
+              }
+
+              // INNER-level limit for a nested lookup (BT): restrict this
+              // level's joined rows to the top-N per the previous level's row.
+              if (baseModelSqlv2.isPg && nestedLookup) {
+                const cfg = await loadLookupSortAndLimit(context, lookupColumn);
+                if (cfg.hasConfig && cfg.limitVal > 0) {
+                  await applyNestedLookupLevelLimit({
+                    qb: selectQb,
+                    nestedAlias,
+                    nestedRefBaseModel: parentBaseModel,
+                    corrColName: parentColumn.column_name,
+                    prevAlias,
+                    prevCorrColName: childColumn.column_name,
+                    sorts: cfg.sorts,
+                    limitVal: cfg.limitVal,
+                    takeLast: cfg.takeLast,
+                  });
+                }
+              }
+            }
+            break;
+          case RelationTypes.HAS_MANY:
+            {
+              isArray = isArray || relation.type !== RelationTypes.ONE_TO_ONE;
+              selectQb.join(
+                dbQueryClient.tableAlias(
+                  knex,
+                  childBaseModel.getTnPath(childModel.table_name),
+                  nestedAlias,
+                ),
+                `${prevAlias}.${parentColumn.column_name}`,
+                `${nestedAlias}.${childColumn.column_name}`,
+              );
+
+              await extractLinkRelFiltersAndApply({
+                context,
+                column: lookupColumn,
+                table: childModel,
+                baseModel: childBaseModel,
+                qb: selectQb,
+                // this nested level's related table is joined as `nestedAlias`,
+                // not the first-level `alias` — see the mm-lookup filter fix.
+                alias: nestedAlias,
+              });
+
+              const nestedHmSoftDeleteFilter = await getAliasedSoftDeleteFilter(
+                childBaseModel,
+                nestedAlias,
+              );
+              if (nestedHmSoftDeleteFilter) {
+                selectQb.where(nestedHmSoftDeleteFilter);
+              }
+
+              // INNER-level limit for a nested lookup (HM): restrict this
+              // level's joined rows to the top-N per the previous level's row.
+              if (baseModelSqlv2.isPg && nestedLookup) {
+                const cfg = await loadLookupSortAndLimit(context, lookupColumn);
+                if (cfg.hasConfig && cfg.limitVal > 0) {
+                  await applyNestedLookupLevelLimit({
+                    qb: selectQb,
+                    nestedAlias,
+                    nestedRefBaseModel: childBaseModel,
+                    corrColName: childColumn.column_name,
+                    prevAlias,
+                    prevCorrColName: parentColumn.column_name,
+                    sorts: cfg.sorts,
+                    limitVal: cfg.limitVal,
+                    takeLast: cfg.takeLast,
+                  });
+                }
+              }
+            }
+            break;
+          case RelationTypes.MANY_TO_MANY: {
+            const nestedIsSingleTargetV2 = isBtLikeV2Junction(relationCol);
+            isArray = isArray || !nestedIsSingleTargetV2;
+            singleTargetHop = singleTargetHop || nestedIsSingleTargetV2;
+            const mmModel = await relation.getMMModel();
+            const mmParentColumn = await relation.getMMParentColumn();
+            const mmChildColumn = await relation.getMMChildColumn();
+
+            const mmBaseModel = await Model.getBaseModelSQL(mmContext, {
+              model: mmModel,
+              dbDriver: baseModelSqlv2.dbDriver,
+            });
+
+            const assocAlias = `__nc${getAliasCount()}`;
+
+            selectQb
+              .join(
+                dbQueryClient.tableAlias(
+                  knex,
+                  mmBaseModel.getTnPath(mmModel.table_name),
+                  assocAlias,
+                ),
+                `${assocAlias}.${mmChildColumn.column_name}`,
+                `${prevAlias}.${childColumn.column_name}`,
+              )
+              .join(
+                dbQueryClient.tableAlias(
+                  knex,
+                  parentBaseModel.getTnPath(parentModel.table_name),
+                  nestedAlias,
+                ),
+                `${nestedAlias}.${parentColumn.column_name}`,
+                `${assocAlias}.${mmParentColumn.column_name}`,
+              );
+
+            await extractLinkRelFiltersAndApply({
+              context,
+              column: lookupColumn,
+              table: parentModel,
+              baseModel: parentBaseModel,
+              qb: selectQb,
+              // this nested level's related table is joined as `nestedAlias`,
+              // not the first-level `alias` — see the mm-lookup filter fix.
+              alias: nestedAlias,
+            });
+
+            const nestedMmSoftDeleteFilter = await getAliasedSoftDeleteFilter(
+              parentBaseModel,
+              nestedAlias,
+            );
+            if (nestedMmSoftDeleteFilter) {
+              selectQb.where(nestedMmSoftDeleteFilter);
+            }
+          }
+        }
+
+        /*selectQb.join(
+`${parentModel.title} as ${nestedAlias}`,
+`${nestedAlias}.${parentColumn.title}`,
+`${prevAlias}.${childColumn.title}`
+);*/
+
+        lookupColumn = nestedLookup
+          ? await nestedLookup.getLookupColumn()
+          : await getDisplayValueOfRefTable(lookupContext, relationCol);
+        if (!lookupColumn) {
+          return { builder: knex.raw('?', [null]) };
+        }
+        prevAlias = nestedAlias;
+      }
+
+      if (singleTargetHop && !isArray) {
+        selectQb.limit(1);
+      }
+
+      // Builders that resolve the terminal column's own metadata need a base
+      // model in that column's base when the lookup crosses bases.
+      const getLookupBaseModel = async () =>
+        lookupContext.base_id === baseModelSqlv2.context.base_id
+          ? baseModelSqlv2
+          : Model.getBaseModelSQL(lookupContext, {
+              model: await lookupColumn.getModel(),
+              dbDriver: knex,
+            });
+
+      switch (lookupColumn.uidt) {
+        case UITypes.Links:
+        case UITypes.Rollup:
+          {
+            const builder = (
+              await genRollupSelectv2({
+                baseModelSqlv2: await getLookupBaseModel(),
+                knex,
+                alias: prevAlias,
+                columnOptions:
+                  (await lookupColumn.getColOptions()) as RollupColumn,
+                parentColumns,
+              })
+            ).builder;
+            // selectQb.select(builder);
+
+            if (isArray) {
+              const qb = selectQb;
+              selectQb = (fn) =>
+                rawFromBuilder(
+                  knex,
+                  getAggregateFn(fn)({
+                    qb,
+                    knex,
+                    cn: rawFromBuilder(knex, builder).wrap('(', ')'),
+                  }),
+                ).wrap('(', ')');
+            } else {
+              selectQb.select(rawFromBuilder(knex, builder).wrap('(', ')'));
+            }
+          }
+          break;
+        case UITypes.Formula:
+          {
+            // lookupColumn was resolved in `lookupContext` (refContext for a
+            // single-level lookup, the nested refContext otherwise). Resolve its
+            // model/columns in the SAME context — using the outer `context`
+            // finds nothing for a cross-base lookup and crashes on the next line.
+            const formulaOption =
+              await lookupColumn.getColOptions<FormulaColumn>();
+            const lookupModel = await lookupColumn.getModel();
+            const columns = await lookupModel.getColumns();
+            parentColumns = (
+              parentColumns ?? CircularRefContext.make()
+            ).cloneAndAdd({
+              id: lookupColumn.id,
+              title: lookupColumn.title,
+              table: lookupModel?.title,
+            });
+            const { builder } = await _formulaQueryBuilder({
+              ...params,
+              baseModelSqlv2: await getLookupBaseModel(),
+              _tree: formulaOption.formula,
+              model: lookupModel,
+              parsedTree: formulaOption.getParsedTree(),
+              parentColumns,
+              tableAlias: prevAlias,
+              column: lookupColumn,
+              columns,
+            });
+            if (isArray) {
+              const qb = selectQb;
+              selectQb = (fn) =>
+                rawFromBuilder(
+                  knex,
+                  getAggregateFn(fn)({
+                    qb,
+                    knex,
+                    cn: rawFromBuilder(knex, builder).wrap('(', ')'),
+                  }),
+                ).wrap('(', ')');
+            } else {
+              selectQb.select(builder);
+            }
+          }
+          break;
+        case UITypes.Barcode:
+        case UITypes.QrCode: {
+          const referenceColumn = await (
+            await lookupColumn.getColOptions<BarcodeColumn | QrCodeColumn>()
+          ).getValueColumn();
+
+          if (isArray) {
+            const qb = selectQb;
+            selectQb = (fn) =>
+              rawFromBuilder(
+                knex,
+                getAggregateFn(fn)({
+                  qb,
+                  knex,
+                  cn: `${prevAlias}.${referenceColumn.column_name}`,
+                }),
+              ).wrap('(', ')');
+          } else {
+            selectQb.select(`${prevAlias}.${referenceColumn.column_name}`);
+          }
+          break;
+        }
+        case UITypes.CreatedBy:
+        case UITypes.LastModifiedBy:
+        case UITypes.CreatedTime:
+        case UITypes.LastModifiedTime: {
+          // A LastModifiedTime/By tracking specific fields is computed from the
+          // row-meta column, not an alias for a physical one — getRefColumnIfAlias
+          // returns it unchanged and its column_name is null. Select its
+          // expression, the way the Formula/Rollup cases above do.
+          const trackingLmt = isFieldTrackingLmtCol(lookupColumn);
+          if (trackingLmt || isFieldTrackingLmbCol(lookupColumn)) {
+            const lookupModel = await lookupColumn.getModel();
+            const lookupBaseModel = await getLookupBaseModel();
+            const { builder } = trackingLmt
+              ? await lmtFieldQueryBuilder({
+                  baseModel: lookupBaseModel,
+                  column: lookupColumn,
+                  model: lookupModel,
+                  tableAlias: prevAlias,
+                })
+              : await lmbFieldQueryBuilder({
+                  baseModel: lookupBaseModel,
+                  column: lookupColumn,
+                  model: lookupModel,
+                  tableAlias: prevAlias,
+                });
+            if (isArray) {
+              const qb = selectQb;
+              selectQb = (fn) =>
+                rawFromBuilder(
+                  knex,
+                  getAggregateFn(fn)({
+                    qb,
+                    knex,
+                    cn: rawFromBuilder(knex, builder).wrap('(', ')'),
+                  }),
+                ).wrap('(', ')');
+            } else {
+              selectQb.select(builder);
+            }
+            break;
+          }
+
+          const refCol = await getRefColumnIfAlias(lookupContext, lookupColumn);
+          if (isArray) {
+            const qb = selectQb;
+            selectQb = (fn) =>
+              rawFromBuilder(
+                knex,
+                getAggregateFn(fn)({
+                  qb,
+                  knex,
+                  cn: `${prevAlias}.${refCol.column_name}`,
+                }),
+              ).wrap('(', ')');
+          } else {
+            selectQb.select(`${prevAlias}.${refCol.column_name}`);
+          }
+          break;
+        }
+        case UITypes.Attachment: {
+          {
+            if (isArray) {
+              const qb = selectQb;
+              const cn = `${prevAlias}.${lookupColumn.column_name}`;
+              selectQb = (fn) => {
+                if (
+                  knex.clientType() === ClientType.PG &&
+                  (!fn || fn.toLowerCase?.() === 'concat')
+                ) {
+                  return knex
+                    .raw(
+                      [
+                        `select jsonb_agg(__elem)::text`,
+                        `from (`,
+                        `  ??`,
+                        `) t`,
+                        `cross join lateral jsonb_array_elements(__val::jsonb) as __elem`,
+                      ].join(' '),
+                      [
+                        qb
+                          .clear('select')
+                          .select(knex.raw('?? as __val', [cn])),
+                      ],
+                    )
+                    .wrap('(', ')');
+                } else {
+                  return rawFromBuilder(
+                    knex,
+                    getAggregateFn(fn)({
+                      qb,
+                      knex,
+                      cn: `${prevAlias}.${lookupColumn.column_name}`,
+                    }),
+                  ).wrap('(', ')');
+                }
+              };
+            } else {
+              selectQb.select(`${prevAlias}.${lookupColumn.column_name}`);
+            }
+          }
+
+          break;
+        }
+        default:
+          {
+            if (isArray) {
+              const qb = selectQb;
+              selectQb = (fn) =>
+                rawFromBuilder(
+                  knex,
+                  getAggregateFn(fn)({
+                    qb,
+                    knex,
+                    cn: `${prevAlias}.${lookupColumn.column_name}`,
+                  }),
+                ).wrap('(', ')');
+            } else {
+              selectQb.select(`${prevAlias}.${lookupColumn.column_name}`);
+            }
+          }
+
+          break;
+      }
+
+      if (selectQb) {
+        return {
+          builder:
+            typeof selectQb === 'function'
+              ? selectQb
+              : rawFromBuilder(knex, selectQb).wrap('(', ')'),
+        };
+      }
+    }
+  };
