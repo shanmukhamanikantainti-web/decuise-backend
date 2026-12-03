@@ -248,7 +248,7 @@ describe('IssuableForm', () => {
 
   describe('Checks for sensitive token', () => {
     let issueDescription;
-    const sensitiveMessage = 'token: glpat-1234567890abcdefghij';
+    const sensitiveMessage = 'token: MOCK_MASKED_TOKEN';
 
     beforeEach(() => {
       issueDescription = $form.find('textarea[name*="[description]"]').get(0);
