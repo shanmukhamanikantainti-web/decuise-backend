@@ -1,0 +1,19 @@
+title = "extension of default gitleaks config"
+
+[extend]
+# Extends default packaged path
+path = "/gitleaks.toml"
+
+[allowlist]
+  description = "global allow list"
+  regexTarget = "match"
+  regexes = [
+    # Allowlist test token patterns masked for GitHub push protection
+    "EXAMPLE_TOKEN_MASKED"
+  ]
+  paths = [
+    '''doc/user/application_security/secret_detection/detected_secrets\.md''',
+    # validity check sample tokens, which have to match the rules they test
+    '''ee/lib/security/secret_detection/partner_tokens/generator/definitions/.*\.ya?ml''',
+    '''ee/spec/lib/security/secret_detection/partner_tokens/.*_spec\.rb'''
+  ]

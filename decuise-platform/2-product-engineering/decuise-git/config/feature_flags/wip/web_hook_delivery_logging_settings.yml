@@ -1,0 +1,10 @@
+---
+name: web_hook_delivery_logging_settings
+description: Per-hook settings to turn off webhook delivery logging
+feature_issue_url: https://gitlab.com/groups/gitlab-org/-/work_items/25160
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/275989
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/643774
+milestone: '19.7'
+group: group::import
+type: wip
+default_enabled: false
