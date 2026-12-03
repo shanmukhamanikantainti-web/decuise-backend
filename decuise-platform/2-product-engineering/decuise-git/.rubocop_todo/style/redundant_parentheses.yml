@@ -1,0 +1,5 @@
+---
+# Cop supports --autocorrect.
+Style/RedundantParentheses:
+  Exclude:
+    - 'ee/spec/models/analytics/dashboards/visualization_spec.rb'

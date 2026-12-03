@@ -1,0 +1,5 @@
+---
+# Cop supports --autocorrect.
+Style/RedundantRegexpEscape:
+  Exclude:
+    - 'lib/tasks/gitlab/info.rake'

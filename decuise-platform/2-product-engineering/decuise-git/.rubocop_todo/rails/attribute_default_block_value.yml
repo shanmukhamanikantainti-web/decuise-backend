@@ -1,0 +1,5 @@
+---
+# Cop supports --autocorrect.
+Rails/AttributeDefaultBlockValue:
+  Exclude:
+    - 'ee/app/models/ee/vulnerability.rb'
