@@ -1,0 +1,13 @@
+-# Spans the panel's full height, next to the header and content. See layouts/panel_sidebar.scss
+.panel-sidebar
+  %nav.panel-sidebar-nav.js-panel-sidebar{ nav_attributes }
+    .panel-sidebar-inner
+      .panel-sidebar-header.gl-flex.gl-shrink-0.gl-items-center.gl-gap-3
+        = render Pajamas::ButtonComponent.new(size: :small, icon: 'chevron-double-lg-left', button_options: { class: 'js-panel-sidebar-close has-tooltip', title: _('Close sidebar'), 'aria-label': _('Close sidebar'), data: { placement: 'bottom', testid: 'panel-sidebar-close' } })
+        -# Always rendered, so `PanelSidebarPortal` can fill it
+        .panel-sidebar-actions.js-panel-sidebar-actions.gl-ml-auto.gl-flex.gl-items-center.gl-gap-3{ data: { testid: 'panel-sidebar-actions' } }
+          = actions
+      .panel-sidebar-body.js-panel-sidebar-body.gl-flex.gl-min-h-0.gl-grow.gl-flex-col.gl-overflow-y-auto{ data: { testid: 'panel-sidebar-body' } }
+        = body
+    - if resizable
+      .js-panel-sidebar-resizer{ data: resizer_data }
