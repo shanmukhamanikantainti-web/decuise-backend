@@ -282,7 +282,7 @@ describe('DiffLineNoteForm', () => {
     });
 
     it('should not cancel the form', async () => {
-      const noteBody = 'glpat-00000000000000000000';
+      const noteBody = 'MOCK_MASKED_TOKEN';
 
       await findNoteForm().vm.$emit('handle-form-update', noteBody);
       await waitForPromises();

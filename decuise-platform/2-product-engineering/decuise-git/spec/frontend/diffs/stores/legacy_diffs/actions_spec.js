@@ -1393,7 +1393,7 @@ describe('legacyDiffs actions', () => {
     });
 
     it('should not allow adding note with sensitive token', async () => {
-      const sensitiveMessage = 'token: glpat-1234567890abcdefghij';
+      const sensitiveMessage = 'token: MOCK_MASKED_TOKEN';
 
       await store.saveDiffDiscussion({ note: sensitiveMessage, formData });
       expect(useNotes().saveNote).not.toHaveBeenCalled();
