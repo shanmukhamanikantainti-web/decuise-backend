@@ -1,0 +1,196 @@
+@extends($layout)
+@section('content')
+
+@php
+$values = $values ?? [];
+@endphp
+
+<x-global::layout.page-header icon="fa fa-laptop" :eyebrow="__('label.overview')">
+    {!! __('headline.my_timesheets') !!}
+    <x-slot:actions>
+        <form action="{{ BASE_URL }}/index.php?act=tickets.showAll" method="post" class="searchbar">
+            <x-global::forms.text-input name="term" placeholder="{{ __('input.placeholders.search_type_hit_enter') }}" />
+        </form>
+    </x-slot:actions>
+</x-global::layout.page-header>
+
+<div class="maincontent">
+    <x-global::layout.content-box>
+
+
+        <div class="fail">
+            @if (($info ?? '') != '')
+                <span class="info">{!! $tpl->displayNotification() !!}</span>
+            @endif
+        </div>
+
+        <div id="loader">&nbsp;</div>
+        <form action="" method="post" class="stdform">
+
+            <div class="row-fluid">
+                <div class="span12">
+
+
+                    <x-global::elements.card style="min-height: 460px">
+
+
+                        <x-slot:title>{!! __('label.overview') !!}</x-slot:title>
+
+                            <x-global::forms.field layout="inline" for="clients" :label="__('label.client')">
+                                <x-global::forms.select name="clients" id="clients" onchange="filterProjectsByClient();">
+                                    <option value="all">{!! __('headline.all_clients') !!}</option>
+                                    @foreach ($allClients as $client)
+                                        <option value="{{ $client['id'] }}">{{ $client['name'] }}</option>
+                                    @endforeach
+                                </x-global::forms.select>
+                            </x-global::forms.field>
+
+                            <x-global::forms.field layout="inline" for="projects" :label="__('label.project')">
+                                <x-global::forms.select name="projects" id="projects"
+                                        onchange="removeOptions($('select#projects option:selected').val());">
+
+                                    <option value="all">{!! __('labels.all_projects') !!}</option>
+
+                                    <optgroup>
+                                        @php $lastClientName = ''; @endphp
+                                        @foreach ($allProjects as $row)
+                                            @php $currentClientName = $row['clientName']; @endphp
+                                            @if ($currentClientName != $lastClientName)
+                                                </optgroup><optgroup label="{{ $currentClientName }}">
+                                            @endif
+
+                                            <option value="{{ $row['id'] }}" data-client-id="{{ $row['clientId'] }}"
+                                                @if ($row['id'] == $values['project'])
+                                                    selected="selected"
+                                                @endif
+                                            >{{ $row['name'] }}</option>
+
+                                            @php $lastClientName = $row['clientName']; @endphp
+                                        @endforeach
+                                    </optgroup>
+                                </x-global::forms.select>
+                            </x-global::forms.field>
+
+                            <x-global::forms.field layout="inline" for="tickets" :label="__('label.ticket')">
+                                <x-global::forms.select name="tickets" id="tickets">
+                                    @foreach ($allTickets as $row)
+                                        <option class="{{ $row['projectId'] }}" value="{{ $row['projectId'] }}|{{ $row['id'] }}"
+                                            @if ($row['id'] == $values['ticket'])
+                                                selected="selected"
+                                            @endif
+                                        >{{ $row['headline'] }}</option>
+                                    @endforeach
+                                </x-global::forms.select>
+                            </x-global::forms.field>
+
+                            <x-global::forms.field layout="inline" for="kind" :label="__('label.kind')">
+                                <x-global::forms.select id="kind" name="kind">
+                                    @foreach ($kind as $row)
+                                        <option value="{{ $row }}"
+                                            @if ($row == $values['kind'])
+                                                selected="selected"
+                                            @endif
+                                        >{!! __($row) !!}</option>
+                                    @endforeach
+                                </x-global::forms.select>
+                            </x-global::forms.field>
+
+                            <x-global::forms.field layout="inline" for="date" :label="__('label.date')">
+                                <input type="text" autocomplete="off" id="date" name="date" value="{{ $values['date'] }}" size="7"/>
+                            </x-global::forms.field>
+
+                            <x-global::forms.field layout="inline" for="hours" :label="__('label.hours')">
+                                <x-global::forms.text-input id="hours" name="hours" value="{{ $values['hours'] }}" size="7" />
+                            </x-global::forms.field>
+
+                            <x-global::forms.field layout="inline" for="description" :label="__('label.description')">
+                                <x-global::forms.textarea rows="5" cols="50" id="description" name="description">{{ $values['description'] }}</x-global::forms.textarea>
+                            </x-global::forms.field>
+
+                            <x-global::forms.field layout="inline" for="invoicedEmpl" :label="__('label.invoiced')">
+                                <div class="lt-field-row">
+                                    <x-global::forms.checkbox variant="toggle" name="invoicedEmpl" id="invoicedEmpl" value="on"
+                                        :checked="isset($values['invoicedEmpl']) && $values['invoicedEmpl'] == '1'" />
+                                    <x-global::forms.label for="invoicedEmplDate">{!! __('label.ondate') !!}</x-global::forms.label>
+                                    <input type="text" id="invoicedEmplDate" name="invoicedEmplDate" value="{{ $values['invoicedEmplDate'] }}" size="7"/>
+                                </div>
+                            </x-global::forms.field>
+
+                            @can('timesheets.manage')
+                                <x-global::forms.field layout="inline" for="invoicedComp" :label="__('label.invoiced_comp')">
+                                    <div class="lt-field-row">
+                                        <x-global::forms.checkbox variant="toggle" name="invoicedComp" id="invoicedComp" value="on"
+                                            :checked="$values['invoicedComp'] == '1'" />
+                                        <x-global::forms.label for="invoicedCompDate">{!! __('label.ondate') !!}</x-global::forms.label>
+                                        <input type="text" autocomplete="off" id="invoicedCompDate" name="invoicedCompDate" value="{{ $values['invoicedCompDate'] }}" size="7"/>
+                                    </div>
+                                </x-global::forms.field>
+
+                                <x-global::forms.field layout="inline" for="paid" :label="__('label.paid')">
+                                    <div class="lt-field-row">
+                                        <x-global::forms.checkbox variant="toggle" name="paid" id="paid" value="on"
+                                            :checked="$values['paid'] == '1'" />
+                                        <x-global::forms.label for="paidDate">{!! __('label.ondate') !!}</x-global::forms.label>
+                                        <input type="text" autocomplete="off" id="paidDate" name="paidDate" value="{{ $values['paidDate'] }}" size="7"/>
+                                    </div>
+                                </x-global::forms.field>
+                            @endcan
+
+                            <x-global::forms.button tag="input" inputType="submit" contentRole="primary" :labelText="__('buttons.save')" name="save" /> <x-global::forms.button tag="input" inputType="submit" contentRole="primary" :labelText="__('buttons.save_and_new')" name="saveNew" />
+
+                    </x-global::elements.card>
+                </div>
+            </div>
+        </form>
+    </x-global::layout.content-box>
+</div>
+
+@once
+@push('scripts')
+<script type="text/javascript">
+
+        function filterProjectsByClient() {
+            var selectedClientId = jQuery('#clients option:selected').val();
+            var projectSelect = jQuery('#projects');
+
+            // Show all projects if "all" is selected
+            if (selectedClientId === 'all') {
+                projectSelect.find('option').show();
+                projectSelect.find('optgroup').show();
+            } else {
+                // Hide all options first
+                projectSelect.find('option[data-client-id]').hide();
+                projectSelect.find('optgroup').hide();
+
+                // Show only projects matching the selected client
+                projectSelect.find('option[data-client-id="' + selectedClientId + '"]').show();
+                projectSelect.find('option[data-client-id="' + selectedClientId + '"]').parent('optgroup').show();
+            }
+
+            // Reset project selection to "all"
+            projectSelect.val('all');
+        }
+
+        jQuery("#date, #invoicedCompDate, #invoicedEmplDate, #paidDate").datepicker({
+
+                dateFormat:  leantime.dateHelper.getFormatFromSettings("dateformat", "jquery"),
+                dayNames: leantime.i18n.__("language.dayNames").split(","),
+                dayNamesMin:  leantime.i18n.__("language.dayNamesMin").split(","),
+                dayNamesShort: leantime.i18n.__("language.dayNamesShort").split(","),
+                monthNames: leantime.i18n.__("language.monthNames").split(","),
+                currentText: leantime.i18n.__("language.currentText"),
+                closeText: leantime.i18n.__("language.closeText"),
+                buttonText: leantime.i18n.__("language.buttonText"),
+                isRTL: leantime.i18n.__("language.isRTL") === "true" ? 1 : 0,
+                nextText: leantime.i18n.__("language.nextText"),
+                prevText: leantime.i18n.__("language.prevText"),
+                weekHeader: leantime.i18n.__("language.weekHeader"),
+                firstDay: leantime.i18n.__("language.firstDayOfWeek"),
+            });
+
+
+</script>
+@endpush
+@endonce
+
+@endsection

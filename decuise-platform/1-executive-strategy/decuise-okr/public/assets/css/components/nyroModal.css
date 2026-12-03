@@ -1,0 +1,423 @@
+
+.nyroModalCont, .nyroModalBg {
+    z-index: 100;
+    overflow-x: hidden !important;
+    padding: 34px 40px 20px 35px
+}
+
+.nyroModalBg {
+    position: fixed;
+    overflow: auto;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(3px);
+}
+.nmReposition {
+    position: absolute;
+}
+
+.nyroModalCloseButton:hover {
+
+}
+
+.nyroModalLink, .nyroModalDom, .nyroModalForm, .nyroModalFormFile {
+
+}
+
+
+
+.nyroModalTitle {
+    top: -26px;
+    left: 0;
+    margin: 0;
+    font-size: 1.1em;
+    color: #ddd;
+}
+.nyroModalCont {
+    position: relative;
+    /*box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.3);*/
+    background: var(--secondary-background);
+    border-radius:20px;
+    margin-bottom:50px;
+}
+.nyroModalCont iframe {
+}
+.nyroModalError {
+    border: 4px solid var(--red);
+    color: var(--red);
+    width: 250px;
+    height: 250px;
+}
+.nyroModalError div {
+    min-width: 0;
+    min-height: 0;
+    padding: 10px;
+}
+.nyroModalLink, .nyroModalDom, .nyroModalForm, .nyroModalFormFile {
+    position: relative;
+    min-height: 100px;
+    min-width: 250px;
+}
+.nyroModalImage, .nyroModalSwf, .nyroModalIframe, .nyroModalIframeForm {
+    position: relative;
+    overflow: hidden;
+}
+.nyroModalImage img {
+    vertical-align: top;
+}
+.nyroModalHidden {
+    left: -9999em;
+    top: -9999em;
+}
+.nyroModalLoad {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background: transparent url(../../images/svg/loading-animation.svg) no-repeat center;
+    padding: 0;
+    background-size: 100px 100px;
+}
+.nyroModalPrev, .nyroModalNext {
+    outline: none;
+    position: absolute;
+    top: 0;
+    height: 60%;
+    width: 150px;
+    min-height: 50px;
+    max-height: 300px;
+    cursor: pointer;
+    text-indent: -9999em;
+    background: transparent url('data:image/gif;base64,AAAA') left 20% no-repeat;
+}
+.nyroModalImage .nyroModalPrev, .nyroModalImage .nyroModalNext {
+    height: 100%;
+    width: 40%;
+    max-height: none;
+}
+.nyroModalPrev {
+    left: 0;
+}
+.nyroModalPrev:hover {
+}
+.nyroModalNext {
+    right: 0;
+}
+.nyroModalNext:hover {
+}
+
+.nyroModalCont textarea,
+.nyroModalCont input[type="text"],
+.nyroModalCont select {
+    /*width:100%;*/
+}
+
+.nyroModalCont select {
+    max-width:100%;
+}
+
+.nyroModalLink, .nyroModalDom, .nyroModalForm, .nyroModalFormFile {
+
+}
+
+.nyroModalCont h1 {
+    font-size:var(--font-size-xxl);
+    color:var(--primary-font-color);
+    margin-bottom:20px;
+}
+
+.nyroModalCont .row .regLeft {
+    display:none;
+}
+
+.nyroModalCont .row  .regRight {
+    min-width:500px;
+}
+
+.modal-icons {
+    float:right;
+    margin-top:1px;
+    margin-right:30px;
+
+}
+
+.nyroModalCont .modal-icons a {
+    display:inline-block;
+    line-height:23px;
+    border:0px solid var(--main-border-color);
+    border-radius:var(--box-radius-small);
+    width: 25px;
+    text-align: center;
+    color:var(--primary-font-color);
+    font-size: var(--font-size-m);
+}
+
+.nyroModalCloseButton {
+    border:0px solid var(--main-border-color);
+    font-size: var(--font-size-xl);
+    text-indent: 0;
+    color: var(--primary-font-color) !important;
+    border-radius:var(--box-radius-small);
+    height: 25px;
+    line-height: 25px;
+    right: 40px;
+    text-align: center;
+    top: 35px;
+    width: 25px;
+    z-index: 1000010;
+}
+
+.nyroModalCloseButton:hover,
+.modal-icons a:hover {
+    text-decoration: none;
+    background:var(--main-border-color-hover) !important;
+    color:var(--primary-font-color);
+}
+
+/* actions.modal-header — one header row per dialog: title, meta, ⋮ and its own close X. */
+.lt-modal-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 25px;
+    margin: 0 0 16px;
+    position: relative;
+    z-index: var(--zlayer-7, 30); /* the theme's modal-dropdown layer: an open ⋮ paints over the content below */
+}
+
+/* The header brings its own X; hide nyroModal's. It is written as a child of .nyroModalCont and
+   _reposition() later moves it after the content as a sibling, so cover both. */
+.nyroModalCont:has(.lt-modal-header) > .nyroModalCloseButton,
+.nyroModalCont:has(.lt-modal-header) ~ .nyroModalCloseButton {
+    display: none !important;
+}
+
+.lt-modal-header .lt-modal-title {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    font-size: var(--font-size-l);
+    font-weight: var(--font-weight-bold);
+    line-height: 25px;
+    /* The theme's link text color: readable on the dialog in light and dark (the primary color
+       is too dark on the dark theme's dialog). */
+    color: var(--color-text-link, var(--primary-color));
+}
+
+.lt-modal-header .lt-modal-title i {
+    margin-right: 6px;
+}
+
+/* Parent breadcrumb in front of the title (subtask → its to-do). */
+.lt-modal-header .lt-modal-title .lt-modal-parent {
+    font-size: var(--font-size-s);
+    font-weight: var(--font-weight-body);
+    color: var(--color-text-muted);
+}
+
+.lt-modal-header .lt-modal-meta {
+    flex: none;
+    font-size: var(--font-size-s);
+    color: var(--color-text-muted);
+    white-space: nowrap;
+}
+
+.lt-modal-header .lt-modal-actions {
+    float: none;
+    flex: none;
+    margin: 0;
+    line-height: 25px;
+}
+
+/* Same look as nyroModal's X it replaces. Only inside a modal: the same templates can also
+   render as a full page, where there is nothing to close. */
+.lt-modal-header .lt-modal-close {
+    display: none;
+}
+
+.nyroModalCont .lt-modal-header .lt-modal-close {
+    display: inline-block;
+    flex: none;
+    width: 25px;
+    height: 25px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--box-radius-small);
+    background: transparent;
+    color: var(--primary-font-color);
+    font-size: var(--font-size-xl);
+    line-height: 25px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.lt-modal-header .lt-modal-close:hover {
+    background: var(--main-border-color-hover);
+}
+
+.lt-modal-header .lt-modal-close:focus-visible {
+    outline: 2px solid var(--accent1);
+    outline-offset: 2px;
+}
+
+@media (max-width: 575px) {
+    .lt-modal-header .lt-modal-meta {
+        display: none;
+    }
+}
+
+/* actions.modal-header with an eyebrow / description: the heading block takes the title's place. */
+.lt-modal-header .lt-modal-heading {
+    flex: 1;
+    min-width: 0;
+}
+
+.lt-modal-header .lt-modal-eyebrow {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-s);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+.lt-modal-header .lt-modal-desc {
+    margin: 2px 0 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-s);
+}
+
+/* Coming up panel (#/reminders/comingUp): the person's summary list. Quiet colors only. */
+.lt-coming-up {
+    max-width: 620px;
+    padding: 0 0 8px;
+}
+
+.lt-coming-up-section {
+    padding-top: 12px;
+}
+
+.lt-coming-up-heading {
+    margin: 0 0 4px;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-s);
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+.lt-coming-up-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.lt-coming-up-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 52px;
+    border-top: 1px solid var(--main-border-color);
+}
+
+.lt-coming-up-icon {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background: var(--neutral);
+    color: var(--accent1);
+}
+
+.lt-coming-up-link {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px 0;
+    color: var(--primary-font-color);
+    text-decoration: none;
+}
+
+.lt-coming-up-link:hover .lt-coming-up-title {
+    text-decoration: underline;
+}
+
+.lt-coming-up-title {
+    font-weight: 600;
+    color: var(--color-text-link, var(--primary-color));
+}
+
+.lt-coming-up-link:focus-visible,
+.lt-coming-up-actions > .dropdown-toggle:focus-visible {
+    outline: 2px solid var(--color-text-link, var(--accent1));
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+.lt-coming-up-why,
+.lt-coming-up-note,
+.lt-coming-up-empty {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-s);
+}
+
+.lt-coming-up-note {
+    margin: 0;
+    padding: 10px 0 4px 40px;
+    border-top: 1px solid var(--main-border-color);
+}
+
+.lt-coming-up-empty {
+    padding: 16px 0;
+}
+
+.lt-coming-up-actions {
+    flex: none;
+}
+
+/* A 44px target for the row's ⋮ (its menu floats over the dialog: core/menus.js). */
+.lt-coming-up-actions > .dropdown-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+}
+
+.lt-coming-up-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    max-width: 620px;
+    padding: 14px 0 4px;
+    border-top: 1px solid var(--main-border-color);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-s);
+}
+
+.lt-coming-up-footer span {
+    flex: 1;
+}
+
+.lt-coming-up-footer a,
+.lt-coming-up-footer a:link,
+.lt-coming-up-footer a:visited {
+    font-weight: 600;
+    color: var(--color-text-link, var(--primary-color));
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lt-coming-up *,
+    .lt-reminder-menu * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
