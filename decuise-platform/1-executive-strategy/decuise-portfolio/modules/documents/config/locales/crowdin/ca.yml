@@ -1,0 +1,171 @@
+#-- copyright
+#OpenProject is an open source project management software.
+#Copyright (C) the OpenProject GmbH
+#This program is free software; you can redistribute it and/or
+#modify it under the terms of the GNU General Public License version 3.
+#OpenProject is a fork of ChiliProject, which is a fork of Redmine. The copyright follows:
+#Copyright (C) 2006-2013 Jean-Philippe Lang
+#Copyright (C) 2010-2013 the ChiliProject Team
+#This program is free software; you can redistribute it and/or
+#modify it under the terms of the GNU General Public License
+#as published by the Free Software Foundation; either version 2
+#of the License, or (at your option) any later version.
+#This program is distributed in the hope that it will be useful,
+#but WITHOUT ANY WARRANTY; without even the implied warranty of
+#MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#GNU General Public License for more details.
+#You should have received a copy of the GNU General Public License
+#along with this program; if not, write to the Free Software
+#Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+#See COPYRIGHT and LICENSE files for more details.
+#++
+---
+ca:
+  activerecord:
+    attributes:
+      document:
+        content_binary: Contingut binari
+        title: Títol
+    errors:
+      models:
+        document_type:
+          one_or_more_required: No es pot suprimir l'últim tipus de document
+    models:
+      document:
+        one: Document
+        other: Documents
+      document_type:
+        one: Tipus de document
+        other: Tipus de document
+  activity:
+    filter:
+      document: Documents
+  attributes:
+    collaborative_editing_hocuspocus_url: URL del servidor Hocuspocus
+    documents: Documents
+  default_doc_category_tech: Documentació tècnica
+  default_doc_category_user: Documentació d'usuari
+  documents:
+    active_editors: Editors actius
+    active_editors_count:
+      one: "%{count} editor actiu"
+      other: "%{count} editors actius"
+    admin:
+      collaboration_settings:
+        banner:
+          none_writable: Aquests valors es configuren mitjançant variables d'entorn i no es poden editar aquí.
+          some_unwritable: Alguns valors es configuren mitjançant variables d'entorn i no es poden editar aquí.
+        hocuspocus_server: Servidor Hocuspocus
+        hocuspocus_server_secret:
+          caption: Enganxeu el secret que proporciona el servidor Hocuspocus.
+          label: Secret del client
+        hocuspocus_server_url:
+          caption: L'adreça WebSocket d'un servidor Hocuspocus operatiu.
+          invalid_scheme: Cal utilitzar un protocol WebSocket (ws:// o wss://).
+          label: URL del servidor Hocuspocus
+        page_header:
+          description_html: |-
+            Quan està activada, la col·laboració en temps real permet que diversos usuaris editin un document alhora.
+            Per funcionar, requereix un [servidor Hocuspocus](hocuspocus_server_link) operatiu.
+      disable_text_collaboration_dialog:
+        confirmation_checkbox_message: Entenc que podria perdre dades definitivament
+        confirmation_message: |-
+          Pot ser que tots els documents existents deixin de ser accessibles. Feu-ho només si esteu segur que voleu desactivar
+          la col·laboració en temps real i l'editor BlockNote en aquesta instància.
+        heading: Voleu desactivar la col·laboració en temps real?
+        success: S'ha desactivat la col·laboració en temps real.
+        title: Desactiva la col·laboració en temps real
+      enable_text_collaboration:
+        description: |-
+          Un cop activada, diversos usuaris podran treballar junts en un document alhora.
+          Tots els documents nous es basaran en un editor nou (BlockNote) i requeriran una connexió operativa a un
+          servidor Hocuspocus.
+        heading: La col·laboració en temps real no està activada
+        primary_action: Activa la col·laboració en temps real
+        success: S'ha activat la col·laboració en temps real.
+    button_add_type: Tipus
+    collaboration_token:
+      errors:
+        collaboration_disabled: La col·laboració en temps real no està activada.
+        collaboration_token_not_allowed: Les peticions autenticades amb un token de col·laboració no poden sol·licitar tokens de col·laboració.
+        invalid_previous_token: El token de col·laboració anterior no és vàlid, ja s'ha revocat o no pertany a aquest document i usuari.
+        not_collaborative: El document no admet la col·laboració en temps real.
+    delete_dialog:
+      confirmation_message_html: Se suprimiran definitivament aquest document i tots els fitxers adjunts. Segur que voleu fer-ho?
+      heading: Voleu suprimir aquest document?
+      title: Suprimeix el document
+    delete_document_type_dialog:
+      at_least_one_type_required:
+        heading: No es pot suprimir l'últim tipus de document
+        message: Sempre hi ha d'haver almenys un tipus de document configurat. Si voleu suprimir aquest, primer creeu-ne un altre.
+        title: No es pot suprimir el tipus de document
+      confirmation_message: El tipus «%{type_name}» no s'utilitza actualment. Suprimir aquest tipus no afectarà els documents existents.
+      heading: Voleu suprimir aquest tipus de document?
+      reassign_message:
+        one: El tipus «%{type_name}» s'utilitza actualment en %{document_count} document. Seleccioneu el tipus al qual el voleu reassignar.
+        other: El tipus «%{type_name}» s'utilitza actualment en %{document_count} documents. Seleccioneu el tipus al qual els voleu reassignar.
+      select_reassign_to_label: Reassigna els documents a
+      title: Suprimeix el tipus de document
+    document_categories_deprecation_notice:
+      description: |-
+        Amb la introducció del nou mòdul Documents, les categories de fitxers existents s'han convertit en tipus de document.
+        Tots els documents existents també s'han migrat a aquests tipus nous.
+      heading: Les categories de fitxers ara s'anomenen «Tipus de document»
+      primary_action: Configura els tipus de document
+      secondary_action: Més informació sobre el mòdul Documents
+    document_type_actions: Accions del tipus de document
+    documents_list_blank_slate:
+      description: No hi ha cap document en aquesta vista. Podeu fer clic al botó de sota per afegir-ne un.
+      heading: Encara no hi ha cap document
+    index_page:
+      label_legacy: Antic
+      name: Nom
+      type: Tipus
+      updated_at: Última edició
+    info_line:
+      connection_restored: Torneu a estar en línia.
+      currently_offline: Ara mateix esteu fora de línia.
+    label_attachment_author: Autor de l'adjunt
+    label_categories: Categories
+    last_updated_at_html: Desat per última vegada %{time}.
+    menu:
+      all: Tots els documents
+      collaboration_settings: Col·laboració en temps real
+      types: Tipus
+    new_category: Nova categoria
+    new_type: Tipus nou
+    page_header:
+      action_menu:
+        document_actions: Accions del document
+        edit_title: Edita el títol
+      heading: Tots els documents
+    show_edit_view:
+      connection_error_notice:
+        action: Torna-ho a provar
+        description_server_unavailable: |-
+          No es pot obrir el document perquè el servidor de col·laboració de text en temps real no és accessible.
+          Si el problema persisteix, poseu-vos en contacte amb l'administrador.
+      tabs: Pestanyes del document
+    subheader:
+      filter:
+        label: Filtre per nom de document
+        placeholder: Escriviu aquí per cercar noms de documents
+    text_collaboration_disabled_notice:
+      description: |-
+        No es pot obrir el document perquè la col·laboració de text en temps real està desactivada.
+        Si voleu accedir a aquest document, poseu-vos en contacte amb l'administrador perquè activi la col·laboració de text en temps real.
+  enumeration_doc_categories: Categories de documents
+  label_document_added: Document afegit
+  label_document_category: Categoria
+  label_document_description: Descripció
+  label_document_new: Nou document
+  label_document_plural: Documents
+  label_document_title: Títol
+  label_document_type: Tipus
+  label_documents: Documents
+  permission_manage_documents: Administrar documents
+  permission_view_documents: Visualitzar documents
+  plugin_openproject_documents:
+    description: Un connector d'OpenProject que permet crear documents als projectes.
+    name: Documents d'OpenProject
+  project_module_documents: Documents

@@ -1,0 +1,330 @@
+#-- copyright
+#OpenProject is an open source project management software.
+#Copyright (C) the OpenProject GmbH
+#This program is free software; you can redistribute it and/or
+#modify it under the terms of the GNU General Public License version 3.
+#OpenProject is a fork of ChiliProject, which is a fork of Redmine. The copyright follows:
+#Copyright (C) 2006-2013 Jean-Philippe Lang
+#Copyright (C) 2010-2013 the ChiliProject Team
+#This program is free software; you can redistribute it and/or
+#modify it under the terms of the GNU General Public License
+#as published by the Free Software Foundation; either version 2
+#of the License, or (at your option) any later version.
+#This program is distributed in the hope that it will be useful,
+#but WITHOUT ANY WARRANTY; without even the implied warranty of
+#MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#GNU General Public License for more details.
+#You should have received a copy of the GNU General Public License
+#along with this program; if not, write to the Free Software
+#Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+#See COPYRIGHT and LICENSE files for more details.
+#++
+---
+ca:
+  activerecord:
+    attributes:
+      cost_entry:
+        entity: Registrat per a
+        entity_gid: Registrat per a
+        entity_id: Registrat per a
+        logged_by: Registrat per
+        overridden_costs: Costs invalidats
+        spent: Gastat
+        spent_on: Data
+        work_package: Paquet de treball
+      cost_type:
+        default: Tipus de cost per defecte
+        for_all_projects: Per a tots els projectes
+        rates: Tarifes
+        unit: Nom d'unitat
+        unit_plural: Noms d'unitat pluralitzats
+      rate:
+        rate: Tarifa
+      time_entry:
+        activity: Activitat
+        comments: Comentari
+        end_time: Hora de finalització
+        entity: Registrat per a
+        entity_gid: Registrat per a
+        entity_id: Registrat per a
+        hours: Hores
+        project: Projecte
+        spent_on: Data
+        start_time: Hora d'inici
+        subject: Assumpte
+        time: Temps
+        user: Usuari
+        work_package: Paquet de treball
+      user:
+        default_rates: Tarifes per defecte
+      work_package:
+        costs_by_type: Unitats gastades
+        labor_costs: Costs de treball
+        material_costs: Costs d'unitat
+        overall_costs: Costs generals
+        spent_costs: Costs gastats
+        spent_units: Unitats gastades
+    errors:
+      messages:
+        cost_type_in_use_cannot_disable: no es pot desactivar perquè ja s'hi han registrat costs en aquest projecte.
+      models:
+        cost_types_project:
+          attributes:
+            project_ids:
+              blank: Seleccioneu un projecte.
+        rate:
+          attributes:
+            principal:
+              invalid: ha de ser un usuari o un usuari de marcador de posició.
+        time_entry:
+          attributes:
+            base:
+              cannot_edit_time_entry: No teniu permisos per editar aquest registre de temps.
+              cannot_log_for_this_work_package: No teniu permisos per registrar temps en aquest paquet de treball.
+            entity:
+              blank: "«Registrat per a» no pot estar en blanc."
+              format: "%{message}"
+            hours:
+              exceeds_user_working_hours: Les hores registrades no poden superar el límit de %{limit} hores disponibles a la jornada laboral de l'usuari.
+              format: "%{message}"
+              max_hours_per_day_exceeded: Les hores registrades no poden superar el límit de %{limit} hores per dia definit per l'administrador.
+              max_hours_per_entry_exceeded: Les hores registrades no poden superar el límit de %{limit} hores per registre de temps definit per l'administrador.
+            spent_on:
+              format: "%{message}"
+              in_past_month: No podeu planificar temps en un mes anterior. Els registres de temps només es poden afegir, canviar o suprimir a partir del %{date}.
+              not_a_working_day: El dia seleccionat és un dia no laborable per a aquest usuari.
+            start_time:
+              format: "%{message}"
+              invalid_time: L'hora no és vàlida. Ha d'estar entre les 00:00 i les 23:59.
+            user_id:
+              format: "%{message}"
+              no_access_to_entity: L'usuari seleccionat no té accés a aquest paquet de treball.
+          duplicate_ongoing: Ja hi ha un altre temporitzador en marxa. Només hi pot haver un temporitzador actiu alhora.
+        work_package:
+          is_not_a_valid_target_for_cost_entries: 'El paquet de treball #%{id} no és un objectiu vàlid per reassignar les entrades de costs.'
+          nullify_is_not_valid_for_cost_entries: Les entrades de cost no poden ser assignades a un projecte.
+    models:
+      cost_entry:
+        one: Registre de cost
+        other: Registres de cost
+      cost_rate:
+        one: Tarifa de cost
+        other: Tarifes de cost
+      cost_type:
+        one: Estil de cost
+        other: Estils de cost
+      default_hourly_rate:
+        one: Tarifa horària per defecte
+        other: Tarifes horàries per defecte
+      hourly_rate:
+        one: Tarifa horària
+        other: Tarifes horàries
+      rate:
+        one: Tarifa
+        other: Tarifes
+      time_entry:
+        one: Registre de temps
+        other: Registres de temps
+      time_entry_activity:
+        one: Activitat de control de temps
+        other: Activitats de control de temps
+      time_entry_custom_field:
+        one: Camp personalitzat del registre de temps
+        other: Camps personalitzats del registre de temps
+  api_v3:
+    errors:
+      validation:
+        start_time_different_date: La part de data de startTime (%{start_time}) ha de coincidir amb la data de spentOn (%{spent_on}).
+  attributes:
+    comment: Comentari
+    cost_type: Estil de cost
+    costs: Costs
+    current_rate: Tarifa actual
+    fixed_date: Data fixada
+    hours: Hores
+    units: Unitats
+    valid_from: Vàlid des de
+  button_add_activity: Activitat
+  button_add_rate: Afegeix tarifa
+  button_add_time_entry: Registra temps
+  button_log_costs: Registra unitat de costs
+  button_log_time: Registra
+  button_update_limits: Actualitza els límits
+  button_update_start_finish_times: Actualitza les hores d'inici i de finalització
+  caption_booked_on_project: Registrat a un projecte
+  caption_default: Per defecte
+  caption_default_rate_history_for: Història de tarifa per defecte per %{user}
+  caption_locked_on: Fixat a
+  caption_log_time_dialog: Registra temps
+  caption_materials: Unitats
+  caption_rate_history: Història de tarifa
+  caption_rate_history_for: Història de tarifa per %{user}
+  caption_rate_history_for_project: Història de tarifa per %{user} en el projecte %{project}
+  caption_save_rate: Guardar tarifa
+  caption_set_rate: Estableix la tarifa actual
+  caption_show_locked: Mostra els estils fixats
+  cost_types:
+    admin:
+      columns:
+        active_projects: Projectes actius
+      cost_type_projects:
+        for_all_projects_blank_slate:
+          description: Desmarqueu «Per a tots els projectes» a la pestanya de detalls per limitar aquest tipus de cost a projectes concrets.
+          heading: Aquest tipus de cost està activat a tots els projectes
+        no_projects:
+          description: Afegiu projectes perquè s'hi pugui fer servir aquest tipus de cost.
+          heading: No hi ha cap projecte assignat
+      rates:
+        title: Historial de tarifes
+    errors:
+      no_cost_types_available: No hi ha cap tipus de cost disponible en aquest projecte. Poseu-vos en contacte amb un administrador.
+    settings:
+      cost_types:
+        for_all_projects_hint: Aquest tipus de cost està activat a tots els projectes.
+        heading: Tipus de cost
+        hint: Seleccioneu quins tipus de cost es mostren al vostre projecte quan els membres registren els costs.
+        in_use_hint: Aquest tipus de cost no es pot desactivar perquè ja s'hi han registrat costs en aquest projecte.
+        none_active: Actualment no hi ha cap tipus de cost actiu en aquest projecte.
+      time_and_costs: Temps i costs
+      time_entry_activities:
+        heading: Control de temps
+        hint: Seleccioneu quines activitats de control de temps es mostren al vostre projecte quan els membres registren el temps.
+  costs:
+    widgets:
+      actual_costs:
+        blankslate:
+          action: Registra temps
+          description: Obteniu una visió general dels costs i del temps registrat per supervisar el progrés del projecte. Assegureu-vos que els paquets de treball estiguin associats al pressupost correcte.
+          heading: Comenceu a fer el seguiment del temps i els costs
+        title: Costs reals per mes
+        view_details: Mostra els detalls dels costs reals
+  description_costs_settings: Definiu el format que voleu per als costs a tots els projectes.
+  description_date_for_new_rate: Data per una tarifa nova
+  description_time_entry_restrictions: Definiu límits per a quan un usuari registra temps. S'aplica a tots els projectes.
+  description_time_settings: Els registres de temps poden tenir hores d'inici i de finalització concretes, que poden ser opcionals o obligatòries.
+  ee:
+    features:
+      time_entry_time_restrictions: Restriccions dels registres de temps
+    upsell:
+      time_entry_time_restrictions:
+        description: Milloreu el control del temps permetent o exigint hores d'inici i de finalització precises i establint límits sobre quan i quant de temps pot registrar un membre del projecte.
+  group_by_others: no està a cap grup
+  label_available_cost_types_projects: Projectes amb tipus de cost disponibles
+  label_between: entre
+  label_cost: Cost
+  label_cost_filter_add: Afegeix un filtre d'entrada de cost
+  label_cost_plural: Costs
+  label_cost_type_plural: Estils de cost
+  label_cost_type_specific: 'Estil de cost #%{id}: %{name}'
+  label_costlog: Costs d'unitat registrats
+  label_costs: Costs
+  label_costs_per_page: Costs per pàgina
+  label_current: Actual
+  label_current_default_rate: Tarifa actual per defecte
+  label_date_on: en
+  label_defaults_and_limits: Valors per defecte i límits
+  label_deleted_cost_types: Estils de cost eliminats
+  label_display_cost_entries: Mostra les unitats de cost
+  label_display_time_entries: Mostra les hores reportades
+  label_display_types: Mostra estils
+  label_edit: Editar
+  label_generic_user: Usuari genèric
+  label_greater_or_equal: ">="
+  label_group_by: Agrupa per
+  label_group_by_add: Afegeix camp de grup
+  label_include_deleted: Inclou eliminats
+  label_kind: Tipus
+  label_less_or_equal: "<="
+  label_list: Llista
+  label_log_costs: 'Registra costs d''unitats '
+  label_new_time_entry_activity: Activitat de registre de temps nova
+  label_no: 'No'
+  label_no_default_rate: No s'ha definit cap tarifa per defecte
+  label_no_project_rate: No s'ha definit cap tarifa per a aquest projecte
+  label_option_plural: Opcions
+  label_overall_costs: Costs generals
+  label_rate_plural: Tarifes
+  label_show: Mostra
+  label_specific_day: Dia %{day}
+  label_specific_month: Mes %{month}
+  label_start_and_finished: Hores d'inici i de finalització
+  label_status_finished: Finalitzat
+  label_time: Temps
+  label_time_entry_activity_form_description: Els canvis en aquesta activitat de registre de temps es reflectiran a tots els projectes on estigui activada.
+  label_time_entry_custom_field_plural: Camps personalitzats del registre de temps
+  label_time_entry_restrictions: Límits
+  label_today_capitalized: Avui
+  label_units: Cost d'unitat
+  label_until: fins a
+  label_using_current_default_rate: S'utilitza la tarifa per defecte actual
+  label_valid_from: Vàlid des de
+  label_work_package_filter_add: Afegeix un filtre de paquet de treball
+  label_yes: Si
+  notice_cost_logged_successfully: Cost d'unitat registrat correctament.
+  notice_different_time_zones: Aquest usuari té una zona horària diferent (%{tz}). El temps es registrarà amb la seva zona horària.
+  notice_something_wrong: Alguna cosa ha anat malament. Si us plau, prova-ho de nou.
+  notice_successful_lock: Fixat correctament.
+  notice_successful_restore: Restaurat correctament.
+  notice_time_entry_delete_failed: 'No s''ha pogut suprimir el registre de temps. Errors: %{errors}'
+  notice_time_entry_update_failed: 'No s''ha pogut actualitzar el registre de temps. Errors: %{errors}'
+  permission_edit_cost_entries: Editar costs d'unitat registrats
+  permission_edit_hourly_rates: Editar tarifes per hora
+  permission_edit_own_cost_entries: Editar costs d'unitat registrats propis
+  permission_edit_own_hourly_rate: Editar tarifes per hora pròpies
+  permission_edit_rates: Editar tarifes
+  permission_log_costs: Registra costs d'unitat
+  permission_log_own_costs: Registra costs d'unitat per un mateix
+  permission_manage_default_hourly_rates: Gestionar les tarifes horàries per defecte
+  permission_manage_default_hourly_rates_explanation: 'Permet afegir, canviar i suprimir les tarifes horàries per defecte dels usuaris i dels usuaris de marcador de posició.
+
+    '
+  permission_view_cost_entries: Visualitza costs registrats
+  permission_view_cost_rates: Visualitza tarifes de cost
+  permission_view_hourly_rates: Visualitza totes les tarifes per hora
+  permission_view_own_cost_entries: Visualitza costs registrats propis
+  permission_view_own_hourly_rate: Visualitza totes les tarifes per hora pròpies
+  permission_view_own_time_entries: Visualitzar el propi temps invertit
+  placeholder_activity_select_work_package_first: Primer cal seleccionar un paquet de treball
+  plugin_costs:
+    description: Aquest mòdul afegeix funcionalitats per planificar i fer el seguiment dels costs dels projectes.
+    name: Temps i costs
+  project_module_costs: Temps i costs
+  setting_allow_tracking_start_and_end_times: Permet hores d'inici i de finalització
+  setting_allow_tracking_start_and_end_times_caption: Permet introduir les hores d'inici i de finalització en registrar temps.
+  setting_costs_currency: Divisa
+  setting_costs_currency_caption: És la unitat monetària. Pot ser un codi ISO de tres lletres com ara EUR, USD o JPY, o un símbol com ara €, $ o ¥.
+  setting_costs_currency_format: Format de la moneda
+  setting_costs_currency_format_prefix: Abans de l'import (p. ex., EUR 100)
+  setting_costs_currency_format_suffix: Després de l'import (p. ex., 100 EUR)
+  setting_enforce_tracking_start_and_end_times: Exigeix hores d'inici i de finalització
+  setting_enforce_tracking_start_and_end_times_caption: Fa obligatori introduir les hores d'inici i de finalització en registrar temps.
+  setting_enforce_without_allow: No es poden exigir hores d'inici i de finalització sense permetre-les
+  setting_time_entries_limit_to_user_working_hours: Limita a l'horari laboral de l'usuari
+  setting_time_entries_limit_to_user_working_hours_caption: Limita el total d'hores que es poden registrar per dia a l'horari laboral efectiu de l'usuari. Els usuaris sense horari laboral definit no tindran cap restricció.
+  setting_time_entries_max_hours_per_day: Nombre màxim d'hores per dia
+  setting_time_entries_max_hours_per_day_caption: Limita el nombre total d'hores que un usuari pot registrar en un sol dia. Un valor de 0 vol dir que no hi ha restriccions.
+  setting_time_entries_max_hours_per_entry: Nombre màxim d'hores per registre de temps
+  setting_time_entries_max_hours_per_entry_caption: Limita quantes hores pot tenir un sol registre de temps. Un valor de 0 vol dir que no hi ha restriccions.
+  setting_time_entries_past_month_grace_days: Període de gràcia per als mesos anteriors
+  setting_time_entries_past_month_grace_days_caption: Definiu el nombre de dies de què disposa un usuari, quan comença un mes nou, per registrar temps del mes anterior. Un valor de 5 permet als usuaris registrar temps del mes anterior fins al dia 5 del mes en curs. Un valor de 0 vol dir que no hi ha cap període de gràcia.
+  setting_time_entries_prohibit_logging_for_past_months: No permetis registrar temps en mesos anteriors
+  setting_time_entries_prohibit_logging_for_past_months_caption: Restringeix l'addició, la modificació i la supressió de registres de temps al mes actual. El temps registrat en mesos anteriors ja no es podrà modificar.
+  setting_time_entries_prohibit_logging_on_non_working_days: No permetis registrar temps en dies no laborables
+  setting_time_entries_prohibit_logging_on_non_working_days_caption: Els usuaris no podran registrar temps els dies definits com a no laborables, ja sigui per un administrador o pels mateixos usuaris a la configuració del seu compte.
+  text_assign_time_and_cost_entries_to_project: Assignar les hores i costs registrats al projecte
+  text_destroy_cost_entries_question: "%{cost_entries} van ser reportades al paquet de treball que vols eliminar. Què vols fer?"
+  text_destroy_time_and_cost_entries: Eliminar hores i costs reportats
+  text_destroy_time_and_cost_entries_question: "%{hours} hores, %{cost_entries} van ser reportades al paquet de treball que vols eliminar. Què vols fer?"
+  text_hourly_rate_destroy_confirmation: Se suprimirà la tarifa de %{rate} vigent des del %{valid_from}. Els costs imputats a aquesta tarifa es recalcularan amb la tarifa que s'apliqui aleshores.
+  text_hourly_rate_destroy_confirmation_checkbox_label: Entenc que aquesta acció és irreversible.
+  text_hourly_rate_recalculation: Aquesta tarifa s'aplica des de la data d'entrada en vigor fins que en comença a regir una de posterior. Si la canvieu, també es recalcularan els registres de temps i els pressupostos existents d'aquest període.
+  text_no_default_rate: La tarifa per defecte s'utilitza a tots els projectes en què l'usuari no té cap tarifa específica configurada.
+  text_no_project_rate: Aquest projecte farà servir la tarifa per defecte actual.
+  text_reassign_time_and_cost_entries: 'Reassignar les hores i costs reportats a aquest paquet de treball:'
+  text_warning_hidden_elements: Algunes entrades poden ser excloses de l'agregació
+  total_times:
+    day: 'Total diari: %{hours}'
+    month: 'Total mensual: %{hours}'
+    week: 'Total setmanal: %{hours}'
+    workweek: 'Total de la setmana laboral: %{hours}'
+  week: setmana

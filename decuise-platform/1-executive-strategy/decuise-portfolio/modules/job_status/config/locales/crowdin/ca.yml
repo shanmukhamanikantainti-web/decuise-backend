@@ -1,0 +1,26 @@
+---
+ca:
+  activerecord:
+    models:
+      job_status/status:
+        one: Estat de la tasca en segon pla
+        other: Estats de les tasques en segon pla
+  job_status_dialog:
+    click_to_download: O [feu clic aquí](download_url) per baixar-ho.
+    download_starts: La baixada s'hauria d'iniciar automàticament.
+    errors: S'ha produït un error
+    generic_messages:
+      cancelled: S'ha cancel·lat l'operació a causa d'un error.
+      error: No s'ha pogut completar la tasca.
+      in_process: S'està processant la tasca.
+      in_queue: La tasca s'ha afegit a la cua i es processarà en breu.
+      not_found: No s'ha pogut trobar l'operació.
+      success: La tasca s'ha completat correctament.
+    redirect: Se us està redirigint.
+    redirect_errors: A causa d'aquests errors, no se us redirigirà automàticament.
+    redirect_link: Feu clic aquí per continuar.
+    title: Estat de la tasca en segon pla
+  label_job_status_plural: Estats de les tasques
+  plugin_openproject_job_status:
+    description: Llista i estat de les tasques en segon pla.
+    name: Estat de les tasques d'OpenProject

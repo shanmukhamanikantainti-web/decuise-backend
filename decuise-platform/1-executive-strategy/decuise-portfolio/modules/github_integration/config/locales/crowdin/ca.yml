@@ -1,0 +1,86 @@
+#-- copyright
+#OpenProject is an open source project management software.
+#Copyright (C) the OpenProject GmbH
+#This program is free software; you can redistribute it and/or
+#modify it under the terms of the GNU General Public License version 3.
+#OpenProject is a fork of ChiliProject, which is a fork of Redmine. The copyright follows:
+#Copyright (C) 2006-2013 Jean-Philippe Lang
+#Copyright (C) 2010-2013 the ChiliProject Team
+#This program is free software; you can redistribute it and/or
+#modify it under the terms of the GNU General Public License
+#as published by the Free Software Foundation; either version 2
+#of the License, or (at your option) any later version.
+#This program is distributed in the hope that it will be useful,
+#but WITHOUT ANY WARRANTY; without even the implied warranty of
+#MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#GNU General Public License for more details.
+#You should have received a copy of the GNU General Public License
+#along with this program; if not, write to the Free Software
+#Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+#See COPYRIGHT and LICENSE files for more details.
+#++
+---
+ca:
+  activerecord:
+    models:
+      deploy_status_check:
+        one: Comprovació de l'estat del desplegament
+        other: Comprovacions de l'estat del desplegament
+      deploy_target:
+        one: Destinació de desplegament
+        other: Destinacions de desplegament
+      github_check_run:
+        one: Execució de comprovació de GitHub
+        other: Execucions de comprovació de GitHub
+      github_pull_request:
+        one: Pull request de GitHub
+        other: Pull requests de GitHub
+      github_user:
+        one: Usuari de GitHub
+        other: Usuaris de GitHub
+  attributes:
+    additions_count: Nombre d'addicions
+    changed_files_count: Fitxers modificats
+    comments_count: Nombre de comentaris
+    deletions_count: Nombre de supressions
+    github: Identificador de GitHub
+    github_app_owner_avatar_url: URL de l'avatar del propietari
+    github_avatar_url: URL de l'avatar
+    github_html_url: URL de la pull request
+    github_login: Usuari de GitHub
+    github_updated_at: Actualitzat el
+    host: Servidor
+    labels: Etiquetes
+    repository: Repositori
+    review_comments_count: Nombre de comentaris de revisió
+  button_add_deploy_target: Afegeix una destinació de desplegament
+  label_deploy_target: Destinació de desplegament
+  label_deploy_target_new: Nova destinació de desplegament
+  label_deploy_target_plural: Destinacions de desplegament
+  label_github_comment_user: Actor de GitHub
+  label_github_integration: Integració amb GitHub
+  label_github_webhook_secret: Secret del webhook
+  notice_deploy_target_created: S'ha creat la destinació de desplegament
+  notice_deploy_target_destroyed: S'ha suprimit la destinació de desplegament
+  permission_introspection: Llegir la versió del nucli d'OpenProject en execució i l'SHA de la compilació
+  permission_show_github_content: Mostra el contingut de GitHub
+  plugin_openproject_github_integration:
+    description: Integra OpenProject i GitHub per a un flux de treball millor
+    name: Integració d'OpenProject amb GitHub
+  project_module_github: GitHub
+  text_deploy_target_api_key_info: 'Una [clau d''API](docs_url) d''OpenProject que pertanyi a un usuari amb el permís global d''introspecció.
+
+    '
+  text_deploy_target_type_info: 'De moment només admetem el mateix OpenProject.
+
+    '
+  text_github_comment_user_info: 'L''usuari d''OpenProject la clau d''API del qual s''ha de fer servir per autenticar les peticions de webhook entrants. Si s''estableix, es rebutgen les peticions autenticades amb les credencials de qualsevol altre usuari. Aquest usuari també publica comentaris automàtics sobre l''estat del desplegament als paquets de treball. Si no s''estableix, s''utilitza l''usuari del sistema.
+
+    '
+  text_github_webhook_secret_info: 'Un token secret compartit amb GitHub en configurar el webhook. Si s''estableix, OpenProject verifica la capçalera X-Hub-Signature-256 de cada petició entrant i rebutja les dades que no coincideixin. Deixeu-lo en blanc per ometre la verificació (no recomanat).
+
+    '
+  text_github_webhook_secret_missing_warning: 'No hi ha cap secret de webhook configurat. S''acceptarà qualsevol petició al punt final del webhook de GitHub sense verificació, cosa que pot permetre que actors no autoritzats falsifiquin esdeveniments. Us recomanem encaridament que establiu un secret.
+
+    '
+  text_pull_request_deployed_to: "%{pr_link} desplegada a %{deploy_target_link}"

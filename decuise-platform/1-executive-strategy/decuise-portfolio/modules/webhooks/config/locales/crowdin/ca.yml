@@ -1,0 +1,80 @@
+---
+ca:
+  activerecord:
+    attributes:
+      webhooks/log:
+        event_name: Nom de l'esdeveniment
+        response_body: Resposta
+        response_code: Codi de resposta
+        url: URL de càrrega
+      webhooks/webhook:
+        enabled: Activat
+        events: Esdeveniments
+        projects: Projectes habilitats
+        secret: Signatura secreta
+        url: URL de càrrega
+    models:
+      webhooks/log:
+        one: Registre de webhooks
+        other: Registres de webhooks
+      webhooks/webhook:
+        one: Webhook
+        other: Webhooks
+  plugin_openproject_webhooks:
+    description: Proporciona una API de connectors que admet els webhooks d'OpenProject per millorar la integració amb tercers.
+    name: Webhooks d'OpenProject
+  webhooks:
+    outgoing:
+      deliveries:
+        no_results_table: No s'ha fet cap entrega per aquest webhook en els dies anteriors.
+        time: Temps d'entrega
+        title: Entregues recents
+      events:
+        comment: Comentari
+        created: Creat
+        internal_comment: Comentari intern
+        updated: Actualitzat
+      explanation_html: 'Quan es produeix un esdeveniment, com ara la creació d''un paquet de treball o l''actualització d''un projecte, OpenProject envia una sol·licitud POST als punts finals web configurats. Sovint, l''esdeveniment s''envia un cop ha transcorregut el [període d''agregació configurat](aggregation_path).
+
+        '
+      form:
+        apiv3_doc_url: Per obtenir més informació, consulta la documentació d'API.
+        description:
+          placeholder: Descripció opcional per al webhook.
+        enabled:
+          description: 'Si s''ha marcat, el webhook actuarà en els esdeveniments seleccionats. Desmarca per desactivar el webhook.
+
+            '
+        events:
+          title: Esdeveniments activats
+        introduction: 'Envia una sol·licitud POST a l''URL de càrrega de sota per qualsevol esdeveniment dels projectes en el que estàs subscrit. La càrrega correspondrà a la representació de l''APIv3  de l''objecte que s''està modificant.
+
+          '
+        project_ids:
+          all: Tots els projectes
+          description: Selecciona per quins projectes s'ha d'executar aquest webhook.
+          selected: Selecciona només projectes
+          title: Projectes habilitats
+        secret:
+          description: 'Si està configurat, el valor secret és utilitzat per OpenProject per tal de signar la càrrega del webhook.
+
+            '
+        selected_project_ids:
+          title: Projectes seleccionats
+      label_add_new: Afegeix un nou webhook
+      label_edit: Edita el webhook
+      label_x_events:
+        one: "%{count} esdeveniment"
+        other: "%{count} esdeveniments"
+        zero: Cap esdeveniment
+      no_results_table: Encara no s'han definit cap webhooks.
+      status:
+        disabled: Webhooks deshabilitats
+        disabled_text: Clica el botó editar per activar el webhook.
+        enabled: Webhooks habilitats
+        enabled_text: El webhook emetrà les càrregues pels esdeveniments definits a sota.
+    plural: Webhooks
+    resources:
+      time_entry:
+        name: Entrada de temps
+    singular: Webhook

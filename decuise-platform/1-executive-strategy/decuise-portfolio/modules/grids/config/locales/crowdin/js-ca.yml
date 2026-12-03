@@ -1,0 +1,74 @@
+---
+ca:
+  js:
+    grid:
+      add_widget: Afegeix widget
+      configure: Configurar widget
+      remove: Elimina els widgets
+      widget_menu_label: Mostra les opcions del menú del giny %{widgetName}
+      widgets:
+        custom_text:
+          title: Text personalitzat
+        documents:
+          no_results: Sense documents de moment.
+          title: Documents
+        members:
+          title: Membres
+        missing_permission: No teniu els permisos necessaris per veure aquest giny.
+        news:
+          title: Notícies
+        not_available: Aquest giny no està disponible ara mateix.
+        project_description:
+          title: Descripció
+        project_favorites:
+          no_results: Ara mateix no teniu cap projecte preferit. Marqueu un o diversos projectes com a preferits des de la seva visió general o des d'una llista de projectes.
+          title: Projectes preferits
+        project_status:
+          at_risk: En risc
+          discontinued: Discontinuat
+          finished: Finalitzat
+          not_set: No configurat
+          not_started: No començat
+          off_track: En mal camí
+          on_track: Pel bon camí
+          title: Estat
+        project_timeline:
+          accessible_date_range: De %{start} a %{end}
+          accessible_gate: 'Porta de fase %{name}: %{date}'
+          accessible_milestone: 'Fita %{name}: %{date}'
+          accessible_phase: 'Fase %{name}: %{date}'
+          accessible_sprint: 'Sprint %{name}: %{date}. Estat: %{status}'
+          sprint_status:
+            active: Actiu
+            completed: Completat
+            in_planning: En planificació
+          tooltip_type_gate: Porta de fase
+          tooltip_type_milestone: Fita
+          tooltip_type_phase: Fase
+          tooltip_type_sprint: Sprint
+        subprojects:
+          title: Subelements
+        time_entries_current_user:
+          displayed_days: Dies mostrats en el widget
+          title: El meu temps invertit
+        time_entries_list:
+          no_results: Sense entrades de temps els últims 7 dies.
+          title: Temps invertit (últims 7 dies)
+        work_packages_accountable:
+          title: Paquets de treball dels que en sóc responsable
+        work_packages_assigned:
+          title: Paquets de treball assignats a mi
+        work_packages_calendar:
+          title: Calendari
+        work_packages_created:
+          title: Paquets de treball creats per vosté
+        work_packages_graph:
+          summary: Gràfic %{chartType} que mostra els paquets de treball que són %{description}.
+          title: Gràfica de paquets de treball
+        work_packages_overview:
+          placeholder: Clica per editar...
+          title: Visió general de paquets de treball
+        work_packages_table:
+          title: Taula de paquets de treball
+        work_packages_watched:
+          title: Paquets de treball seguiment per vosté

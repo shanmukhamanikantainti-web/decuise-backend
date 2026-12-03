@@ -1,0 +1,49 @@
+---
+pl:
+  are_you_sure_delete_avatar: Czy na pewno chcesz usunąć ten awatar?
+  avatar_deleted: Awatar został usunięty.
+  avatars:
+    background_color_hint: Pozostaw puste, aby kolor został wybrany automatycznie.
+    delete_image: Usuń obraz
+    edit_avatar: Edytuj awatar
+    image_hint: Wybierz plik JPG, PNG lub GIF. Obraz zostanie zapisany po wybraniu przycisku Zapisz.
+    image_required: Wybierz obraz lub inną opcję awatara.
+    label_avatar_text: Tekst awatara
+    label_background_color: Kolor tła
+    label_gravatar: Gravatar
+    label_local_avatar: Awatar niestandardowy
+    label_option: Opcja awatara
+    manage_gravatar: Zarządzaj swoim obrazem w serwisie Gravatar
+    message_avatar_updated: Awatar został zmieniony.
+    preview: Podgląd
+    randomize_color: Losuj kolor
+    settings:
+      enable_gravatars: Włącz Gravatary użytkownika
+      enable_local_avatars: Włącz niestandardowe awatary użytkownika
+      gravatar_default: Domyślny obraz Gravatar
+    text_avatar_text: Wprowadź maksymalnie dwa znaki. Pozostaw puste, aby używać inicjałów imienia i nazwiska.
+    text_invalid_error: Używaj tylko widocznych znaków.
+    text_length_error: Wprowadź maksymalnie dwa znaki.
+    types:
+      gravatar:
+        description: Obraz przypisany do Twojego adresu e-mail w serwisie Gravatar
+        label: Gravatar
+      image:
+        description: Własny obraz, który możesz przesłać do tego wystąpienia
+        label: Obraz
+      initials:
+        description: Użyj inicjałów imienia i nazwiska lub zastąp je maksymalnie dwoma znakami.
+        label: Inicjały
+  empty_file_error: Prześlij prawidłowy obraz (jpg, png, gif)
+  error_image_size: Obraz jest za duży.
+  error_image_upload: Błąd podczas zapisywania obrazu.
+  label_avatar: Awatar
+  label_avatar_plural: Awatary
+  label_choose_avatar: Wybierz awatar z pliku
+  label_current_avatar: Bieżący awatar
+  message_avatar_uploaded: Awatar został zmieniony.
+  plugin_openproject_avatars:
+    description: Ta wtyczka pozwala użytkownikom OpenProject na przesyłanie obrazu jako awatar lub używanie zarejestrowanych obrazów z Gravatar.
+    name: Awatary
+  unable_to_delete_avatar: Nie można usunąć awatara.
+  wrong_file_format: Dozwolone są formaty jpg, png, gif

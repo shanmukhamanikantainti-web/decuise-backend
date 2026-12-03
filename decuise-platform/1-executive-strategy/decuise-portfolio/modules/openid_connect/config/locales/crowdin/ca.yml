@@ -1,0 +1,172 @@
+---
+ca:
+  activerecord:
+    attributes:
+      openid_connect/group_link:
+        oidc_group_name: Identificador de grup d'OpenID
+      openid_connect/provider:
+        acr_values: Valors ACR
+        authorization_endpoint: Punt final d'autorització
+        claims: Declaracions
+        client_id: ID de client
+        client_secret: Secret del client
+        display_name: Nom mostrat
+        end_session_endpoint: Punt final de tancament de sessió
+        grant_types_supported: Tipus de concessió admesos
+        group_regexes: Patrons (expressions regulars)
+        groups_claim: Declaració de grups
+        icon: Icona personalitzada
+        issuer: Emissor
+        jwks_uri: URI de JWKS
+        limit_self_registration: Limita l'autoregistre
+        metadata_url: URL de les metadades
+        name: Nom
+        post_logout_redirect_uri: URI de redirecció després de tancar la sessió
+        redirect_url: URL de redirecció
+        scope: Abast
+        secret: Secret
+        slug: Identificador únic
+        sync_groups: Sincronitza els grups
+        tenant: Inquilí
+        token_endpoint: Punt final del token
+        userinfo_endpoint: Punt final d'informació de l'usuari
+    errors:
+      models:
+        openid_connect/provider:
+          attributes:
+            metadata_url:
+              format: URL del punt final de descobriment %{message}
+              response_is_not_json: " no retorna un cos JSON."
+              response_is_not_successful: " respon amb %{status}."
+              response_misses_required_attributes: " no retorna els atributs obligatoris. Falten els atributs següents: %{missing_attributes}."
+          invalid_claims_essential: no defineix un booleà a %{attribute}.
+          invalid_claims_location: 'conté ubicacions no admeses: %{invalid}. Les ubicacions admeses són: %{supported}.'
+          invalid_claims_values: no defineix una matriu a %{attribute}.
+          non_object_attribute: no defineix un objecte JSON a %{attribute}.
+    models:
+      openid_connect/provider:
+        one: Proveïdor d'OpenID Connect
+        other: Proveïdors d'OpenID Connect
+      openid_connect/user_token:
+        one: Token d'OpenID Connect
+        other: Tokens d'OpenID Connect
+  logout_warning_link: 'S''ha tancat la vostra sessió. El contingut dels formularis que envieu es podria perdre. [Inicieu la sessió](login).
+
+    '
+  openid_connect:
+    delete_heading: Voleu suprimir aquest proveïdor d'OpenID Connect?
+    delete_title: Suprimeix el proveïdor d'OpenID Connect
+    group_links_heading: Enllaços de grups d'OpenID Connect
+    groups:
+      match_preview_component:
+        placeholder_none: Actualment cap grup no coincideix amb el patró.
+        title: Noms de grup extrets
+      match_preview_dialog_component:
+        description: Això us permet provar el patró d'expressió regular amb dades de mostra per comprovar que els noms de grup que voleu extreure s'extreuen correctament. Aquí podeu modificar el patró, però la cadena de prova i les coincidències no es desaran amb la configuració.
+        group_names_description: Introduïu un nom de grup per línia, tal com apareixeria a la declaració OIDC, per veure com els afecten els patrons d'expressió regular.
+        group_names_label: Noms de grup de prova
+        show_button: Prova el patró
+        title: Prova les expressions regulars
+    instructions:
+      acr_values: 'Sol·liciteu declaracions no essencials en un format més senzill. Consulteu [la nostra documentació sobre acr_values](docs_url) per a més informació.
+
+        '
+      claims: 'Podeu sol·licitar declaracions addicionals per als punts finals userinfo i id token. Consulteu [la nostra documentació d''OpenID Connect](docs_url) per a més informació.
+
+        '
+      client_id: És l'identificador de client que us ha proporcionat el vostre proveïdor d'OpenID Connect
+      client_secret: És el secret de client que us ha proporcionat el vostre proveïdor d'OpenID Connect
+      display_name: El nom del proveïdor. Es mostrarà al botó d'inici de sessió i a la llista de proveïdors.
+      endpoint_url: L'URL del punt final que us ha proporcionat el proveïdor d'OpenID Connect
+      group_regexes: Un patró d'expressió regular per línia. Llegiu [la documentació](docs_url) per a més informació sobre com fer-ho.
+      group_regexes_detail_html: Opcionalment, definiu patrons amb expressions regulars per trobar coincidències amb els noms de grup de la declaració de grups. Per exemple, si introduïu un patró com <code>^Level1/Level2/([\w/]+)$</code>, s'extraurà el grup «Groupname/SubGroup» d'una resposta que inclogui «Level1/Level2/GroupName/SubGroup». Si cap patró no hi coincideix, el grup s'ignora. Deixeu-ho en blanc per sincronitzar tots els grups amb el nom de grup complet.
+      group_regexes_testing: Feu clic a «Prova el patró» per provar el patró d'expressió regular amb dades userinfo OIDC de mostra.
+      group_sync: Extreu i sincronitza automàticament la informació de pertinença a grups del proveïdor d'identitat.
+      groups_claim: Especifiqueu el nom de la declaració que ha d'indicar els noms dels grups dels quals l'usuari és membre.
+      limit_self_registration: Si s'activa, els usuaris només es poden registrar amb aquest proveïdor si la configuració del proveïdor ho permet.
+      mapping_admin: 'Indiqueu una correspondència personalitzada a la resposta userinfo per a l''estat d''administrador. S''espera que es retorni un atribut booleà.
+
+        '
+      mapping_email: 'Indiqueu una correspondència personalitzada a la resposta userinfo per a l''atribut email.
+
+        '
+      mapping_first_name: 'Indiqueu una correspondència personalitzada a la resposta userinfo per al nom.
+
+        '
+      mapping_last_name: 'Indiqueu una correspondència personalitzada a la resposta userinfo per als cognoms.
+
+        '
+      mapping_login: 'Indiqueu una correspondència personalitzada a la resposta userinfo per a l''atribut login.
+
+        '
+      metadata_none: No tinc aquesta informació
+      metadata_url: Tinc un URL de punt final de descobriment
+      oidc_information: Aquests valors són necessaris per configurar el proveïdor d'OpenID Connect.
+      post_logout_redirect_uri: L'URL al qual el proveïdor d'OpenID Connect ha de redirigir després d'una sol·licitud de tancament de sessió.
+      scope: Si voleu sol·licitar àmbits personalitzats, podeu afegir-hi un o diversos valors d'àmbit separats per espais. Per a més informació, consulteu la [documentació d'OpenID Connect](docs_url).
+      tenant_html: Substituïu l'inquilí per defecte pel vostre, si escau. Vegeu <a href=" https://learn.microsoft.com/en-us/entra/identity-platform/v2-protocols-oidc#find-your-apps-openid-configuration-document-uri">aquesta pàgina</a>.
+    menu_title: Proveïdor d’OpenID
+    providers:
+      client_details_description: Detalls de configuració d'OpenProject com a client OIDC
+      custom:
+        name: Personalitzat
+      google:
+        name: Google
+      label_add_new: Afegeix un proveïdor d'OpenID
+      label_advanced_configuration: Configuració avançada
+      label_attribute_mapping: Associació d'atributs
+      label_automatic_configuration: Configuració automàtica
+      label_client_details: Detalls del client
+      label_configuration_details: Metadades
+      label_edit: Edita el proveïdor d'OpenID %{name}
+      label_empty_description: Afegiu un proveïdor perquè aparegui aquí.
+      label_empty_title: Encara no hi ha cap proveïdor d'OpenID configurat.
+      label_group_mapping: Correspondència de grups
+      label_metadata: Punt final de descobriment d'OpenID Connect
+      label_optional_configuration: Configuració opcional
+      label_providers: Proveïdors
+      microsoft_entra:
+        name: Microsoft Entra
+      no_results_table: Encara no s'han definit cap proveïdor.
+      notice_created: S'ha creat correctament un proveïdor OpenID nou.
+      plural: Proveïdors d’OpenID
+      section_texts:
+        attribute_mapping: Configureu la correspondència d'atributs entre OpenProject i el proveïdor d'OpenID Connect.
+        claims: Sol·liciteu declaracions addicionals per al token d'ID o la resposta userinfo.
+        configuration: Detalls de configuració del proveïdor d'OpenID Connect
+        configuration_metadata: La informació s'ha emplenat prèviament a partir del punt final de descobriment indicat. En la majoria de casos, no cal editar-la.
+        display_name: El nom que veuen els usuaris.
+        group_mapping: Feu correspondre els noms de grup proporcionats pel proveïdor d'identitat amb grups d'OpenProject.
+        metadata: Empleneu prèviament la configuració amb un URL de punt final de descobriment d'OpenID Connect
+        metadata_form_banner: Si editeu el punt final de descobriment, es poden sobreescriure els valors de metadades emplenats prèviament.
+        metadata_form_description: Si el vostre proveïdor d'identitat té un URL de punt final de descobriment, introduïu-lo a continuació per emplenar prèviament la configuració.
+        metadata_form_title: Punt final de descobriment d'OpenID Connect
+      side_panel:
+        information_component:
+          backchannel_logout_url: URL de tancament de sessió per canal secundari
+      singular: Proveïdor d’OpenID
+      upsell:
+        description: Connecteu OpenProject a un proveïdor d'identitat OpenID Connect
+        title: Inici de sessió únic (SSO) amb OpenID Connect
+    setting_instructions:
+      limit_self_registration: 'Si s''activa, els usuaris només poden registrar-se utilitzant aquest proveïdor en cas que la configuració de registre per part dels propis usuaris ho permet.
+
+        '
+    settings:
+      endpoint_url: URL del punt final
+      metadata_none: No tinc aquesta informació
+      metadata_url: Tinc un URL de punt final de descobriment
+  plugin_openproject_openid_connect:
+    description: Afegeix proveïdors d'estratègia OmniAuth OpenID Connect a OpenProject.
+    name: OpenProject OpenID Connect
+  provider:
+    delete_warning:
+      delete_result_1: Eliminarà el proveïdor de la llista de proveïdors disponibles.
+      delete_result_direct: Aquest proveïdor està marcat com a proveïdor d'inici de sessió directe. S'eliminarà aquest paràmetre i els usuaris ja no es redirigiran al proveïdor per iniciar la sessió.
+      delete_result_user_count:
+        one: Actualment encara hi ha %{count} usuari que fa servir aquest proveïdor. Caldrà tornar-lo a convidar o que iniciï la sessió amb un altre proveïdor.
+        other: Actualment encara hi ha %{count} usuaris que fan servir aquest proveïdor. Caldrà tornar-los a convidar o que iniciïn la sessió amb un altre proveïdor.
+        zero: Actualment cap usuari no fa servir aquest proveïdor. No cal fer res més.
+      input_delete_confirmation_html: Introduïu el nom del proveïdor %{name} per confirmar la supressió.
+      irreversible_notice: La supressió d'un proveïdor SSO és una acció irreversible.
+      provider_html: 'Segur que voleu suprimir el proveïdor SSO %{name}? Tingueu en compte que això:'
