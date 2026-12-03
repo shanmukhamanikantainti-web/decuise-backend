@@ -36,7 +36,7 @@ FactoryBot.define do
     active { true }
     diffblue_license_key { '1234-ABCD-DCBA-4321' }
     diffblue_access_token_name { 'Diffblue CI' }
-    diffblue_access_token_secret { 'glpat-00112233445566778899' } # gitleaks:allow
+    diffblue_access_token_secret { 'MOCK_MASKED_TOKEN' } # gitleaks:allow
   end
 
   factory :emails_on_push_integration, class: 'Integrations::EmailsOnPush' do
