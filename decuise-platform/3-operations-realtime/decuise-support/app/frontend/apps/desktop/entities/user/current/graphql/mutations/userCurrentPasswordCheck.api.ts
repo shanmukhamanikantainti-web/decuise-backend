@@ -1,0 +1,21 @@
+import * as Types from '#shared/graphql/types.ts';
+
+import gql from 'graphql-tag';
+import { ErrorsFragmentDoc } from '../../../../../../../shared/graphql/fragments/errors.api';
+import * as VueApolloComposable from '@vue/apollo-composable';
+
+export const UserCurrentPasswordCheckDocument = gql`
+    mutation userCurrentPasswordCheck($password: String!) {
+  userCurrentPasswordCheck(password: $password) {
+    success
+    token
+    errors {
+      ...errors
+    }
+  }
+}
+    ${ErrorsFragmentDoc}`;
+export function useUserCurrentPasswordCheckMutation(options: VueApolloComposable.useMutation.Options<Types.UserCurrentPasswordCheckMutation, Types.UserCurrentPasswordCheckMutationVariables> = {}) {
+  return VueApolloComposable.useMutation<Types.UserCurrentPasswordCheckMutation, Types.UserCurrentPasswordCheckMutationVariables>(UserCurrentPasswordCheckDocument, options);
+}
+export type UserCurrentPasswordCheckMutationCompositionFunctionResult = VueApolloComposable.useMutation.Result<Types.UserCurrentPasswordCheckMutation, Types.UserCurrentPasswordCheckMutationVariables>;

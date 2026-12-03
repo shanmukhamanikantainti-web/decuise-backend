@@ -1,0 +1,24 @@
+import * as Types from '#shared/graphql/types.ts';
+
+import gql from 'graphql-tag';
+import { SessionFragmentDoc } from '../../../../../../shared/graphql/fragments/session.api';
+import { ErrorsFragmentDoc } from '../../../../../../shared/graphql/fragments/errors.api';
+import * as VueApolloComposable from '@vue/apollo-composable';
+
+export const SystemSetupRunAutoWizardDocument = gql`
+    mutation systemSetupRunAutoWizard($token: String) {
+  systemSetupRunAutoWizard(token: $token) {
+    session {
+      ...session
+    }
+    errors {
+      ...errors
+    }
+  }
+}
+    ${SessionFragmentDoc}
+${ErrorsFragmentDoc}`;
+export function useSystemSetupRunAutoWizardMutation(options: VueApolloComposable.useMutation.Options<Types.SystemSetupRunAutoWizardMutation, Types.SystemSetupRunAutoWizardMutationVariables> = {}) {
+  return VueApolloComposable.useMutation<Types.SystemSetupRunAutoWizardMutation, Types.SystemSetupRunAutoWizardMutationVariables>(SystemSetupRunAutoWizardDocument, options);
+}
+export type SystemSetupRunAutoWizardMutationCompositionFunctionResult = VueApolloComposable.useMutation.Result<Types.SystemSetupRunAutoWizardMutation, Types.SystemSetupRunAutoWizardMutationVariables>;

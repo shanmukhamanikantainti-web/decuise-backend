@@ -1,0 +1,8 @@
+mutation onlineNotificationMarkAllAsSeen {
+  onlineNotificationMarkAllAsSeen {
+    success
+    errors {
+      ...errors
+    }
+  }
+}

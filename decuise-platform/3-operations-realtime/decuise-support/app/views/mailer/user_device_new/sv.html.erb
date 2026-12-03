@@ -1,0 +1,19 @@
+#{config.product_name}-inloggning från en ny enhet
+
+<div>Hej #{user.firstname},</div>
+<br>
+<div>Det verkar som att du har loggat in på ditt konto <b>med en ny enhet</b> den "#{user_device.created_at}":</div>
+<br>
+<div>
+Din enhet: #{user_device.name}<br>
+Din plats (relativ): #{user_device.location}<br>
+Din IP-adress: #{user_device.ip}<br>
+</div>
+<br>
+<div>Din enhet har lagts till i din lista över kända enheter, som du kan se här:</div>
+<br>
+<div><a href="#{config.http_type}://#{config.fqdn}/#profile/devices">#{config.http_type}://#{config.fqdn}/#profile/devices</a></div>
+<br>
+<div>Om det inte var du, ta genast bort enheten från listan, byt ditt lösenord och kontakta din administratör. Någon kan ha fått obehörig åtkomst till ditt konto.</div>
+<br>
+<div>Ditt #{config.product_name}-team</div>

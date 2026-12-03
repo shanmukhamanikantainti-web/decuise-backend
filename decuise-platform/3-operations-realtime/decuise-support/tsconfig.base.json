@@ -1,0 +1,31 @@
+{
+  "compilerOptions": {
+    "target": "es2023",
+    "lib": ["ES2023", "DOM", "WebWorker", "DOM.iterable"],
+    "module": "esnext",
+    "jsx": "preserve",
+    "sourceMap": true,
+    "removeComments": true,
+    "noEmit": true,
+    "importHelpers": true,
+    "strict": true,
+    "moduleResolution": "bundler",
+    "verbatimModuleSyntax": true,
+    "allowImportingTsExtensions": true,
+    "resolvePackageJsonImports": true,
+    "resolvePackageJsonExports": true,
+    "allowSyntheticDefaultImports": true,
+    "paths": {
+      "#mobile/*": ["./app/frontend/apps/mobile/*"],
+      "#desktop/*": ["./app/frontend/apps/desktop/*"],
+      "#shared/*": ["./app/frontend/shared/*"],
+      "#tests/*": ["./app/frontend/tests/*"]
+    },
+    "types": ["vitest/globals", "vitest/jsdom", "vite/client", "vite-plugin-pwa/client"],
+    "esModuleInterop": true,
+    "experimentalDecorators": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true
+  }
+}

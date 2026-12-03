@@ -1,0 +1,20 @@
+import * as Types from '#shared/graphql/types.ts';
+
+import gql from 'graphql-tag';
+import { ErrorsFragmentDoc } from '../../../../../../shared/graphql/fragments/errors.api';
+import * as VueApolloComposable from '@vue/apollo-composable';
+
+export const UserSignupResendDocument = gql`
+    mutation userSignupResend($email: String!) {
+  userSignupResend(email: $email) {
+    success
+    errors {
+      ...errors
+    }
+  }
+}
+    ${ErrorsFragmentDoc}`;
+export function useUserSignupResendMutation(options: VueApolloComposable.useMutation.Options<Types.UserSignupResendMutation, Types.UserSignupResendMutationVariables> = {}) {
+  return VueApolloComposable.useMutation<Types.UserSignupResendMutation, Types.UserSignupResendMutationVariables>(UserSignupResendDocument, options);
+}
+export type UserSignupResendMutationCompositionFunctionResult = VueApolloComposable.useMutation.Result<Types.UserSignupResendMutation, Types.UserSignupResendMutationVariables>;

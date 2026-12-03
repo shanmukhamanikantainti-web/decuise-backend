@@ -1,0 +1,8 @@
+# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+
+require 'rails_helper'
+require 'lib/whatsapp/webhook/message/media_examples'
+
+RSpec.describe Whatsapp::Webhook::Message::Audio, :aggregate_failures, current_user_id: 1 do
+  it_behaves_like 'Whatsapp::Webhook::Message media', type: 'audio', mime_type: 'audio/mpeg', extension: 'mp3'
+end

@@ -1,0 +1,20 @@
+import * as Types from '#shared/graphql/types.ts';
+
+import gql from 'graphql-tag';
+import { ErrorsFragmentDoc } from '../../../../graphql/fragments/errors.api';
+import * as VueApolloComposable from '@vue/apollo-composable';
+
+export const OnlineNotificationMarkAllAsSeenDocument = gql`
+    mutation onlineNotificationMarkAllAsSeen {
+  onlineNotificationMarkAllAsSeen {
+    success
+    errors {
+      ...errors
+    }
+  }
+}
+    ${ErrorsFragmentDoc}`;
+export function useOnlineNotificationMarkAllAsSeenMutation(options: VueApolloComposable.useMutation.Options<Types.OnlineNotificationMarkAllAsSeenMutation, Types.OnlineNotificationMarkAllAsSeenMutationVariables> = {}) {
+  return VueApolloComposable.useMutation<Types.OnlineNotificationMarkAllAsSeenMutation, Types.OnlineNotificationMarkAllAsSeenMutationVariables>(OnlineNotificationMarkAllAsSeenDocument, options);
+}
+export type OnlineNotificationMarkAllAsSeenMutationCompositionFunctionResult = VueApolloComposable.useMutation.Result<Types.OnlineNotificationMarkAllAsSeenMutation, Types.OnlineNotificationMarkAllAsSeenMutationVariables>;

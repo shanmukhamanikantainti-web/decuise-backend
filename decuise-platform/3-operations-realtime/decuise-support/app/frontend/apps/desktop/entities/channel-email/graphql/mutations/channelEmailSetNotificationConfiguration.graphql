@@ -1,0 +1,15 @@
+mutation channelEmailSetNotificationConfiguration(
+  $outboundConfiguration: ChannelEmailOutboundConfigurationInput!
+  $testAddress: String
+) {
+  channelEmailSetNotificationConfiguration(
+    outboundConfiguration: $outboundConfiguration
+    testAddress: $testAddress
+  ) {
+    success
+    refused
+    errors {
+      ...errors
+    }
+  }
+}
