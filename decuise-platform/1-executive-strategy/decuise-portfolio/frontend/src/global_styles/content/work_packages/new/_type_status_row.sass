@@ -1,0 +1,37 @@
+@import "helpers"
+
+.wp-new-top-row
+  color: var(--accent-color)
+  display: flex
+  gap: 5px
+  align-items: center
+  font-size: 24px
+
+  .work-packages--status-selector
+    flex-shrink: 0
+    max-inline-size: 40%
+
+  // Fix display left padding of type
+  .inline-edit--display-field
+    padding-left: 0 !important
+
+    // Disable text decoration from toolbar span
+    &:hover
+      text-decoration: none
+
+.wp-new-top-row--status,
+.wp-new-top-row--type
+  .inline-edit--field
+    min-width: 125px
+
+.wp-new-top-row--element
+  @include text-shortener
+
+// Avoid visual jump by making them the same height as the toolbar inputs
+.work-packages--type-selector,
+.work-packages--status-selector
+  .-active
+    .ng-select-container
+      @include toolbar-input-styles
+    .ng-select input
+      height: initial !important
